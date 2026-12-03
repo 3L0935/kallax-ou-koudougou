@@ -1091,7 +1091,7 @@
 "n": "Bujumbura",
 "a": "africa",
 "t": "Burundi",
-"x": "769 317 hab. · Bujumbura Mairie",
+"x": "769 317 hab.",
 "note": "ex-capitale du Burundi",
 "d": 2
 },
@@ -1267,7 +1267,7 @@
 "n": "Zanzibar",
 "a": "africa",
 "t": "Tanzanie",
-"x": "709 809 hab. · Zanzibar Urban/West",
+"x": "709 809 hab.",
 "note": "archipel tanzanien",
 "d": 1
 },
@@ -1315,7 +1315,7 @@
 "n": "Maputo",
 "a": "africa",
 "t": "Mozambique",
-"x": "1 254 837 hab. · Maputo City",
+"x": "1 254 837 hab.",
 "note": "capitale du Mozambique",
 "d": 1
 },
@@ -1371,7 +1371,7 @@
 "n": "Marrakesh",
 "a": "africa",
 "t": "Maroc",
-"x": "995 871 hab. · Marrakesh-Safi",
+"x": "995 871 hab.",
 "note": null,
 "d": 1
 },
@@ -1379,7 +1379,7 @@
 "n": "Casablanca",
 "a": "africa",
 "t": "Maroc",
-"x": "3 665 954 hab. · Casablanca-Settat",
+"x": "3 665 954 hab.",
 "note": null,
 "d": 1
 },

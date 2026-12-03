@@ -194,7 +194,7 @@ for name, d, note in AFRICA:
     region = admin1.get(f"{c['cc']}.{c['admin1']}", '')
     region = re.sub(r' (Region|Province|State|District|Prefecture|County|Oblast|Governorate|Wilaya)$', '', region)
     x = f"{fmt_pop(c['pop'])} hab."
-    if region and norm(region) != norm(name):
+    if region and norm(region) != norm(name) and not norm(region).startswith(norm(name)):
         x += f" · {region}"
     deck.append({'n': c['name'], 'a': 'africa', 't': CC_FR.get(c['cc'], c['cc']),
                  'x': x, 'note': note, 'd': d})
