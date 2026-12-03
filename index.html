@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0B0A">
+<title>KALLAX ou KOUDOUGOU</title>
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url("assets/fonts/instrument-serif-400-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;
+  src:url("assets/fonts/instrument-serif-400-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("assets/fonts/archivo-latin.woff2") format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("assets/fonts/archivo-latin-ext.woff2") format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --ink:#0D0B0A; --ink-2:#151110;
+  --bone:#F3EBE0; --mute:#A99C8D;
+  --line:rgba(243,235,224,.13);
+  --ikea:#3A56C8; --ikea-lit:#A3B4FF; --ikea-soft:rgba(163,180,255,.30);
+  --afr:#A2481F;  --afr-lit:#F2A46F;  --afr-soft:rgba(242,164,111,.30);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --pad:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  margin:0;background:var(--ink);color:var(--bone);
+  font-family:"Archivo",system-ui,sans-serif;font-size:15px;
+  overscroll-behavior:none;touch-action:manipulation;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--afr);color:var(--bone)}
+:focus-visible{outline:2px solid var(--bone);outline-offset:3px}
+
+.wrap{
+  position:relative;z-index:1;min-height:100dvh;max-width:620px;margin:0 auto ;
+  display:grid;grid-template-rows:auto auto 1fr auto;
+  padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);
+  gap:14px;
+}
+
+/* ---------- header ---------- */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.wordmark{
+  font-size:10.5px;font-weight:600;letter-spacing:.20em;line-height:1.65;
+  text-transform:uppercase;color:var(--bone);opacity:.92;
+}
+.wordmark b{font-weight:600}
+.wordmark .w-ikea{color:var(--ikea-lit)}
+.wordmark .w-afr{color:var(--afr-lit)}
+.wordmark i{font-style:normal;color:var(--mute);opacity:.8;letter-spacing:.14em;margin:0 .35em}
+.tally{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.tally-item{display:flex;align-items:baseline;gap:2px;font-size:13px;font-weight:600}
+.tally-item small{font-size:9.5px;font-weight:500;letter-spacing:.12em;color:var(--mute);text-transform:uppercase}
+.tally-sep{width:1px;height:11px;background:var(--line)}
+
+/* ---------- progress ticks ---------- */
+.ticks{display:flex;gap:5px;height:2px}
+.ticks span{flex:1;height:2px;background:var(--line);border-radius:1px;transition:background .4s var(--ease)}
+.ticks span.ok{background:var(--bone)}
+.ticks span.no{background:var(--afr-lit);opacity:.55}
+
+/* ---------- stage ---------- */
+.stage{display:grid;place-items:center;position:relative;padding:10px 0}
+.name{
+  margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:96px;line-height:.86;letter-spacing:.005em;text-transform:uppercase;
+  text-align:center;white-space:nowrap;text-wrap:balance;
+  transform:translateY(0);filter:blur(0);opacity:1;
+  transition:transform .5s var(--ease),filter .45s var(--ease),opacity .4s var(--ease);
+}
+.name.in{animation:nameIn .62s var(--ease) both}
+.name.out{transform:translateY(-26px) scale(.985);filter:blur(9px);opacity:0;transition-duration:.34s}
+@keyframes nameIn{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.idx{
+  position:absolute;top:0;left:0;font-size:9.5px;letter-spacing:.18em;
+  color:var(--mute);opacity:.75;font-variant-numeric:tabular-nums;
+}
+
+/* ---------- answers ---------- */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans{
+  appearance:none;border:1px solid var(--line);border-radius:16px;
+  background:transparent;color:var(--bone);font-family:inherit;cursor:pointer;
+  min-height:88px;padding:16px 12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  transition:background .28s var(--ease),border-color .28s var(--ease),transform .18s var(--ease);
+}
+.ans-k{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.ans-s{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:500}
+.ans-ikea{background:linear-gradient(180deg,rgba(58,86,200,.20),rgba(58,86,200,.07));border-color:rgba(163,180,255,.22)}
+.ans-ikea .ans-k{color:var(--ikea-lit)}
+.ans-afr{background:linear-gradient(180deg,rgba(162,72,31,.20),rgba(162,72,31,.07));border-color:rgba(242,164,111,.22)}
+.ans-afr .ans-k{color:var(--afr-lit)}
+.ans:active{transform:scale(.985)}
+.ans-ikea:active{background:var(--ikea);border-color:var(--ikea)}
+.ans-afr:active{background:var(--afr);border-color:var(--afr)}
+.ans:active .ans-k{color:var(--bone)}
+.ans:active .ans-s{color:rgba(243,235,224,.7)}
+.ans[disabled]{opacity:.35}
+.hint{
+  grid-column:1/-1;margin:2px 0 -2px;text-align:center;
+  font-size:10.5px;letter-spacing:.06em;color:#B9AC9D;
+}
+
+/* ---------- flood / reveal ---------- */
+.flood{
+  position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 20px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
+  clip-path:inset(100% 0 0 0);transition:clip-path .66s var(--ease);
+  overflow:hidden;
+}
+.flood[data-world="ikea"]{background:radial-gradient(135% 95% at 50% -10%,#3B57CB 0%,#23357F 52%,#161F4E 100%)}
+.flood[data-world="africa"]{background:radial-gradient(135% 95% at 50% -10%,#B74D1E 0%,#7C2F12 52%,#511F0C 100%)}
+.flood[data-world="ikea"]::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 52px),
+                   repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 52px);}
+.flood[data-world="africa"]::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:repeating-radial-gradient(circle at 82% 12%,rgba(255,255,255,.07) 0 1px,transparent 1px 26px),
+                   repeating-radial-gradient(circle at 8% 92%,rgba(0,0,0,.10) 0 1px,transparent 1px 34px);}
+.flood.open{clip-path:inset(0 0 0 0)}
+.flood.closing{clip-path:inset(0 0 100% 0);transition-duration:.46s}
+
+.reveal{
+  position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;
+  max-width:620px;margin:0 auto;width:100%;
+  opacity:0;transform:translateY(14px);
+}
+.reveal-main{margin-top:auto}
+.flood.open .reveal{opacity:1;transform:none;transition:opacity .5s var(--ease) .18s,transform .6s var(--ease) .18s}
+
+.flood-top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.flood-idx{font-size:10px;letter-spacing:.18em;color:rgba(243,235,224,.6);font-variant-numeric:tabular-nums}
+.verdict{
+  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
+  font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  padding:6px 10px;border-radius:99px;border:1px solid rgba(243,235,224,.3);
+  color:var(--bone);
+}
+.verdict.wrong{border-color:rgba(243,235,224,.2);color:rgba(243,235,224,.72)}
+.reveal-name{
+  font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-transform:uppercase;
+  font-size:72px;line-height:.9;margin:20px 0 0;letter-spacing:.005em;white-space:nowrap;
+}
+.reveal-ans{
+  display:flex;align-items:center;gap:9px;font-size:10.5px;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--bone);
+  padding-bottom:14px;border-bottom:1px solid rgba(243,235,224,.28);
+}
+.reveal-ans .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.9}
+.reveal-type{
+  font-family:"Instrument Serif",Georgia,serif;font-size:26px;line-height:1.15;
+  margin:16px 0 6px;
+}
+.reveal-fact{margin:0;font-size:12.5px;letter-spacing:.04em;color:rgba(243,235,224,.78)}
+.reveal-note{
+  margin:12px 0 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;
+  font-size:19px;line-height:1.35;color:rgba(243,235,224,.92);
+}
+.reveal-note:empty{display:none}
+.next{
+  margin-top:26px;width:100%;min-height:56px;border:0;border-radius:14px;cursor:pointer;
+  background:var(--bone);color:#151110;font-family:inherit;font-size:12px;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:transform .18s var(--ease),opacity .2s;
+}
+.next:active{transform:scale(.985);opacity:.9}
+.next .k{opacity:.45;font-weight:500;margin-left:8px;letter-spacing:.08em}
+
+/* ---------- result ---------- */
+.result{
+  position:fixed;inset:0;z-index:30;display:none;flex-direction:column;
+  padding:calc(env(safe-area-inset-top) + 24px) var(--pad) calc(env(safe-area-inset-bottom) + 18px);
+  background:var(--ink);max-width:620px;margin:0 auto;
+}
+.result.show{display:flex;animation:nameIn .5s var(--ease) both}
+.result h2{
+  font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(56px,17vw,84px);
+  margin:0;line-height:.9;letter-spacing:-.01em;
+}
+.result h2 small{font-family:"Archivo",sans-serif;font-size:13px;font-weight:500;letter-spacing:.14em;color:var(--mute);margin-left:8px}
+.result-line{font-size:12px;letter-spacing:.04em;color:var(--mute);margin:10px 0 0}
+.recap{list-style:none;padding:0;margin:22px 0 0;overflow:auto;flex:1;border-top:1px solid var(--line)}
+.recap li{
+  display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);
+  font-size:13px;
+}
+.recap .r-name{flex:1;font-weight:500;letter-spacing:.02em}
+.recap .r-ans{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.recap .r-v{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;width:44px;text-align:right}
+.recap .r-v.ok{color:var(--bone)}
+.recap .r-v.no{color:var(--afr-lit)}
+.result-actions{display:grid;gap:10px;margin-top:18px}
+.replay{
+  min-height:56px;border-radius:14px;border:0;background:var(--bone);color:#151110;
+  font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;
+}
+.replay:active{transform:scale(.985)}
+.best{text-align:center;font-size:10.5px;letter-spacing:.1em;color:var(--mute)}
+
+@media (min-width:640px){
+  .wrap{padding-left:24px;padding-right:24px}
+  .name{font-size:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .flood{clip-path:inset(0)!important}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <div class="wordmark">
+      <b class="w-ikea">Kallax</b> <i>ou</i> <b class="w-afr">Koudougou</b><br>
+      <span style="font-weight:500;letter-spacing:.1em;opacity:.55">un nom, deux mondes</span>
+    </div>
+    <div class="tally">
+      <span class="tally-item"><span id="score">0</span><small>/10</small></span>
+      <span class="tally-sep"></span>
+      <span class="tally-item"><small>série</small><span id="streak">0</span></span>
+    </div>
+  </header>
+
+  <div class="ticks" id="ticks"></div>
+
+  <section class="stage">
+    <span class="idx" id="idx">01 / 10</span>
+    <h1 class="name" id="name">…</h1>
+  </section>
+
+  <nav class="answers" id="answers">
+    <button class="ans ans-ikea" data-a="ikea">
+      <span class="ans-k">Ikea</span><span class="ans-s">catalogue suédois</span>
+    </button>
+    <button class="ans ans-afr" data-a="africa">
+      <span class="ans-k">Afrique</span><span class="ans-s">toponyme africain</span>
+    </button>
+    <p class="hint">Un des deux camps n'invente rien. Devine lequel.</p>
+  </nav>
+</div>
+
+<div class="flood" id="flood" aria-live="polite">
+  <div class="reveal">
+    <div class="flood-top">
+      <div class="verdict" id="verdict">Pile</div>
+      <span class="flood-idx" id="fidx">01 / 10</span>
+    </div>
+    <h2 class="reveal-name" id="rname">—</h2>
+    <div class="reveal-main">
+      <div class="reveal-ans" id="rans"><span class="dot"></span>Ikea</div>
+      <p class="reveal-type" id="rtype">—</p>
+      <p class="reveal-fact" id="rfact">—</p>
+      <p class="reveal-note" id="rnote"></p>
+    </div>
+    <button class="next" id="next">Manche suivante</button>
+  </div>
+</div>
+
+<div class="result" id="result">
+  <h2><span id="finalScore">0</span><small>sur 10</small></h2>
+  <p class="result-line" id="finalLine">—</p>
+  <ul class="recap" id="recap"></ul>
+  <div class="result-actions">
+    <button class="replay" id="replay">Rejouer</button>
+    <p class="best" id="best"></p>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const app = {
+  deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [],
+  state: 'loading',
+};
+
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
+};
+
+/* ---------- run construction ---------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
+
+function buildRun(deck) {
+  const plan = [1, 1, 2, 2, 2, 2, 3, 3, 3, 3];         // courbe de difficulté
+  const sides = shuffle(['ikea', 'africa', 'ikea', 'africa', 'ikea', 'africa', 'ikea', 'africa', 'ikea', 'africa']);
+  const pool = { ikea: {}, africa: {} };
+  for (const it of deck) (pool[it.a][it.d] ||= []).push(it);
+  for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d]);
+  const used = new Set(); const out = [];
+  plan.forEach((d, k) => {
+    const side = sides[k];
+    let pick = (pool[side][d] || []).find(x => !used.has(x.n));
+    if (!pick) {                                    // relâche la difficulté si le seau est vide
+      for (const alt of [d + 1, d - 1, 2, 1, 3]) { pick = (pool[side][alt] || []).find(x => !used.has(x.n)); if (pick) break }
+    }
+    if (pick) { used.add(pick.n); out.push(pick) }
+  });
+  return out;
+}
+
+/* ---------- render ---------- */
+const _meas = document.createElement('span');
+_meas.style.cssText = 'position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;text-transform:uppercase';
+document.body.appendChild(_meas);
+
+function fitName(el, txt, max = 132, box = null) {
+  const cs = getComputedStyle(el);
+  _meas.style.fontFamily = cs.fontFamily;
+  _meas.style.fontWeight = cs.fontWeight;
+  _meas.style.letterSpacing = cs.letterSpacing;
+  _meas.textContent = txt;
+  const unit = _meas.getBoundingClientRect().width || 1;      // largeur du mot à 16px
+  const target = (box || el.parentElement.getBoundingClientRect().width) - 8;
+  el.textContent = txt;
+  el.style.fontSize = Math.min(max, (16 * target) / unit) + 'px';
+}
+
+function renderTicks() {
+  $('#ticks').innerHTML = app.run.map((_, k) => {
+    const r = app.log[k];
+    return `<span class="${r ? (r.ok ? 'ok' : 'no') : ''}"></span>`;
+  }).join('');
+}
+
+function showRound() {
+  const it = app.run[app.i];
+  if (!it) return finish();
+  app.state = 'play';
+  $('#idx').textContent = String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
+  const n = $('#name');
+  n.classList.remove('out');
+  fitName(n, it.n);
+  n.classList.remove('in');
+  void n.offsetWidth;
+  n.classList.add('in');
+  $('#score').textContent = app.score;
+  $('#streak').textContent = app.streak;
+  renderTicks();
+  document.querySelectorAll('.ans').forEach(b => b.disabled = false);
+}
+
+function answer(choice) {
+  if (app.state !== 'play') return;
+  app.state = 'reveal';
+  const it = app.run[app.i];
+  const ok = choice === it.a;
+  if (ok) { app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak) }
+  else app.streak = 0;
+  app.log[app.i] = { n: it.n, a: it.a, ok };
+  if (navigator.vibrate) navigator.vibrate(ok ? 12 : [8, 40, 8]);
+  $('#score').textContent = app.score;
+  $('#streak').textContent = app.streak;
+  $('#name').classList.add('out');
+  document.querySelectorAll('.ans').forEach(b => b.disabled = true);
+
+  const f = $('#flood');
+  f.dataset.world = it.a;
+  f.classList.remove('closing');
+  $('#verdict').textContent = ok ? 'Pile' : 'Raté';
+  $('#verdict').classList.toggle('wrong', !ok);
+  fitName($('#rname'), it.n, 92, document.querySelector('.reveal-main').getBoundingClientRect().width);
+  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? 'Ikea · nom de catalogue' : 'Afrique · toponyme réel'}`;
+  $('#rtype').textContent = it.t;
+  $('#rfact').textContent = it.x;
+  $('#rnote').textContent = it.note || '';
+  $('#fidx').textContent = String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
+  $('#next').textContent = app.i === app.run.length - 1 ? 'Voir le score' : 'Manche suivante';
+  requestAnimationFrame(() => f.classList.add('open'));
+  renderTicks();
+}
+
+function nextRound() {
+  if (app.state !== 'reveal') return;
+  app.state = 'closing';
+  const f = $('#flood');
+  f.classList.remove('open');
+  f.classList.add('closing');
+  setTimeout(() => {
+    f.classList.remove('closing');
+    app.i++;
+    showRound();
+  }, 420);
+}
+
+function finish() {
+  app.state = 'result';
+  app.run.forEach((it, k) => {
+    const r = app.log[k];
+    $('#recap').insertAdjacentHTML('beforeend',
+      `<li><span class="r-name">${it.n.toUpperCase()}</span>
+       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : 'Afrique'}</span>
+       <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? 'juste' : 'raté'}</span></li>`);
+  });
+  $('#finalScore').textContent = app.score;
+  const missed = app.run.filter((_, k) => app.log[k] && !app.log[k].ok);
+  $('#finalLine').textContent = app.score === 10
+    ? 'Sans faute. Tu connais le catalogue et l’atlas.'
+    : missed.length ? 'Piégé par ' + missed.slice(0, 2).map(x => x.n).join(' et ') + (missed.length > 2 ? `, +${missed.length - 2}` : '') + '.'
+    : '—';
+  const best = store.get('koa.best', { score: 0, streak: 0 });
+  if (app.score > best.score) { best.score = app.score; store.set('koa.best', best) }
+  if (app.bestStreak > best.streak) { best.streak = app.bestStreak; store.set('koa.best', best) }
+  $('#best').textContent = `Record perso ${best.score}/10 · meilleure série ${best.streak}`;
+  $('#result').classList.add('show');
+}
+
+function start() {
+  app.run = buildRun(app.deck); app.i = 0; app.score = 0; app.streak = 0;
+  app.bestStreak = 0; app.log = [];
+  $('#recap').innerHTML = '';
+  $('#result').classList.remove('show');
+  showRound();
+}
+
+/* ---------- events ---------- */
+document.querySelectorAll('.ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
+$('#next').addEventListener('click', nextRound);
+$('#replay').addEventListener('click', start);
+addEventListener('keydown', e => {
+  if (app.state === 'play') {
+    if (e.key === '1' || e.key === 'ArrowLeft') answer('ikea');
+    if (e.key === '2' || e.key === 'ArrowRight') answer('africa');
+  } else if (app.state === 'reveal' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); nextRound() }
+});
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (app.state === 'play') fitName($('#name'), app.run[app.i].n) }, 120) });
+
+/* ---------- boot ---------- */
+fetch('data/deck.json').then(r => r.json()).then(deck => {
+  if (!Array.isArray(deck) || !deck.length) throw new Error('deck vide');
+  app.deck = deck;
+  const best = store.get('koa.best', { score: 0, streak: 0 });
+  $('#best').textContent = `Record perso ${best.score}/10 · meilleure série ${best.streak}`;
+  start();
+}).catch(err => {
+  $('#name').textContent = 'deck introuvable';
+  console.error(err);
+});
+</script>
+</body>
+</html>
