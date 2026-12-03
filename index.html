@@ -158,7 +158,11 @@ body{
 .ans:active .ans-k{color:var(--bone)}
 .ans:active .ans-s{color:rgba(243,235,224,.7)}
 .ans[disabled]{opacity:.35}
-.hint{grid-column:1/-1;margin:2px 0 -2px;text-align:center;font-size:11px;letter-spacing:.04em;color:var(--mute)}
+.hint{grid-column:1/-1;margin:2px 0 -2px;text-align:center;font-size:11px;letter-spacing:.04em;color:#B9AC9D}
+.quitbtn{grid-column:1/-1;display:none;background:none;border:0;color:rgba(243,235,224,.55);
+  font-family:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  padding:10px 0 2px;cursor:pointer}
+.quitbtn.on{display:block}
 
 /* ============ DUEL ============ */
 .duelscr{min-height:100dvh;align-items:center;justify-content:center;padding:24px var(--pad)}
@@ -343,7 +347,8 @@ body{
     <nav class="answers">
       <button class="ans ans-ikea" data-a="ikea"><span class="ans-k">Ikea</span><span class="ans-s">catalogue suédois</span></button>
       <button class="ans ans-afr" data-a="africa"><span class="ans-k">Afrique</span><span class="ans-s">toponyme africain</span></button>
-      <p class="hint">Un des deux camps n'invente rien. Devine lequel.</p>
+      <p class="hint" id="hint">Un des deux camps n'invente rien. Devine lequel.</p>
+      <button class="quitbtn" id="quit">Quitter la série</button>
     </nav>
   </div>
 </section>
@@ -509,7 +514,7 @@ function showRound() {
   n.classList.remove('in'); void n.offsetWidth; n.classList.add('in');
   $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
   $('#streak').textContent = app.mode === 'endless'
-    ? Math.max(app.streak, store.get('koa.bestEndless', { streak: 0 }).streak)
+    ? store.get('koa.bestEndless', { streak: 0 }).streak
     : app.streak;
   renderTicks();
   $$('.ans').forEach(b => b.disabled = false);
@@ -527,7 +532,7 @@ function answer(choice) {
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
   $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
   $('#streak').textContent = app.mode === 'endless'
-    ? Math.max(app.streak, store.get('koa.bestEndless', { streak: 0 }).streak)
+    ? store.get('koa.bestEndless', { streak: 0 }).streak
     : app.streak;
   $('#name').classList.add('out');
   $$('.ans').forEach(b => b.disabled = true);
@@ -552,7 +557,7 @@ function answer(choice) {
   img.src = it.img;
 
   $('#next').textContent = app.mode === 'endless'
-    ? (ok ? 'Continuer' : 'Voir le score')
+    ? 'Continuer'
     : (app.i === app.run.length - 1 ? 'Voir le score' : 'Manche suivante');
   const _open = () => f.classList.add('open');
   requestAnimationFrame(_open);
@@ -562,13 +567,6 @@ function answer(choice) {
 
 function nextRound() {
   if (app.state !== 'reveal') return;
-  const last = app.log[app.i];
-  if (app.mode === 'endless' && last && !last.ok) {         // une erreur clôt la série
-    app.state = 'closing';
-    $('#flood').classList.remove('open');
-    setTimeout(() => { $('#flood').classList.remove('closing'); finish(); }, 420);
-    return;
-  }
   app.state = 'closing';
   const f = $('#flood');
   f.classList.remove('open');
@@ -579,7 +577,7 @@ function nextRound() {
 function finish() {
   app.state = 'result';
   if (app.mode === 'endless') {
-    const got = app.log.filter(r => r && r.ok).length;       // la série s'arrête à la 1re erreur
+    const got = Math.max(app.bestStreak, app.streak);         // meilleure série de la session
     const best = store.get('koa.bestEndless', { streak: 0 });
     const record = Math.max(best.streak, got);
     store.set('koa.bestEndless', { streak: record });
@@ -587,8 +585,8 @@ function finish() {
     $('#result').querySelector('h2 small').textContent = 'd\u2019affilée';
     const lastItem = app.run[app.i];
     $('#finalLine').textContent = got === 0
-      ? (lastItem ? 'Éliminé d\u2019entrée sur ' + lastItem.n + '.' : '—')
-      : 'Série brisée' + (lastItem ? ' sur ' + lastItem.n : '') + (record === got ? ', nouveau record.' : '. Record ' + record + '.');
+      ? 'Aucune série tenue.'
+      : (record === got ? 'Nouveau record de série.' : 'Record ' + record + ' à battre.');
     $('#best').textContent = 'Meilleure série : ' + record;
     app.run.forEach((it, k) => {
       if (!it) return;
@@ -633,6 +631,8 @@ function resetRun(mode) {
   $('#scoreLabel').textContent = mode === 'endless' ? 'série' : '/10';
   $('#streakLabel').textContent = mode === 'endless' ? 'record' : 'série';
   $('#ticks').style.display = 'flex';   // la barre reste dans le flux, vide en mode infini
+  $('#quit').classList.toggle('on', mode === 'endless');
+  $('#hint').style.display = mode === 'endless' ? 'none' : 'block';
   show('game');
   app.run = mode === 'endless' ? [] : buildRun(app.deck);
   app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
@@ -863,6 +863,12 @@ $('#next').addEventListener('click', () => { if (app.mode !== 'duel') nextRound(
 $('#replay').addEventListener('click', () => {
   if (duel.ended) { duel.ended = false; duelAgain(); return }
   resetRun(app.mode);
+});
+$('#quit').addEventListener('click', () => {
+  if (app.mode !== 'endless') return;
+  const f = $('#flood');
+  f.classList.remove('open');
+  setTimeout(() => { app.state = 'result'; finish() }, 380);
 });
 $('#duelBtn').addEventListener('click', () => { show('duel'); dStatus('Prêt.'); });
 $('#duelCreate').addEventListener('click', duelCreate);
