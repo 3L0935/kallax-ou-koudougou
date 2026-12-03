@@ -1,26 +1,44 @@
 # PRODUCT
 
-**Nom** : KALLAX ou KOUDOUGOU
-**Type** : jeu web de devinette binaire, 10 manches, mobile-first.
-**Format** : un nom s'affiche, deux boutons, on devine si c'est un produit du catalogue IKEA ou un toponyme africain réel. Révélation immédiate avec la fiche (type de meuble + prix, ou pays + population).
+**Name**: KALLAX ou KOUDOUGOU
+**Type**: binary guessing game for the web, ten rounds, mobile-first.
+**Format**: one name appears, two buttons, the player guesses whether it is an
+IKEA catalogue product or a real African place name. Immediate reveal with the
+card: furniture type and price, or country and population.
 
-## Qui / où / quand
-Elo, sur son téléphone, le soir, souvent une main, dans les transports ou au lit. Une manche doit se jouer en moins de 5 secondes de décision. Tout doit tenir dans un pouce : deux boutons pleine largeur en bas, nom au centre.
+## Design context
+One-handed play, standing, in a rush: a round has to be decided in under five
+seconds. Everything must fit under a thumb, with two full-width buttons at the
+bottom and the name in the middle. Desktop is a first-class layout too, not a
+stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
 
-## Vérité produit
-- Les noms sont **réels** : catalogue IKEA US (juillet 2025, 30 511 produits, 2 511 noms uniques) et GeoNames (villes africaines ≥ 15 000 hab. + reliefs/régions).
-- La sélection est data-driven : noms IKEA dont le plus proche voisin africain est à forte similarité orthographique, et villes africaines proches d'un nom IKEA. Les pièges (EKET ≈ Eket au Nigeria, TUNNIS ≈ Tunis, BISSA ≈ Bissau) sont le cœur du jeu.
-- Après chaque réponse, la fiche révélée est une information vraie, pas une vanne : c'est ce qui fait la blague.
-- Images : photo produit IKEA, sinon photo Wikipédia vérifiée par proximité géographique (25 km), sinon photo Commons géolocalisée, sinon vue satellite muette avec pastille. Aucun blason, drapeau ni carte légendée (pas de script local à l'écran).
-- Statut de la réponse : pastille pleine verte « Juste » / rouge « Raté » en haut de la révélation, plus la barre de progression colorée. On ne peut pas se tromper sur ce qu'on vient de faire.
+## Product truth
+- Every name is **real**: IKEA US catalogue (July 2025, 30,511 products, 2,511
+  unique names) and GeoNames (African towns >= 15,000 inhabitants plus reliefs
+  and regions).
+- The selection is data-driven: IKEA names whose closest African neighbour has a
+  high spelling similarity, and African towns close to an IKEA name. The traps
+  (EKET / Eket in Nigeria, TUNNIS / Tunis, BISSA / Bissau) are the heart of the
+  game.
+- After each answer, the revealed card is true information, not a joke: that is
+  what makes the joke land.
+- Images: IKEA product photo, else a Wikipedia photo checked by geographic
+  proximity (25 km), else a geolocated Commons photo, else a silent satellite
+  tile with a pin. No crests, flags or captioned maps: no local script may
+  appear on screen.
+- Answer state: solid green "Right" / red "Wrong" pill at the top of the reveal,
+  plus the coloured progress bar. It is impossible to misread what just happened.
 
 ## Modes
-- Rapide : 10 manches, 5 IKEA / 5 Afrique en alternance stricte, 2 faciles puis moyennes et pièges mélangés.
-- Infini : une seule erreur arrête la série ; le tirage devient plus piégeux à mesure que la série monte, record gardé en localStorage.
-- Reveal : le camp gagnant inonde l'écran, la fiche monte.
-- Résultat : score, meilleure série, récap manche par manche, rejouer.
+- Quick: ten rounds, 5 IKEA / 5 Africa in strict alternation, easy ones first
+  then medium and traps mixed in.
+- Endless: a single mistake only resets the streak, the run never stops; the
+  draw gets trap-heavy as the streak grows, best streak in localStorage.
+- Reveal: the winning side floods the screen, the card slides up.
+- Score: score, best streak, round-by-round recap, replay.
+- Duel: two players, two devices, same ten names, 100 points per right answer
+  plus a speed bonus up to 200. WebRTC through PeerJS, no server.
 
-## Hors périmètre (POC)
-Pas de compte, pas de classement en ligne, pas de partage. 100 % statique, hébergé sur GitHub Pages.
-
-Assumptions (brief du 3/12/2026) : titre choisi par moi, règles déduites du format « LinkedIn ou Interpol ». Le pool est passé à 430 entrées, difficulté calculée par terciles de similarité.
+## Out of scope (POC)
+No accounts, no online leaderboard, no sharing. 100% static, hosted on GitHub
+Pages.
