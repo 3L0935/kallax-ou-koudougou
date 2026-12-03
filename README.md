@@ -5,14 +5,17 @@
 A name appears. Is it an IKEA catalogue product, or an African place name?
 Both exist for real — that is the whole problem.
 
-Ten rounds per game, 5 IKEA / 5 Africa, increasing difficulty. The reveal
-shows a verified card plus a picture: product photo, town photo, or a
+Ten rounds per game. How many IKEA cards and how many African ones is drawn at
+random (3 to 7 of each side, weighted toward 4/6 and 5/5), and no side ever comes
+up more than twice in a row, so you cannot read the answer off the rhythm. The
+reveal shows a verified card plus a picture: product photo, town photo, or a
 label-free satellite tile with a pin on the coordinates.
 
 ## Modes
 
-**Quick** — ten rounds, 5 IKEA / 5 Africa in strict alternation, easy cards first,
-traps mixed in as you go. Score out of ten at the end.
+**Quick** — ten rounds, random 3-7 split between IKEA and African cards (most
+often 4/6 or 5/5), never three of the same side in a row. Two easy cards to open,
+then medium and traps shuffled. Score out of ten at the end.
 
 **Endless** — the run never stops: a wrong answer resets the streak and nothing
 else, hit "Continue" and keep going. The draw gets trap-heavy as the streak

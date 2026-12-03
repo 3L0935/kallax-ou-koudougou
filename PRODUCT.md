@@ -30,8 +30,9 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
   plus the coloured progress bar. It is impossible to misread what just happened.
 
 ## Modes
-- Quick: ten rounds, 5 IKEA / 5 Africa in strict alternation, easy ones first
-  then medium and traps mixed in.
+- Quick: ten rounds, the IKEA / Africa split is drawn at random between 3 and 7
+  (weighted toward 4/6 and 5/5), with never more than two cards of the same side
+  in a row. Two easy cards to open, then medium and traps shuffled.
 - Endless: a single mistake only resets the streak, the run never stops; the
   draw gets trap-heavy as the streak grows, best streak in localStorage.
 - Reveal: the winning side floods the screen, the card slides up.
