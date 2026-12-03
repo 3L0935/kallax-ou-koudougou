@@ -1,12 +1,22 @@
 # KALLAX ou KOUDOUGOU
 
+**En ligne : https://3l0935.github.io/ikea-ou-koudougou/** (GitHub Pages, repo public)
+
 Un nom s'affiche. C'est un produit du catalogue IKEA ou un toponyme africain ?
 Les deux existent pour de vrai, c'est tout le problème.
 
 10 manches, 5 IKEA / 5 Afrique, difficulté croissante. À la révélation : fiche
 vérifiée + photo (produit, ville ou carte muette avec pastille).
 
-## Lancer
+## Mettre à jour
+```
+./publish.sh "ce que j'ai changé"        # commit + push, rebuild Pages en ~40 s
+REBUILD=1 ./publish.sh "nouveau deck"    # régénère données + images avant de publier
+```
+Le fichier à toucher pour le contenu : `tools/build_deck.py` (les libellés FR),
+puis `python3 tools/build_deck.py`. La difficulté se recalcule toute seule.
+
+## Lancer en local
 ```
 python3 -m http.server 8899 --bind 0.0.0.0
 ```
