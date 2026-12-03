@@ -465,8 +465,10 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.ra
 const normName = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 
 function mixedSides(n) {
-  // entre 3 et 7 cartes d'un même camp, tirage au sort, jamais plus de deux d'affilée
-  const k = 3 + Math.floor(Math.random() * (n - 6 + 1));   // 3..7 pour n = 10
+  // entre 3 et 7 cartes d'un même camp, avec 5/5 et 4-6 les plus fréquents
+  const W = { 3: 1, 4: 3, 5: 4, 6: 3, 7: 1 };
+  let k = 5, pick = Math.random() * 12;
+  for (const [v, w] of Object.entries(W)) { pick -= w; if (pick <= 0) { k = Number(v); break } }
   const out = [], left = { ikea: k, africa: n - k };
   for (let i = 0; i < n; i++) {
     const ok = s => left[s] > 0 && !(out.length >= 2 && out[i - 1] === s && out[i - 2] === s);
