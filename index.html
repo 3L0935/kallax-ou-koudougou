@@ -21,21 +21,16 @@
   unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 
 :root{
-  --ink:#0D0B0A; --bone:#F3EBE0; --mute:#B9AC9D;
-  --line:rgba(243,235,224,.13);
-  --ikea-deep:#1B2A6B; --ikea:#3A56C8; --ikea-lit:#A3B4FF;
-  --afr-deep:#511F0C; --afr:#A2481F; --afr-lit:#F2A46F;
+  --ink:#0D0B0A; --bone:#F3EBE0; --mute:#B9AC9D; --line:rgba(243,235,224,.13);
+  --ikea:#3A56C8; --ikea-lit:#A3B4FF; --afr:#A2481F; --afr-lit:#F2A46F;
   --good:#7BE495; --bad:#FF6B4A;
   --ease:cubic-bezier(.16,1,.3,1);
   --pad:18px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
-body{
-  margin:0;background:var(--ink);color:var(--bone);
-  font-family:"Archivo",system-ui,sans-serif;font-size:15px;
-  overscroll-behavior:none;touch-action:manipulation;-webkit-font-smoothing:antialiased;
-}
+body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",system-ui,sans-serif;
+  font-size:15px;overscroll-behavior:none;touch-action:manipulation;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--afr);color:var(--bone)}
 :focus-visible{outline:2px solid var(--bone);outline-offset:3px}
 .screen{display:none}
@@ -54,67 +49,50 @@ body{
                    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 52px)}
 .home-half.hw-red::after{content:"";position:absolute;inset:0;
   background-image:repeating-radial-gradient(circle at 82% 8%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px)}
-.home-word{
-  position:relative;z-index:1;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
-  font-size:64px;line-height:.82;letter-spacing:.01em;text-transform:uppercase;
-  color:var(--bone);white-space:nowrap;margin:0;
-}
+.home-word{position:relative;z-index:1;font-family:"Instrument Serif",Georgia,serif;font-weight:400;
+  font-size:64px;line-height:.82;letter-spacing:.01em;text-transform:uppercase;color:var(--bone);
+  white-space:nowrap;margin:0}
 .home-half.hw-blue .home-word{animation:slideUp .8s var(--ease) both}
 .home-half.hw-red .home-word{animation:slideDown .8s var(--ease) .06s both}
 @keyframes slideUp{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
 @keyframes slideDown{from{opacity:0;transform:translateY(-30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-.home-top{
-  position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 20px);z-index:3;text-align:center;
-  font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(243,235,224,.55);
-}
-.seam{
-  position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;
-  display:flex;align-items:center;justify-content:center;pointer-events:none;
-}
-.seam::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;
-  background:rgba(243,235,224,.18)}
-.seam span{
-  background:var(--ink);color:var(--mute);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
-  padding:7px 14px;border-radius:99px;border:1px solid rgba(243,235,224,.18);
-  font-weight:600;font-style:normal;
-}
-.home-foot{
-  position:absolute;left:0;right:0;bottom:0;z-index:3;
-  padding:86px var(--pad) calc(env(safe-area-inset-bottom) + 16px);
-  display:grid;gap:14px;
-  background:linear-gradient(to top,rgba(13,11,10,.95) 0%,rgba(13,11,10,.82) 42%,rgba(13,11,10,0) 100%);
-}
-.lead{
-  margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.82);
-  max-width:34ch;letter-spacing:.005em;
-}
+.home-top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 18px);z-index:3;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,235,224,.55)}
+.langsw{display:flex;border:1px solid rgba(243,235,224,.3);border-radius:99px;overflow:hidden}
+.langsw button{background:none;border:0;color:rgba(243,235,224,.6);font-family:inherit;font-size:11px;
+  font-weight:700;letter-spacing:.1em;padding:5px 9px;cursor:pointer}
+.langsw button[aria-pressed="true"]{background:var(--bone);color:#151110}
+.seam{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:2;
+  display:flex;align-items:center;justify-content:center;pointer-events:none}
+.seam::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(243,235,224,.18)}
+.seam span{background:var(--ink);color:var(--mute);font-size:11px;letter-spacing:.3em;text-transform:uppercase;
+  padding:7px 14px;border-radius:99px;border:1px solid rgba(243,235,224,.18);font-weight:600}
+.home-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:86px var(--pad) calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:12px;
+  background:linear-gradient(to top,rgba(13,11,10,.95) 0%,rgba(13,11,10,.82) 42%,rgba(13,11,10,0) 100%)}
+.lead{margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.82);max-width:36ch}
 .lead b{font-weight:600;color:var(--bone)}
-.cta{
-  min-height:58px;border:0;border-radius:14px;background:var(--bone);color:#151110;
+.cta{min-height:58px;border:0;border-radius:14px;background:var(--bone);color:#151110;
   font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
-  cursor:pointer;transition:transform .18s var(--ease),opacity .2s;
-}
+  cursor:pointer;transition:transform .18s var(--ease),opacity .2s}
 .cta:active{transform:scale(.985)}
+.cta:disabled{opacity:.6;cursor:default}
 .cta-ghost{background:transparent;color:var(--bone);border:1px solid rgba(243,235,224,.32);min-height:50px}
-.foot-meta{
-  display:flex;justify-content:space-between;gap:10px;
-  font-size:11px;letter-spacing:.06em;color:rgba(243,235,224,.6);
-}
+.foot-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.06em;
+  color:rgba(243,235,224,.6)}
 .foot-meta b{font-weight:600;color:rgba(243,235,224,.85);font-variant-numeric:tabular-nums}
 
 /* ============ JEU ============ */
-.wrap{
-  min-height:100dvh;max-width:620px;margin:0 auto;display:grid;
-  grid-template-rows:auto auto 1fr auto;
-  padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);
-  gap:14px;
-}
+.wrap{width:100%;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
+  padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);gap:14px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .wordmark{font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.6;text-transform:uppercase}
 .wordmark .w-ikea{color:var(--ikea-lit)}
 .wordmark .w-afr{color:var(--afr-lit)}
 .wordmark i{font-style:normal;color:var(--mute);letter-spacing:.12em;margin:0 .3em}
-.wordmark small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;color:rgba(243,235,224,.55);text-transform:none;margin-top:2px}
+.wordmark small{display:block;font-size:11px;font-weight:500;letter-spacing:.08em;
+  color:rgba(243,235,224,.55);text-transform:none;margin-top:2px}
 .tally{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
 .tally-item{display:flex;align-items:baseline;gap:2px;font-size:13px;font-weight:600}
 .tally-item small{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
@@ -131,21 +109,17 @@ body{
 .timerbar.on{opacity:1}
 .timerbar i{display:block;height:100%;width:100%;background:var(--bone);border-radius:2px;
   transform-origin:left;transition:transform 5s linear}
-.name{
-  margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:96px;
+.name{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:96px;
   line-height:.86;letter-spacing:.005em;text-transform:uppercase;text-align:center;white-space:nowrap;
-  transition:transform .5s var(--ease),filter .45s var(--ease),opacity .4s var(--ease);
-}
+  transition:transform .5s var(--ease),filter .45s var(--ease),opacity .4s var(--ease)}
 .name.in{animation:nameIn .62s var(--ease) both}
 .name.out{transform:translateY(-26px) scale(.985);filter:blur(9px);opacity:0;transition-duration:.34s}
 @keyframes nameIn{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ans{
-  appearance:none;border:1px solid var(--line);border-radius:16px;background:transparent;
-  color:var(--bone);font-family:inherit;cursor:pointer;min-height:88px;padding:16px 12px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  transition:background .28s var(--ease),border-color .28s var(--ease),transform .18s var(--ease);
-}
+.ans{appearance:none;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--bone);
+  font-family:inherit;cursor:pointer;min-height:88px;padding:16px 12px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:5px;
+  transition:background .28s var(--ease),border-color .28s var(--ease),transform .18s var(--ease)}
 .ans-k{font-size:15px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
 .ans-s{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);font-weight:500}
 .ans-ikea{background:linear-gradient(180deg,rgba(58,86,200,.20),rgba(58,86,200,.07));border-color:rgba(163,180,255,.22)}
@@ -156,12 +130,10 @@ body{
 .ans-ikea:active{background:var(--ikea);border-color:var(--ikea)}
 .ans-afr:active{background:var(--afr);border-color:var(--afr)}
 .ans:active .ans-k{color:var(--bone)}
-.ans:active .ans-s{color:rgba(243,235,224,.7)}
 .ans[disabled]{opacity:.35}
 .hint{grid-column:1/-1;margin:2px 0 -2px;text-align:center;font-size:11px;letter-spacing:.04em;color:#B9AC9D}
 .quitbtn{grid-column:1/-1;display:none;background:none;border:0;color:rgba(243,235,224,.55);
-  font-family:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  padding:10px 0 2px;cursor:pointer}
+  font-family:inherit;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:10px 0 2px;cursor:pointer}
 .quitbtn.on{display:block}
 
 /* ============ DUEL ============ */
@@ -177,22 +149,16 @@ body{
 .wait-dots i:nth-child(3){animation-delay:.4s}
 @keyframes pulse{0%,100%{opacity:.2}50%{opacity:.9}}
 #lobbyWaiting{display:grid;gap:10px}
-#lobbyWaiting[hidden]{display:none}
+#lobbyWaiting[hidden],#lobbyActions[hidden]{display:none}
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  border:1px solid rgba(243,235,224,.22);border-radius:14px;padding:12px 14px;
-  background:rgba(243,235,224,.04)}
-.codebox[hidden]{display:none}
+  border:1px solid rgba(243,235,224,.22);border-radius:14px;padding:12px 14px;background:rgba(243,235,224,.04)}
 .codev{font-size:28px;font-weight:700;letter-spacing:.34em;font-variant-numeric:tabular-nums}
-.copybtn{background:none;border:1px solid rgba(243,235,224,.28);border-radius:99px;
-  color:var(--bone);font-family:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
-  padding:8px 12px;cursor:pointer}
-.joinrow{display:grid;grid-template-columns:1fr auto;gap:10px}
-.joinrow input{
-  min-width:0;width:100%;
-  background:transparent;border:1px solid rgba(243,235,224,.28);border-radius:14px;color:var(--bone);
-  font-family:inherit;font-size:18px;font-weight:700;letter-spacing:.32em;text-align:center;
-  text-transform:uppercase;padding:0 12px;min-height:50px;
-}
+.copybtn{background:none;border:1px solid rgba(243,235,224,.28);border-radius:99px;color:var(--bone);
+  font-family:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;cursor:pointer}
+.joinrow{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:10px}
+.joinrow input{min-width:0;width:100%;background:transparent;border:1px solid rgba(243,235,224,.28);
+  border-radius:14px;color:var(--bone);font-family:inherit;font-size:18px;font-weight:700;
+  letter-spacing:.32em;text-align:center;text-transform:uppercase;padding:0 12px;min-height:50px}
 .joinrow input::placeholder{color:rgba(243,235,224,.35);letter-spacing:.2em;font-size:14px}
 .joinrow .cta{min-height:50px;padding:0 18px;font-size:11px}
 .duel-status{margin:4px 0 0;font-size:12px;letter-spacing:.04em;color:var(--mute);min-height:1.4em}
@@ -200,12 +166,10 @@ body{
   letter-spacing:.14em;text-transform:uppercase;padding:10px;cursor:pointer}
 
 /* ============ REVELATION ============ */
-.flood{
-  position:fixed;left:0;right:0;top:0;height:100dvh;z-index:20;display:flex;flex-direction:column;
+.flood{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:20;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
   clip-path:inset(100% 0 0 0);transition:clip-path .66s var(--ease);
-  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
-}
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .flood[data-world="ikea"]{background:radial-gradient(135% 95% at 50% -10%,#3B57CB 0%,#23357F 52%,#161F4E 100%)}
 .flood[data-world="africa"]{background:radial-gradient(135% 95% at 50% -10%,#B74D1E 0%,#7C2F12 52%,#511F0C 100%)}
 .flood[data-world="ikea"]::before{content:"";position:absolute;inset:0;pointer-events:none;
@@ -215,63 +179,46 @@ body{
   background-image:repeating-radial-gradient(circle at 82% 12%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px)}
 .flood.open{clip-path:inset(0 0 0 0)}
 .flood.closing{clip-path:inset(0 0 100% 0);transition-duration:.46s}
-
-.reveal{
-  position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;
-  max-width:620px;margin:0 auto;width:100%;opacity:0;transform:translateY(14px);
-}
+.reveal{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;
+  max-width:620px;margin:0 auto;width:100%;opacity:0;transform:translateY(14px)}
 .flood.open .reveal{opacity:1;transform:none;transition:opacity .5s var(--ease) .16s,transform .6s var(--ease) .16s}
 .flood-top{display:flex;align-items:center;justify-content:space-between;flex-shrink:0;gap:10px}
-.verdict{
-  display:inline-flex;align-items:center;gap:8px;flex-shrink:0;
-  font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
-  padding:8px 13px;border-radius:99px;color:#141110;background:var(--good);
-}
+.verdict{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-size:11px;font-weight:700;
+  letter-spacing:.18em;text-transform:uppercase;padding:8px 13px;border-radius:99px;color:#141110;background:var(--good)}
 .verdict.wrong{background:var(--bad)}
 .verdict::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55}
 .flood-idx{font-size:11px;letter-spacing:.14em;color:rgba(243,235,224,.65);font-variant-numeric:tabular-nums}
-.reveal-name{
-  font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-transform:uppercase;
-  font-size:72px;line-height:.9;margin:16px 0 14px;letter-spacing:.005em;white-space:nowrap;
-}
-.shot{
-  position:relative;width:100%;flex:1 1 auto;min-height:150px;max-height:38vh;
-  border-radius:14px;overflow:hidden;background:rgba(0,0,0,.18);
-}
+.reveal-name{font-family:"Instrument Serif",Georgia,serif;font-weight:400;text-transform:uppercase;
+  font-size:72px;line-height:.9;margin:16px 0 14px;letter-spacing:.005em;white-space:nowrap}
+.shot{position:relative;width:100%;flex:1 1 auto;min-height:150px;max-height:44vh;
+  border-radius:14px;overflow:hidden;background:rgba(0,0,0,.18)}
 .shot img{width:100%;height:100%;display:block;object-fit:cover;opacity:0;transform:scale(1.03);
   transition:opacity .6s var(--ease) .24s,transform .9s var(--ease) .24s}
 .flood.open .shot img{opacity:1;transform:none}
 .flood[data-world="ikea"] .shot{background:#fff}
 .flood[data-world="ikea"] .shot img{object-fit:contain;padding:10px}
 .shot.none{display:none}
-.reveal-main{margin-top:16px;padding-top:0}
-.reveal-ans{
-  display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;
-  letter-spacing:.18em;text-transform:uppercase;padding-bottom:12px;
-  border-bottom:1px solid rgba(243,235,224,.28);
-}
+.reveal-main{margin-top:16px}
+.reveal-ans{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid rgba(243,235,224,.28)}
 .reveal-ans .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .reveal-type{font-family:"Instrument Serif",Georgia,serif;font-size:25px;line-height:1.15;margin:14px 0 5px}
 .reveal-fact{margin:0;font-size:12.5px;letter-spacing:.03em;color:rgba(243,235,224,.8)}
 .reveal-note{margin:10px 0 0;font-family:"Instrument Serif",Georgia,serif;font-style:italic;
   font-size:18px;line-height:1.35}
 .reveal-note:empty{display:none}
-.next{
-  position:sticky;bottom:0;z-index:2;
-  margin-top:16px;width:100%;min-height:56px;border:0;border-radius:14px;cursor:pointer;flex-shrink:0;
-  box-shadow:0 -18px 22px -12px rgba(0,0,0,.45);
+.next{position:sticky;bottom:0;z-index:2;margin-top:16px;width:100%;min-height:56px;border:0;
+  border-radius:14px;cursor:pointer;flex-shrink:0;box-shadow:0 -18px 22px -12px rgba(0,0,0,.45);
   background:var(--bone);color:#151110;font-family:inherit;font-size:12px;font-weight:700;
-  letter-spacing:.16em;text-transform:uppercase;transition:transform .18s var(--ease),opacity .2s;
-}
+  letter-spacing:.16em;text-transform:uppercase;transition:transform .18s var(--ease),opacity .2s}
 .next:active{transform:scale(.985);opacity:.9}
+.next:disabled{opacity:.75}
 
 /* ============ RESULTAT ============ */
-.result{
-  position:fixed;left:0;right:0;top:0;height:100dvh;z-index:30;display:none;flex-direction:column;
+.result{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:30;display:none;flex-direction:column;
   background:var(--ink);overflow-y:auto;
   padding:calc(env(safe-area-inset-top) + 22px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
-  max-width:620px;margin:0 auto;
-}
+  max-width:620px;margin:0 auto}
 .result.show{display:flex;animation:nameIn .5s var(--ease) both}
 .result h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(58px,17vw,86px);
   margin:0;line-height:.9;letter-spacing:-.01em}
@@ -294,7 +241,7 @@ body{
   text-transform:uppercase;cursor:pointer}
 .best{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--mute);margin:0}
 
-/* écrans courts : on resserre la révélation pour que le bouton reste atteignable */
+/* écrans courts */
 @media (max-height:720px){
   .reveal-name{font-size:clamp(28px,8vh,52px);margin:8px 0 6px}
   .shot{min-height:100px;max-height:23vh}
@@ -312,7 +259,41 @@ body{
   .reveal-note{display:none}
   .answers .hint{display:none}
 }
-@media (min-width:640px){ .wrap{padding-left:24px;padding-right:24px} .name{font-size:120px} }
+
+/* écrans larges : le jeu n'est pas que mobile */
+@media (min-width:900px){
+  :root{--pad:28px}
+  .wrap{max-width:960px;gap:22px;
+    padding-top:calc(env(safe-area-inset-top) + 26px);padding-bottom:calc(env(safe-area-inset-bottom) + 26px)}
+  .stage{padding:0}
+  .name{font-size:190px}
+  .answers{max-width:760px;width:100%;margin:0 auto;gap:14px}
+  .ans{min-height:104px}
+  .ans-ikea:hover{background:rgba(58,86,200,.16)}
+  .ans-afr:hover{background:rgba(162,72,31,.16)}
+  .hint{font-size:11.5px;margin-top:6px}
+  .wordmark{font-size:12px}
+  .tally-item{font-size:15px}
+  .ticks{max-width:760px;width:100%;margin:0 auto}
+  .home-word{font-size:112px}
+  .home-foot{padding:120px 0 calc(env(safe-area-inset-bottom) + 24px);
+    max-width:560px;left:50%;transform:translateX(-50%);width:100%}
+  .cta{min-height:54px}
+  .cta:hover{opacity:.92}
+  .reveal{max-width:820px}
+  .reveal-name{font-size:96px}
+  .shot{max-height:46vh}
+  .reveal-type{font-size:30px}
+  .reveal-fact{font-size:13.5px}
+  .reveal-note{font-size:20px}
+  .next{max-width:520px;align-self:center}
+  .result{max-width:820px}
+  .recap{max-width:640px}
+  .duelbox{max-width:520px}
+  .duel-h{font-size:64px}
+  .copybtn:hover,.linkbtn:hover{color:var(--bone)}
+  .ans:focus-visible,.cta:focus-visible,.next:focus-visible{outline-offset:4px}
+}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .flood{clip-path:inset(0)!important}
@@ -327,16 +308,22 @@ body{
     <div class="home-half hw-blue"><h1 class="home-word" id="hw-ikea">Kallax</h1></div>
     <div class="home-half hw-red"><h1 class="home-word" id="hw-afr">Koudougou</h1></div>
   </div>
-  <div class="home-top"><span>un nom, deux mondes</span></div>
-  <div class="seam"><span>ou</span></div>
+  <div class="home-top">
+    <span data-i18n="tagline">un nom, deux mondes</span>
+    <span class="langsw" role="group" aria-label="Language">
+      <button data-lang="fr" aria-pressed="true">FR</button>
+      <button data-lang="en" aria-pressed="false">EN</button>
+    </span>
+  </div>
+  <div class="seam"><span data-i18n="or">ou</span></div>
   <div class="home-foot">
-    <p class="lead">Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.</p>
-    <button class="cta" id="play">Partie rapide · 10 manches</button>
-    <button class="cta cta-ghost" id="endless">Mode infini · sans filet</button>
-    <button class="cta cta-ghost" id="duelBtn">Duel en ligne · à deux</button>
+    <p class="lead" data-i18n-html="lead">Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.</p>
+    <button class="cta" id="play" data-i18n="play">Partie rapide · 10 manches</button>
+    <button class="cta cta-ghost" id="endless" data-i18n="endless">Mode infini · sans filet</button>
+    <button class="cta cta-ghost" id="duelBtn" data-i18n="duel">Duel en ligne · à deux</button>
     <div class="foot-meta">
-      <span><b id="deckCount">430</b> noms réels</span>
-      <span id="homeBest">record —</span>
+      <span><b id="deckCount">0</b> <span data-i18n="namesLabel">noms réels</span></span>
+      <span id="homeBest">—</span>
     </div>
   </div>
 </section>
@@ -346,8 +333,8 @@ body{
   <div class="wrap">
     <header class="top">
       <div class="wordmark">
-        <span class="w-ikea">Kallax</span> <i>ou</i> <span class="w-afr">Koudougou</span>
-        <small>un nom, deux mondes</small>
+        <span class="w-ikea">Kallax</span> <i data-i18n="or">ou</i> <span class="w-afr">Koudougou</span>
+        <small data-i18n="tagline">un nom, deux mondes</small>
       </div>
       <div class="tally">
         <span class="tally-item"><span id="score">0</span><small id="scoreLabel">/10</small></span>
@@ -362,10 +349,16 @@ body{
       <div class="timerbar" id="timerbar"><i id="timerfill"></i></div>
     </div>
     <nav class="answers">
-      <button class="ans ans-ikea" data-a="ikea"><span class="ans-k">Ikea</span><span class="ans-s">catalogue suédois</span></button>
-      <button class="ans ans-afr" data-a="africa"><span class="ans-k">Afrique</span><span class="ans-s">toponyme africain</span></button>
-      <p class="hint" id="hint">Un des deux camps n'invente rien. Devine lequel.</p>
-      <button class="quitbtn" id="quit">Quitter la série</button>
+      <button class="ans ans-ikea" data-a="ikea">
+        <span class="ans-k" id="ansIkea">Ikea</span>
+        <span class="ans-s" data-i18n="ansIkeaSub">catalogue suédois</span>
+      </button>
+      <button class="ans ans-afr" data-a="africa">
+        <span class="ans-k" id="ansAfr">Afrique</span>
+        <span class="ans-s" data-i18n="ansAfrSub">toponyme africain</span>
+      </button>
+      <p class="hint" id="hint" data-i18n="hint">Un des deux camps n'invente rien. Devine lequel.</p>
+      <button class="quitbtn" id="quit" data-i18n="quit">Quitter la série</button>
     </nav>
   </div>
 </section>
@@ -374,27 +367,27 @@ body{
 <section class="screen duelscr" id="duel">
   <div class="duelbox">
     <p class="duel-h">Duel</p>
-    <p class="duel-p">Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
+    <p class="duel-p" data-i18n="duelLead">Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
     <div id="lobbyActions">
-      <button class="cta" id="duelCreate">Créer une partie</button>
+      <button class="cta" id="duelCreate" data-i18n="create">Créer une partie</button>
       <div class="joinrow">
-        <input id="duelCode" placeholder="CODE" maxlength="6" autocapitalize="characters"
-               autocomplete="off" spellcheck="false" inputmode="text">
-        <button class="cta cta-ghost" id="duelJoin">Rejoindre</button>
+        <input id="duelCode" maxlength="6" autocapitalize="characters" autocomplete="off"
+               spellcheck="false" inputmode="text" data-i18n-ph="codePh" placeholder="CODE">
+        <button class="cta cta-ghost" id="duelJoin" data-i18n="join">Rejoindre</button>
       </div>
     </div>
     <div id="lobbyWaiting" hidden>
-      <p class="wait-head">Fais taper ce code<br>sur l'autre téléphone</p>
+      <p class="wait-head" data-i18n-html="waitingHead">Fais taper ce code<br>sur l'autre téléphone</p>
       <div class="codebox" id="codeBox">
         <span class="codev" id="codeValue">······</span>
-        <button class="copybtn" id="codeCopy">copier</button>
+        <button class="copybtn" id="codeCopy" data-i18n="copy">copier</button>
       </div>
-      <p class="wait-hint">Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.</p>
+      <p class="wait-hint" data-i18n="waitingHint">Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.</p>
       <p class="wait-dots"><i></i><i></i><i></i></p>
     </div>
-    <button class="cta cta-ghost" id="duelCancel" hidden>Annuler</button>
-    <p class="duel-status" id="duelStatus">Prêt.</p>
-    <button class="linkbtn" id="duelBack">Retour à l'accueil</button>
+    <button class="cta cta-ghost" id="duelCancel" hidden data-i18n="cancel">Annuler</button>
+    <p class="duel-status" id="duelStatus">—</p>
+    <button class="linkbtn" id="duelBack" data-i18n="home">Retour à l'accueil</button>
   </div>
 </section>
 
@@ -402,44 +395,149 @@ body{
 <div class="flood" id="flood" aria-live="polite">
   <div class="reveal">
     <div class="flood-top">
-      <div class="verdict" id="verdict">Juste</div>
+      <div class="verdict" id="verdict">—</div>
       <span class="flood-idx" id="fidx">01 / 10</span>
     </div>
     <h2 class="reveal-name" id="rname">—</h2>
     <div class="shot" id="rshot"></div>
     <div class="reveal-main">
-      <div class="reveal-ans" id="rans"><span class="dot"></span>Ikea · nom de catalogue</div>
+      <div class="reveal-ans" id="rans"><span class="dot"></span>—</div>
       <p class="reveal-type" id="rtype">—</p>
       <p class="reveal-fact" id="rfact">—</p>
       <p class="reveal-note" id="rnote"></p>
     </div>
-    <button class="next" id="next">Manche suivante</button>
+    <button class="next" id="next">—</button>
   </div>
 </div>
 
 <!-- ================= RESULTAT ================= -->
 <div class="result" id="result">
-  <h2><span id="finalScore">0</span><small>sur 10</small></h2>
+  <h2><span id="finalScore">0</span><small id="finalUnit">sur 10</small></h2>
   <p class="result-line" id="finalLine">—</p>
   <ul class="recap" id="recap"></ul>
   <div class="result-actions">
     <button class="replay" id="replay">Rejouer</button>
-    <button class="ghost" id="toHome">Retour à l'accueil</button>
+    <button class="ghost" id="toHome" data-i18n="home">Retour à l'accueil</button>
     <p class="best" id="best"></p>
   </div>
 </div>
 
 <script src="assets/vendor/peerjs.min.js"></script>
 <script>
+/* ============================================================
+   Traductions FR / EN
+   ============================================================ */
+const STR = {
+  fr: {
+    tagline: "un nom, deux mondes", or: "ou",
+    lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.",
+    play: "Partie rapide · 10 manches", endless: "Mode infini · sans filet", duel: "Duel en ligne · à deux",
+    namesLabel: "noms réels", bestNone: "record —", bestRun: "record {s}/10", bestStreak: "série {k}",
+    ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Afrique", ansAfrSub: "toponyme africain",
+    hint: "Un des deux camps n'invente rien. Devine lequel.", quit: "Quitter la série",
+    streak: "série", record: "record", you: "toi", them: "lui", starting: "ça commence",
+    right: "Juste", wrong: "Raté", gain: "Juste +{g}", ikeaName: "Ikea · nom de catalogue",
+    afrName: "Afrique · toponyme réel", catSrc: "catalogue IKEA US 2025", popUnit: "hab.",
+    next: "Manche suivante", seeScore: "Voir le score", keep: "Continuer",
+    waitingOpp: "En attente de l'adversaire…", of10: "sur 10", inRow: "d'affilée",
+    perfect: "Sans faute. Tu connais le catalogue et l'atlas.",
+    trapped: "Piégé par {a} et {b}.", trapped1: "Piégé par {a}.",
+    trappedMore: "Piégé par {a}, {b} et {n} autre{s}.",
+    recordLine: "Record {s}/10 · série max {k}", replay: "Rejouer", newStreak: "Nouvelle série",
+    rematch: "Revanche", home: "Retour à l'accueil",
+    duelTail: "Mêmes 10 noms pour les deux, points à la vitesse.",
+    noStreak: "Aucune série tenue.", newRecord: "Nouveau record de série.",
+    beatRecord: "Record {k} à battre.", bestStreakLbl: "Meilleure série : {k}",
+    win: "victoire.", lose: "défaite.", draw: "égalité.", themScore: "Eux : {s}",
+    duelLead: "Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).",
+    create: "Créer une partie", creating: "Création…", join: "Rejoindre", codePh: "CODE",
+    ready: "Prêt.", connecting: "Connexion à {c}…", connected: "Adversaire prêt.",
+    waitingHead: "Fais taper ce code<br>sur l'autre téléphone",
+    waitingHint: "Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.",
+    copy: "copier", copied: "copié", cancel: "Annuler",
+    err6: "Il faut 6 caractères.", errNoAnswer: "Ce code ne répond pas. Vérifie-le et réessaie.",
+    errTaken: "Ce code vient d'être pris, on retente.",
+    errServer: "Serveur de mise en relation injoignable. Réessaie dans un instant.",
+    errBrowser: "Ce navigateur ne gère pas le pair-à-pair.", errGeneric: "Échec de la connexion ({t}).",
+    peerDown: "PeerJS indisponible.", oppLeft: "Adversaire déconnecté.", waitRematch: "En attente de la revanche…",
+    rightLbl: "juste", wrongLbl: "raté"
+  },
+  en: {
+    tagline: "one name, two worlds", or: "or",
+    lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>an African town</b>. Both exist for real, that's the whole problem.",
+    play: "Quick round · 10 cards", endless: "Endless mode · no safety net", duel: "Online duel · 1v1",
+    namesLabel: "real names", bestNone: "best —", bestRun: "best {s}/10", bestStreak: "streak {k}",
+    ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Africa", ansAfrSub: "African place name",
+    hint: "One side is a real name. Guess which.", quit: "End the streak",
+    streak: "streak", record: "best", you: "you", them: "them", starting: "here we go",
+    right: "Right", wrong: "Wrong", gain: "Right +{g}", ikeaName: "Ikea · catalog name",
+    afrName: "Africa · real place", catSrc: "IKEA US catalogue 2025", popUnit: "people",
+    next: "Next card", seeScore: "See the score", keep: "Continue",
+    waitingOpp: "Waiting for the other player…", of10: "out of 10", inRow: "in a row",
+    perfect: "Flawless. You know the catalogue and the atlas.",
+    trapped: "Caught out by {a} and {b}.", trapped1: "Caught out by {a}.",
+    trappedMore: "Caught out by {a}, {b} and {n} more.",
+    recordLine: "Best {s}/10 · max streak {k}", replay: "Play again", newStreak: "New streak",
+    rematch: "Rematch", home: "Back to home",
+    duelTail: "Same 10 names for both, points for speed.",
+    noStreak: "No streak kept.", newRecord: "New streak record.",
+    beatRecord: "Record of {k} to beat.", bestStreakLbl: "Best streak: {k}",
+    win: "you win.", lose: "you lose.", draw: "a draw.", themScore: "Them: {s}",
+    duelLead: "Same 10 names, two phones. Right answer = 100 points, plus a speed bonus (up to 200).",
+    create: "Create a game", creating: "Creating…", join: "Join", codePh: "CODE",
+    ready: "Ready.", connecting: "Connecting to {c}…", connected: "Opponent ready.",
+    waitingHead: "Get them to type this code<br>on the other phone",
+    waitingHint: "They open the game, pick « Online duel », type the code and hit Join.",
+    copy: "copy", copied: "copied", cancel: "Cancel",
+    err6: "The code is 6 characters.", errNoAnswer: "That code doesn't answer. Check it and try again.",
+    errTaken: "That code was just taken, trying again.",
+    errServer: "Matchmaking server unreachable. Try again in a moment.",
+    errBrowser: "This browser can't do peer-to-peer.", errGeneric: "Connection failed ({t}).",
+    peerDown: "PeerJS unavailable.", oppLeft: "Opponent disconnected.", waitRematch: "Waiting for the rematch…",
+    rightLbl: "right", wrongLbl: "wrong"
+  }
+};
+
+let LANG = 'fr';
+try { LANG = localStorage.getItem('koa.lang') === 'en' ? 'en' : 'fr' } catch (e) {}
+const t = (k, vars) => {
+  let s = (STR[LANG] && STR[LANG][k]) || STR.fr[k] || k;
+  if (vars) for (const v in vars) s = s.split('{' + v + '}').join(vars[v]);
+  return s;
+};
+
+/* ============================================================
+   State
+   ============================================================ */
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home', mode: 'classic' };
-
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} },
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
 };
+
+function homeBestLabel() {
+  if (!$('#homeBest')) return;
+  const best = store.get('koa.best', { score: 0, streak: 0 });
+  const es = store.get('koa.bestEndless', { streak: 0 }).streak;
+  const bits = [];
+  if (best.score) bits.push(t('bestRun', { s: best.score }));
+  if (es) bits.push(t('bestStreak', { k: es }));
+  $('#homeBest').textContent = bits.length ? bits.join(' · ') : t('bestNone');
+}
+
+function applyLang() {
+  document.documentElement.lang = LANG;
+  $$('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n) });
+  $$('[data-i18n-html]').forEach(el => { el.innerHTML = t(el.dataset.i18nHtml) });
+  $$('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh) });
+  $$('.langsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
+  if ($('#ansIkea')) $('#ansIkea').textContent = t('ansIkea');
+  if ($('#ansAfr')) $('#ansAfr').textContent = t('ansAfr');
+  if (app.deck.length) homeBestLabel();
+}
 
 /* ---------------- mesure typographique ---------------- */
 const _meas = document.createElement('span');
@@ -459,13 +557,18 @@ function fitName(el, txt, max = 132, box = null) {
   el.style.fontSize = Math.min(max, (parseFloat(cs.fontSize) * target) / unit) + 'px';
 }
 
-/* ---------------- construction d'une manche ---------------- */
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
+function fitHomeWords() {
+  const a = $('.home-half.hw-blue'), b = $('.home-half.hw-red');
+  if (!a || !b) return;
+  fitName($('#hw-ikea'), 'KALLAX', 118, a.getBoundingClientRect().width - 32);
+  fitName($('#hw-afr'), 'KOUDOUGOU', 118, b.getBoundingClientRect().width - 32);
+}
 
+/* ---------------- tirages ---------------- */
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
 const normName = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 
 function mixedSides(n) {
-  // entre 3 et 7 cartes d'un même camp, avec 5/5 et 4-6 les plus fréquents
   const W = { 3: 1, 4: 3, 5: 4, 6: 3, 7: 1 };
   let k = 5, pick = Math.random() * 12;
   for (const [v, w] of Object.entries(W)) { pick -= w; if (pick <= 0) { k = Number(v); break } }
@@ -474,38 +577,31 @@ function mixedSides(n) {
     const ok = s => left[s] > 0 && !(out.length >= 2 && out[i - 1] === s && out[i - 2] === s);
     let opts = ['ikea', 'africa'].filter(ok);
     if (!opts.length) opts = ['ikea', 'africa'].filter(s => left[s] > 0);
-    const pick = opts[Math.random() * opts.length | 0];
-    out.push(pick); left[pick]--;
+    const s2 = opts[Math.random() * opts.length | 0];
+    out.push(s2); left[s2]--;
   }
   return out;
 }
 
 function buildRun(deck) {
   const plan = [1, 1, ...shuffle([2, 2, 2, 2, 3, 3, 3, 3])];
-  const sides = mixedSides(10);          // 5/5 mais jamais périodique
+  const sides = mixedSides(10);
   const pool = { ikea: {}, africa: {} };
   for (const it of deck) (pool[it.a][it.d] ||= []).push(it);
   for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d]);
   const used = new Set(); const out = [];
-  const free = x => !used.has(normName(x.n));   // EKET existe des deux côtés : jamais les deux
+  const free = x => !used.has(normName(x.n));
   plan.forEach((d, k) => {
     const side = sides[k];
-    let pick = (pool[side][d] || []).find(free);
-    if (!pick) {
-      for (const alt of [d + 1, d - 1, 2, 1, 3]) {
-        pick = (pool[side][alt] || []).find(free);
-        if (pick) break;
-      }
-    }
-    if (pick) { used.add(normName(pick.n)); out.push(pick) }
+    let p = (pool[side][d] || []).find(free);
+    if (!p) { for (const alt of [d + 1, d - 1, 2, 1, 3]) { p = (pool[side][alt] || []).find(free); if (p) break } }
+    if (p) { used.add(normName(p.n)); out.push(p) }
   });
   return out;
 }
 
-/* ---------------- mode infini ---------------- */
 function endlessItem() {
   const streak = app.streak;
-  // plus la série monte, plus on pioche dans les cartes piégeuses
   const weights = streak < 3 ? { d1: 5, d2: 4, d3: 1 }
               : streak < 6 ? { d1: 2, d2: 5, d3: 3 }
               : streak < 10 ? { d1: 0, d2: 4, d3: 6 }
@@ -523,17 +619,25 @@ function endlessItem() {
   }
   const pick = bag[Math.random() * bag.length | 0] || app.deck[Math.random() * app.deck.length | 0];
   const recent = new Set(app.run.slice(-12).map(x => normName(x.n)));
-  if (recent.has(normName(pick.n))) return endlessItem();   // évite le doublon immédiat
+  if (recent.has(normName(pick.n))) return endlessItem();
   return pick;
 }
 
-/* ---------------- écrans ---------------- */
-function show(id) {
-  $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+/* ---------------- fiches ---------------- */
+const L = () => LANG === 'fr' ? 'f' : 'e';
+const fmtPop = p => new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'en-US').format(p);
+const typeOf = it => it.a === 'ikea' ? it['t' + L()] : it['c' + L()];
+const noteOf = it => it.a === 'ikea' ? '' : (it['n' + L()] || '');
+function factOf(it) {
+  if (it.a === 'ikea') return it.price ? `${it.price} $ · ${t('catSrc')}` : t('catSrc');
+  return `${fmtPop(it.pop)} ${t('popUnit')}` + (it.reg ? ' · ' + it.reg : '');
 }
 
+/* ---------------- écrans ---------------- */
+function show(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)) }
+
 function renderTicks() {
-  if (app.mode === 'endless') { $('#ticks').innerHTML = ''; return; }
+  if (app.mode === 'endless') { $('#ticks').innerHTML = ''; return }
   $('#ticks').innerHTML = app.run.map((_, k) => {
     const r = app.log[k];
     return `<span class="${r ? (r.ok ? 'ok' : 'no') : ''}"></span>`;
@@ -545,25 +649,38 @@ function preload(k) {
   if (it && it.img) { const im = new Image(); im.src = it.img }
 }
 
+function paintTally() {
+  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
+  $('#streak').textContent = app.mode === 'endless'
+    ? store.get('koa.bestEndless', { streak: 0 }).streak
+    : app.streak;
+}
+
 function showRound() {
   if (app.mode === 'endless' && !app.run[app.i]) app.run[app.i] = endlessItem();
   const it = app.run[app.i];
   if (!it) return finish();
   app.state = 'play';
   $('#idx').textContent = app.mode === 'endless'
-    ? 'série ' + app.streak
+    ? t('streak') + ' ' + app.streak
     : String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
   const n = $('#name');
   n.classList.remove('out');
   fitName(n, it.n);
   n.classList.remove('in'); void n.offsetWidth; n.classList.add('in');
-  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
-  $('#streak').textContent = app.mode === 'endless'
-    ? store.get('koa.bestEndless', { streak: 0 }).streak
-    : app.streak;
+  paintTally();
   renderTicks();
   $$('.ans').forEach(b => b.disabled = false);
   preload(app.i + 1);
+}
+
+function revealShot(it) {
+  const shot = $('#rshot');
+  shot.classList.remove('none');
+  shot.innerHTML = '<img alt="">';
+  const img = shot.firstChild;
+  img.addEventListener('error', () => shot.classList.add('none'));
+  img.src = it.img;
 }
 
 function answer(choice) {
@@ -571,42 +688,30 @@ function answer(choice) {
   app.state = 'reveal';
   const it = app.run[app.i];
   const ok = choice === it.a;
-  if (ok) { app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak) }
-  else app.streak = 0;
+  if (ok) { app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak) } else app.streak = 0;
   app.log[app.i] = { n: it.n, a: it.a, ok };
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
-  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
-  $('#streak').textContent = app.mode === 'endless'
-    ? store.get('koa.bestEndless', { streak: 0 }).streak
-    : app.streak;
+  paintTally();
   $('#name').classList.add('out');
   $$('.ans').forEach(b => b.disabled = true);
 
   const f = $('#flood');
   f.dataset.world = it.a;
   f.classList.remove('closing');
-  $('#verdict').textContent = ok ? 'Juste' : 'Raté';
+  $('#verdict').textContent = ok ? t('right') : t('wrong');
   $('#verdict').classList.toggle('wrong', !ok);
-  fitName($('#rname'), it.n, 92, document.querySelector('.reveal-main').getBoundingClientRect().width);
-  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? 'Ikea · nom de catalogue' : 'Afrique · toponyme réel'}`;
-  $('#rtype').textContent = it.t;
-  $('#rfact').textContent = it.x;
-  $('#rnote').textContent = it.note || '';
-  $('#fidx').textContent = String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
-
-  const shot = $('#rshot');
-  shot.classList.remove('none');
-  shot.innerHTML = '<img alt="">';
-  const img = shot.firstChild;
-  img.addEventListener('error', () => shot.classList.add('none'));
-  img.src = it.img;
-
+  fitName($('#rname'), it.n, 92, $('.reveal-main').getBoundingClientRect().width);
+  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : t('afrName')}`;
+  $('#rtype').textContent = typeOf(it);
+  $('#rfact').textContent = factOf(it);
+  $('#rnote').textContent = noteOf(it);
+  revealShot(it);
   $('#next').textContent = app.mode === 'endless'
-    ? 'Continuer'
-    : (app.i === app.run.length - 1 ? 'Voir le score' : 'Manche suivante');
-  const _open = () => f.classList.add('open');
-  requestAnimationFrame(_open);
-  setTimeout(_open, 60);       // onglet en arrière-plan : rAF ne part pas
+    ? t('keep')
+    : (app.i === app.run.length - 1 ? t('seeScore') : t('next'));
+  const openIt = () => f.classList.add('open');
+  requestAnimationFrame(openIt);
+  setTimeout(openIt, 60);
   renderTicks();
 }
 
@@ -621,27 +726,25 @@ function nextRound() {
 
 function finish() {
   app.state = 'result';
+  $('#recap').innerHTML = '';
   if (app.mode === 'endless') {
-    const got = Math.max(app.bestStreak, app.streak);         // meilleure série de la session
+    const got = Math.max(app.bestStreak, app.streak);
     const best = store.get('koa.bestEndless', { streak: 0 });
     const record = Math.max(best.streak, got);
     store.set('koa.bestEndless', { streak: record });
     $('#finalScore').textContent = got;
-    $('#result').querySelector('h2 small').textContent = 'd\u2019affilée';
-    const lastItem = app.run[app.i];
-    $('#finalLine').textContent = got === 0
-      ? 'Aucune série tenue.'
-      : (record === got ? 'Nouveau record de série.' : 'Record ' + record + ' à battre.');
-    $('#best').textContent = 'Meilleure série : ' + record;
+    $('#finalUnit').textContent = t('inRow');
+    $('#finalLine').textContent = got === 0 ? t('noStreak') : (record === got ? t('newRecord') : t('beatRecord', { k: record }));
+    $('#best').textContent = t('bestStreakLbl', { k: record });
     app.run.forEach((it, k) => {
       if (!it) return;
       const r = app.log[k];
       $('#recap').insertAdjacentHTML('beforeend',
         `<li><span class="r-name">${it.n.toUpperCase()}</span>
-         <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : 'Afrique'}</span>
-         <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? 'juste' : 'raté'}</span></li>`);
+         <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
+         <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
     });
-    $('#replay').textContent = 'Nouvelle série';
+    $('#replay').textContent = t('newStreak');
     $('#result').classList.add('show');
     return;
   }
@@ -649,21 +752,24 @@ function finish() {
     const r = app.log[k];
     $('#recap').insertAdjacentHTML('beforeend',
       `<li><span class="r-name">${it.n.toUpperCase()}</span>
-       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : 'Afrique'}</span>
-       <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? 'juste' : 'raté'}</span></li>`);
+       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
+       <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
   });
   $('#finalScore').textContent = app.score;
+  $('#finalUnit').textContent = t('of10');
   const missed = app.run.filter((_, k) => app.log[k] && !app.log[k].ok);
-  $('#finalLine').textContent = app.score === 10
-    ? 'Sans faute. Tu connais le catalogue et l’atlas.'
-    : missed.length
-      ? 'Piégé par ' + missed.slice(0, 2).map(x => x.n).join(', ')
-        + (missed.length > 2 ? ` et ${missed.length - 2} autre${missed.length > 3 ? 's' : ''}` : '') + '.'
-      : '—';
+  if (app.score === 10) $('#finalLine').textContent = t('perfect');
+  else if (!missed.length) $('#finalLine').textContent = '—';
+  else if (missed.length === 1) $('#finalLine').textContent = t('trapped1', { a: missed[0].n });
+  else if (missed.length === 2) $('#finalLine').textContent = t('trapped', { a: missed[0].n, b: missed[1].n });
+  else {
+    const n = missed.length - 2;
+    $('#finalLine').textContent = t('trappedMore', { a: missed[0].n, b: missed[1].n, n, s: n > 1 ? 's' : '' });
+  }
   const best = store.get('koa.best', { score: 0, streak: 0 });
   if (app.score > best.score) { best.score = app.score; store.set('koa.best', best) }
-  if (app.bestStreak > best.streak) { best.streak = app.bestStreak; store.set('koa.best', best) }
-  $('#best').textContent = `Record ${best.score}/10 · meilleure série ${best.streak}`;
+  $('#best').textContent = t('recordLine', { s: best.score, k: store.get('koa.bestEndless', { streak: 0 }).streak });
+  $('#replay').textContent = t('replay');
   $('#result').classList.add('show');
 }
 
@@ -671,70 +777,55 @@ function resetRun(mode) {
   app.mode = mode;
   $('#result').classList.remove('show');
   $('#recap').innerHTML = '';
-  $('#replay').textContent = mode === 'endless' ? 'Nouvelle série' : 'Rejouer';
-  $('#result').querySelector('h2 small').textContent = mode === 'endless' ? 'd\u2019affilée' : 'sur 10';
-  $('#scoreLabel').textContent = mode === 'endless' ? 'série' : '/10';
-  $('#streakLabel').textContent = mode === 'endless' ? 'record' : 'série';
-  $('#ticks').style.display = 'flex';   // la barre reste dans le flux, vide en mode infini
+  $('#replay').textContent = mode === 'endless' ? t('newStreak') : t('replay');
+  $('#finalUnit').textContent = mode === 'endless' ? t('inRow') : t('of10');
+  $('#scoreLabel').textContent = mode === 'endless' ? t('streak') : '/10';
+  $('#streakLabel').textContent = mode === 'endless' ? t('record') : t('streak');
+  $('#ticks').style.display = 'flex';
   $('#quit').classList.toggle('on', mode === 'endless');
   $('#hint').style.display = mode === 'endless' ? 'none' : 'block';
   show('game');
   app.run = mode === 'endless' ? [] : buildRun(app.deck);
   app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
-  $('#score').textContent = 0; $('#streak').textContent = 0;
-  if (mode === 'endless') $('#streak').textContent = store.get('koa.bestEndless', { streak: 0 }).streak;
+  paintTally();
   showRound();
 }
 
-function start() { resetRun('classic') }
-function startEndless() { resetRun('endless') }
+/* ---------------- duel (PeerJS) ---------------- */
+const duel = { peer: null, conn: null, code: '', host: false, items: [], i: 0, mine: 0, theirs: 0,
+               roundStart: 0, got: {}, oppGot: {}, advanced: -1, to: null, ended: false };
 
-function homeBestLabel(best, endlessBest) {
-  const bits = [];
-  if (best.score) bits.push(`record ${best.score}/10`);
-  if (endlessBest) bits.push(`série ${endlessBest}`);
-  $('#homeBest').textContent = bits.length ? bits.join(' · ') : 'record —';
-}
+function dStatus(m) { const el = $('#duelStatus'); if (el) el.textContent = m }
 
-
-/* ---------------- duel en ligne (PeerJS, signalisation publique gratuite) ---------------- */
-const duel = { peer:null, conn:null, code:'', host:false, items:[], i:0, mine:0, theirs:0,
-               roundStart:0, got:{}, oppGot:{}, advanced:-1, to:null, ended:false };
-
-function dStatus(m){ const el = $('#duelStatus'); if (el) el.textContent = m }
-
-function lobbyState(state){
-  // 'idle' : création + rejoindre | 'waiting' : code seul | 'joining' : connexion en cours
+function lobbyState(state) {
   $('#lobbyActions').hidden = state !== 'idle';
   $('#lobbyWaiting').hidden = state !== 'waiting';
   $('#duelCancel').hidden = state === 'idle';
   const btn = $('#duelCreate');
   btn.disabled = state !== 'idle';
-  btn.textContent = state === 'idle' ? 'Créer une partie' : 'Création…';
+  btn.textContent = state === 'idle' ? t('create') : t('creating');
 }
-function peerError(e){
-  const t = e && e.type;
+
+function peerError(e) {
+  const type = e && e.type;
   const map = {
-    'peer-unavailable': 'Ce code ne repond pas. Verifie-le et reessaie.',
-    'unavailable-id': 'Ce code vient d\'etre pris, on retente.',
-    'network': 'Serveur de mise en relation injoignable. Reessaie dans un instant.',
-    'server-error': 'Serveur de mise en relation injoignable. Reessaie dans un instant.',
-    'browser-incompatible': 'Ce navigateur ne gere pas le pair-a-pair.'
+    'peer-unavailable': t('errNoAnswer'), 'unavailable-id': t('errTaken'),
+    'network': t('errServer'), 'server-error': t('errServer'), 'browser-incompatible': t('errBrowser')
   };
-  dStatus((map[t] || 'Echec de la connexion (' + t + ').').replace('repond','répond').replace('Verifie','Vérifie').replace('reessaie','réessaie').replace('etre','être').replace('gere','gère').replace('pair-a-pair','pair-à-pair'));
-  if (t === 'peer-unavailable' || t === 'unavailable-id' || t === 'browser-incompatible') lobbyState('idle');
+  dStatus(map[type] || t('errGeneric', { t: type }));
+  if (type === 'peer-unavailable' || type === 'unavailable-id' || type === 'browser-incompatible') lobbyState('idle');
 }
 
-function rndCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for (let i=0;i<6;i++) s += A[Math.random()*A.length|0]; return s }
-function send(o){ if (duel.conn && duel.conn.open) duel.conn.send(o) }
-function pts(ms, ok){ return ok ? Math.round(100 * (0.5 + 1.5 * Math.max(0, 1 - ms/5000))) : 0 }
+function rndCode() { const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 6; i++) s += A[Math.random() * A.length | 0]; return s }
+function send(o) { if (duel.conn && duel.conn.open) duel.conn.send(o) }
+function pts(ms, ok) { return ok ? Math.round(100 * (0.5 + 1.5 * Math.max(0, 1 - ms / 5000))) : 0 }
 
-function duelCreate(){
-  if (!window.Peer) return dStatus('PeerJS indisponible.');
+function duelCreate() {
+  if (!window.Peer) return dStatus(t('peerDown'));
   duel.host = true; duel.code = rndCode(); duel.ended = false;
   $('#codeValue').textContent = duel.code;
   lobbyState('waiting');
-  dStatus('En attente de l\'adversaire…');
+  dStatus(t('waitingOpp'));
   const peer = new Peer('koa-' + duel.code, { debug: 0 });
   duel.peer = peer;
   peer.on('error', peerError);
@@ -742,17 +833,16 @@ function duelCreate(){
     duel.conn = c;
     c.on('open', onConnOpen);
     c.on('data', onMsg);
-    c.on('close', () => dStatus('Adversaire déconnecté.'));
+    c.on('close', () => dStatus(t('oppLeft')));
   });
 }
 
-function duelJoin(){
+function duelJoin() {
   const code = String($('#duelCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-  if (code.length !== 6) return dStatus('Il faut 6 caractères.');
+  if (code.length !== 6) return dStatus(t('err6'));
   duel.host = false; duel.code = code; duel.ended = false;
   lobbyState('joining');
-  $('#duelCancel').hidden = false;
-  dStatus('Connexion à ' + code + '…');
+  dStatus(t('connecting', { c: code }));
   const peer = new Peer(undefined, { debug: 0 });
   duel.peer = peer;
   peer.on('error', peerError);
@@ -761,61 +851,63 @@ function duelJoin(){
     duel.conn = c;
     c.on('open', onConnOpen);
     c.on('data', onMsg);
-    c.on('close', () => dStatus('Adversaire déconnecté.'));
-    setTimeout(() => { if (!c.open) dStatus('Pas de réponse. Vérifie le code.') }, 9000);
+    c.on('close', () => dStatus(t('oppLeft')));
+    setTimeout(() => { if (!c.open) dStatus(t('errNoAnswer')) }, 9000);
   });
 }
 
-function duelItems(){
-  return buildRun(app.deck).map(it => ({ n:it.n, a:it.a, t:it.t, x:it.x, note:it.note, img:it.img }));
+function duelItems() {
+  return buildRun(app.deck).map(it => ({ n: it.n, a: it.a, tf: it.tf, te: it.te, cf: it.cf, ce: it.ce,
+                                          price: it.price, pop: it.pop, reg: it.reg, nf: it.nf, ne: it.ne, d: it.d, img: it.img }));
 }
 
-function onConnOpen(){
-  dStatus('Connecté.');
-  if (duel.host){
+function onConnOpen() {
+  dStatus(t('connected'));
+  if (duel.host) {
     duel.items = duelItems();
-    send({ t:'load', items: duel.items });
-    setTimeout(() => { const at = Date.now() + 1500; send({ t:'start', at }); beginDuel(at) }, 900);
+    send({ t: 'load', items: duel.items });
+    setTimeout(() => { const at = Date.now() + 1500; send({ t: 'start', at }); beginDuel(at) }, 900);
   }
 }
 
-function onMsg(m){
+function onMsg(m) {
   if (!m || !m.t) return;
-  if (m.t === 'load') { duel.items = m.items; dStatus('Adversaire prêt.'); }
-  else if (m.t === 'start') { beginDuel(m.at); }
+  if (m.t === 'load') { duel.items = m.items; dStatus(t('connected')) }
+  else if (m.t === 'start') { beginDuel(m.at) }
   else if (m.t === 'ans') {
     duel.oppGot[m.i] = true;
     duel.theirs += pts(m.ms, m.ok);
     paintDuelScore();
     if (duel.host) maybeNext(m.i);
   }
-  else if (m.t === 'next') { advanceDuel(m.i); }
-  else if (m.t === 'end') { showDuelEnd(m.mine, m.theirs); }
+  else if (m.t === 'next') { advanceDuel(m.i) }
+  else if (m.t === 'end') { showDuelEnd(m.mine, m.theirs) }
 }
 
-function paintDuelScore(){
-  const s = $('#score'), t = $('#streak');
-  if (s) s.textContent = duel.mine;
-  if (t) t.textContent = duel.theirs;
+function paintDuelScore() {
+  if ($('#score')) $('#score').textContent = duel.mine;
+  if ($('#streak')) $('#streak').textContent = duel.theirs;
 }
 
-function beginDuel(at){
+function beginDuel(at) {
   app.mode = 'duel';
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
   duel.advanced = -1; duel.ended = false;
   show('game');
-  $('#scoreLabel').textContent = 'toi';
-  $('#streakLabel').textContent = 'lui';
+  $('#scoreLabel').textContent = t('you');
+  $('#streakLabel').textContent = t('them');
   $('#ticks').style.display = 'flex';
   $('#ticks').innerHTML = Array.from({ length: duel.items.length }, () => '<span></span>').join('');
+  $('#quit').classList.remove('on');
+  $('#hint').style.display = 'none';
   paintDuelScore();
   const n = $('#name');
-  n.classList.remove('out'); n.textContent = 'ça commence'; n.style.fontSize = '44px';
+  n.classList.remove('out'); n.textContent = t('starting'); n.style.fontSize = '44px';
   $('#timerbar').classList.remove('on');
   setTimeout(() => showDuelRound(0), Math.max(0, at - Date.now()));
 }
 
-function showDuelRound(i){
+function showDuelRound(i) {
   duel.i = i;
   const it = duel.items[i];
   if (!it) return;
@@ -831,10 +923,10 @@ function showDuelRound(i){
   const bar = $('#timerbar'), fill = $('#timerfill');
   bar.classList.add('on');
   fill.style.transition = 'none'; fill.style.transform = 'scaleX(1)';
-  requestAnimationFrame(() => { fill.style.transition = 'transform 5s linear'; fill.style.transform = 'scaleX(0)'; });
+  requestAnimationFrame(() => { fill.style.transition = 'transform 5s linear'; fill.style.transform = 'scaleX(0)' });
 }
 
-function answerDuel(choice){
+function answerDuel(choice) {
   if (app.state !== 'play') return;
   app.state = 'reveal';
   const it = duel.items[duel.i];
@@ -843,7 +935,7 @@ function answerDuel(choice){
   const gain = pts(ms, ok);
   duel.mine += gain;
   duel.got[duel.i] = true;
-  send({ t:'ans', i: duel.i, ok, ms });
+  send({ t: 'ans', i: duel.i, ok, ms });
   paintDuelScore();
   $('#timerbar').classList.remove('on');
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
@@ -853,79 +945,75 @@ function answerDuel(choice){
   const f = $('#flood');
   f.dataset.world = it.a;
   f.classList.remove('closing');
-  $('#verdict').textContent = ok ? 'Juste +' + gain : 'Raté';
+  $('#verdict').textContent = ok ? t('gain', { g: gain }) : t('wrong');
   $('#verdict').classList.toggle('wrong', !ok);
-  fitName($('#rname'), it.n, 92, document.querySelector('.reveal-main').getBoundingClientRect().width);
-  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? 'Ikea · nom de catalogue' : 'Afrique · toponyme réel'} · ${(ms/1000).toFixed(1)} s`;
-  $('#rtype').textContent = it.t;
-  $('#rfact').textContent = it.x;
-  $('#rnote').textContent = it.note || '';
+  fitName($('#rname'), it.n, 92, $('.reveal-main').getBoundingClientRect().width);
+  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : t('afrName')} · ${(ms / 1000).toFixed(1)} s`;
+  $('#rtype').textContent = typeOf(it);
+  $('#rfact').textContent = factOf(it);
+  $('#rnote').textContent = noteOf(it);
   $('#fidx').textContent = (duel.i + 1) + ' / ' + duel.items.length;
-  const shot = $('#rshot');
-  shot.classList.remove('none'); shot.innerHTML = '<img alt="">';
-  const img = shot.firstChild;
-  img.addEventListener('error', () => shot.classList.add('none'));
-  img.src = it.img;
-  $('#next').textContent = 'En attente de l\u2019adversaire…';
+  revealShot(it);
+  $('#next').textContent = t('waitingOpp');
   $('#next').disabled = true;
-  const _open = () => f.classList.add('open');
-  requestAnimationFrame(_open);
-  setTimeout(_open, 60);       // onglet en arrière-plan : rAF ne part pas
+  const openIt = () => f.classList.add('open');
+  requestAnimationFrame(openIt);
+  setTimeout(openIt, 60);
   if (duel.host) maybeNext(duel.i);
 }
 
-function maybeNext(i){
+function maybeNext(i) {
   if (duel.advanced === i) return;
   if (!(duel.got[i] && duel.oppGot[i])) {
     clearTimeout(duel.to);
-    duel.to = setTimeout(() => hostAdvance(i), 12000);   // l'autre traîne : on avance
+    duel.to = setTimeout(() => hostAdvance(i), 12000);
     return;
   }
   clearTimeout(duel.to);
   setTimeout(() => hostAdvance(i), 1400);
 }
 
-function hostAdvance(i){
+function hostAdvance(i) {
   if (duel.advanced === i) return;
   duel.advanced = i;
   if (i >= duel.items.length - 1) {
-    send({ t:'end', mine: duel.mine, theirs: duel.theirs });
+    send({ t: 'end', mine: duel.mine, theirs: duel.theirs });
     showDuelEnd(duel.mine, duel.theirs);
   } else {
-    send({ t:'next', i: i + 1 });
+    send({ t: 'next', i: i + 1 });
     advanceDuel(i + 1);
   }
 }
 
-function advanceDuel(i){
+function advanceDuel(i) {
   const f = $('#flood');
   f.classList.remove('open');
   setTimeout(() => { f.classList.remove('closing'); showDuelRound(i) }, 420);
 }
 
-function showDuelEnd(mine, theirs){
+function showDuelEnd(mine, theirs) {
   app.state = 'result';
   duel.ended = true;
   $('#flood').classList.remove('open');
   $('#recap').innerHTML = '';
   $('#finalScore').textContent = mine;
-  $('#result').querySelector('h2 small').textContent = 'toi';
+  $('#finalUnit').textContent = t('you');
   const diff = mine - theirs;
-  $('#finalLine').textContent = 'Eux : ' + theirs + ' — ' + (diff > 0 ? 'victoire.' : diff < 0 ? 'défaite.' : 'égalité.');
-  $('#best').textContent = 'Mêmes 10 noms pour les deux, points à la vitesse.';
-  $('#replay').textContent = 'Revanche';
+  $('#finalLine').textContent = t('themScore', { s: theirs }) + ' — ' + (diff > 0 ? t('win') : diff < 0 ? t('lose') : t('draw'));
+  $('#best').textContent = t('duelTail');
+  $('#replay').textContent = t('rematch');
   $('#result').classList.add('show');
 }
 
-function duelAgain(){
+function duelAgain() {
   $('#result').classList.remove('show');
-  if (duel.host){
+  if (duel.host) {
     duel.items = duelItems();
-    send({ t:'load', items: duel.items });
-    setTimeout(() => { const at = Date.now() + 1500; send({ t:'start', at }); beginDuel(at) }, 800);
+    send({ t: 'load', items: duel.items });
+    setTimeout(() => { const at = Date.now() + 1500; send({ t: 'start', at }); beginDuel(at) }, 800);
   } else {
     show('duel');
-    dStatus('En attente de la revanche…');
+    dStatus(t('waitRematch'));
   }
 }
 
@@ -936,25 +1024,32 @@ $('#replay').addEventListener('click', () => {
   if (duel.ended) { duel.ended = false; duelAgain(); return }
   resetRun(app.mode);
 });
+$('#play').addEventListener('click', () => resetRun('classic'));
+$('#endless').addEventListener('click', () => resetRun('endless'));
 $('#quit').addEventListener('click', () => {
   if (app.mode !== 'endless') return;
-  const f = $('#flood');
-  f.classList.remove('open');
+  $('#flood').classList.remove('open');
   setTimeout(() => { app.state = 'result'; finish() }, 380);
 });
-$('#duelBtn').addEventListener('click', () => { lobbyState('idle'); dStatus('Prêt.'); show('duel'); });
-$('#duelCreate').addEventListener('click', duelCreate);
-$('#codeCopy').addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(duel.code); $('#codeCopy').textContent = 'copié'; }
-  catch { $('#codeCopy').textContent = duel.code }
-  setTimeout(() => { $('#codeCopy').textContent = 'copier' }, 1600);
+$('#toHome').addEventListener('click', () => {
+  $('#result').classList.remove('show');
+  show('home');
+  homeBestLabel();
 });
+$('#duelBtn').addEventListener('click', () => { lobbyState('idle'); dStatus(t('ready')); show('duel') });
+$('#duelCreate').addEventListener('click', duelCreate);
 $('#duelJoin').addEventListener('click', duelJoin);
+$('#duelCode').addEventListener('keydown', e => { if (e.key === 'Enter') duelJoin() });
+$('#codeCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(duel.code); $('#codeCopy').textContent = t('copied') }
+  catch (e) { $('#codeCopy').textContent = duel.code }
+  setTimeout(() => { $('#codeCopy').textContent = t('copy') }, 1600);
+});
 $('#duelCancel').addEventListener('click', () => {
   try { if (duel.peer) duel.peer.destroy() } catch (e) {}
   duel.peer = null; duel.conn = null; duel.code = '';
   lobbyState('idle');
-  dStatus('Prêt.');
+  dStatus(t('ready'));
 });
 $('#duelBack').addEventListener('click', () => {
   try { if (duel.peer) duel.peer.destroy() } catch (e) {}
@@ -962,45 +1057,45 @@ $('#duelBack').addEventListener('click', () => {
   lobbyState('idle');
   show('home');
 });
-$('#duelCode').addEventListener('keydown', e => { if (e.key === 'Enter') duelJoin() });
-$('#play').addEventListener('click', start);
-$('#endless').addEventListener('click', startEndless);
-$('#toHome').addEventListener('click', () => {
-  $('#result').classList.remove('show');
-  show('home');
-  homeBestLabel(store.get('koa.best', { score: 0, streak: 0 }),
-                store.get('koa.bestEndless', { streak: 0 }).streak);
-});
+$$('.langsw button').forEach(b => b.addEventListener('click', () => {
+  LANG = b.dataset.lang;
+  try { localStorage.setItem('koa.lang', LANG) } catch (e) {}
+  applyLang();
+  fitHomeWords();
+}));
+
 addEventListener('keydown', e => {
   if (app.state === 'play') {
-    if (e.key === '1' || e.key === 'ArrowLeft') answer('ikea');
-    if (e.key === '2' || e.key === 'ArrowRight') answer('africa');
-  } else if (app.state === 'reveal' && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); nextRound() }
+    if (e.key === '1' || e.key === 'ArrowLeft') { app.mode === 'duel' ? answerDuel('ikea') : answer('ikea') }
+    if (e.key === '2' || e.key === 'ArrowRight') { app.mode === 'duel' ? answerDuel('africa') : answer('africa') }
+  } else if (app.state === 'reveal' && (e.key === ' ' || e.key === 'Enter')) {
+    e.preventDefault();
+    if (app.mode !== 'duel') nextRound();
+  }
 });
+
 let rt;
 addEventListener('resize', () => {
   clearTimeout(rt);
   rt = setTimeout(() => {
-    const w = document.documentElement.clientWidth;
-    if (app.state === 'play') fitName($('#name'), app.run[app.i].n);
+    fitHomeWords();
+    if (app.state === 'play') {
+      const it = app.mode === 'duel' ? duel.items[duel.i] : app.run[app.i];
+      if (it) fitName($('#name'), it.n);
+    }
   }, 140);
 });
 
 /* ---------------- boot ---------------- */
+applyLang();
+fitHomeWords();
 fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => {
   if (!Array.isArray(deck) || !deck.length) throw new Error('deck vide');
   app.deck = deck;
   $('#deckCount').textContent = deck.length;
-  const best = store.get('koa.best', { score: 0, streak: 0 });
-  const endlessBest = store.get('koa.bestEndless', { streak: 0 }).streak;
-  homeBestLabel(best, endlessBest);
-  $('#best').textContent = `Record ${best.score}/10 · série max ${endlessBest}`;
-  const fitHome = () => {
-    fitName($('#hw-ikea'), 'KALLAX', 76, document.querySelector('.home-half.hw-blue').getBoundingClientRect().width - 32);
-    fitName($('#hw-afr'), 'KOUDOUGOU', 76, document.querySelector('.home-half.hw-red').getBoundingClientRect().width - 32);
-  };
-  fitHome();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHome);
+  homeBestLabel();
+  fitHomeWords();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHomeWords(); applyLang() });
 }).catch(err => { $('#name').textContent = 'deck introuvable'; console.error(err) });
 </script>
 </body>

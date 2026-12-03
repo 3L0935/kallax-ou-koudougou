@@ -11,6 +11,19 @@ RAW = os.path.expanduser('~/.hermes/cache/scratch/ikea-africa')
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 sel = json.load(open(os.path.join(RAW, 'pool_sel.json')))
 
+def norm(s):
+    s = unicodedata.normalize('NFKD', s)
+    s = ''.join(c for c in s if not unicodedata.combining(c))
+    return re.sub(r'[^A-Z]', '', s.upper())
+
+
+admin1 = {}
+with open(os.path.join(RAW, 'admin1.txt'), encoding='utf-8') as f:
+    for line in f:
+        cols = line.rstrip('\n').split('\t')
+        if len(cols) > 1:
+            admin1[cols[0]] = cols[1]
+
 CC_FR = {
  'DZ': 'Algérie', 'AO': 'Angola', 'BJ': 'Bénin', 'BW': 'Botswana', 'BF': 'Burkina Faso',
  'BI': 'Burundi', 'CM': 'Cameroun', 'CF': 'République centrafricaine', 'TD': 'Tchad',
@@ -25,6 +38,21 @@ CC_FR = {
  'SD': 'Soudan', 'TZ': 'Tanzanie', 'TG': 'Togo', 'TN': 'Tunisie', 'UG': 'Ouganda',
  'ZM': 'Zambie', 'ZW': 'Zimbabwe', 'EH': 'Sahara occidental', 'YT': 'Mayotte',
  'RE': 'La Réunion', 'SH': 'Sainte-Hélène',
+}
+CC_EN = {
+ 'DZ': 'Algeria', 'AO': 'Angola', 'BJ': 'Benin', 'BW': 'Botswana', 'BF': 'Burkina Faso',
+ 'BI': 'Burundi', 'CM': 'Cameroon', 'CF': 'Central African Republic', 'TD': 'Chad',
+ 'KM': 'Comoros', 'CG': 'Congo', 'CD': 'DR Congo', 'CI': 'Ivory Coast', 'DJ': 'Djibouti',
+ 'EG': 'Egypt', 'GQ': 'Equatorial Guinea', 'ER': 'Eritrea', 'SZ': 'Eswatini',
+ 'ET': 'Ethiopia', 'GA': 'Gabon', 'GM': 'Gambia', 'GH': 'Ghana', 'GN': 'Guinea',
+ 'GW': 'Guinea-Bissau', 'KE': 'Kenya', 'LS': 'Lesotho', 'LR': 'Liberia', 'LY': 'Libya',
+ 'MG': 'Madagascar', 'MW': 'Malawi', 'ML': 'Mali', 'MR': 'Mauritania', 'MU': 'Mauritius',
+ 'MA': 'Morocco', 'MZ': 'Mozambique', 'NA': 'Namibia', 'NE': 'Niger', 'NG': 'Nigeria',
+ 'RW': 'Rwanda', 'ST': 'Sao Tome and Principe', 'SN': 'Senegal', 'SC': 'Seychelles',
+ 'SL': 'Sierra Leone', 'SO': 'Somalia', 'ZA': 'South Africa', 'SS': 'South Sudan',
+ 'SD': 'Sudan', 'TZ': 'Tanzania', 'TG': 'Togo', 'TN': 'Tunisia', 'UG': 'Uganda',
+ 'ZM': 'Zambia', 'ZW': 'Zimbabwe', 'EH': 'Western Sahara', 'YT': 'Mayotte',
+ 'RE': 'Reunion', 'SH': 'Saint Helena',
 }
 FEM = {'Algérie', 'Tunisie', 'Mauritanie', 'Guinée', 'Guinée-Bissau', 'Guinée équatoriale',
        'Tanzanie', 'Zambie', 'Namibie', 'Érythrée', 'Éthiopie', 'Somalie', 'Libye', 'Gambie',
@@ -178,20 +206,25 @@ for r in sel['ikea']:
         fr = r['type']
     price = float(r['price']) if r['price'] else None
     deck.append({
-        'n': r['name'], 'a': 'ikea', 't': fr,
-        'x': (f"{price:g} $ · catalogue IKEA US 2025" if price else "catalogue IKEA US 2025"),
-        'note': '', 'd': difficulty(r['s'], r['name'] in FAMOUS_IKEA, I1, I2),
+        'n': r['name'], 'a': 'ikea', 'tf': fr, 'te': ct[:1].upper() + ct[1:], 'price': price or 0,
+        'd': difficulty(r['s'], r['name'] in FAMOUS_IKEA, I1, I2),
         'img': 'assets/img/ikea-' + slug(r['name']) + '.webp',
         'imgurl': 'https://www.ikea.com/us/en/images/products/' + (r['img'] or '').split('/', 1)[-1],
     })
 
 for r in sel['africa']:
     cc = CC_FR.get(r['cc'], r['cc'])
+    region = admin1.get(f"{r['cc']}.{r['admin1']}", '')
+    region = re.sub(r' (Region|Province|State|District|Prefecture|County|Oblast|Governorate|Wilaya)$', '', region)
+    if region and (norm(region) == norm(r['name']) or norm(region).startswith(norm(r['name']))):
+        region = ''
+    ce = CC_EN.get(r['cc'], r['cc'])
     art = "de la " if cc in FEM else "du "
-    note = f"capitale {art}{cc}" if r['fcode'] == 'PPLC' else ''
     deck.append({
-        'n': r['name'], 'a': 'africa', 't': cc,
-        'x': fmt_pop(r['pop']) + ' hab.', 'note': note,
+        'n': r['name'], 'a': 'africa', 'cf': cc, 'ce': ce,
+        'nf': (f"capitale {art}{cc}" if r['fcode'] == 'PPLC' else ''),
+        'ne': (f"capital of {ce}" if r['fcode'] == 'PPLC' else ''),
+        'pop': r['pop'], 'reg': region, 'cap': r['fcode'] == 'PPLC',
         'd': difficulty(r['s'], r['fam'] or r['fcode'] == 'PPLC', A1, A2),
         'img': 'assets/img/geo-' + slug(r['name']) + '-' + r['cc'].lower() + '.webp',
         'lat': round(r['lat'], 4), 'lon': round(r['lon'], 4), 'pop': r['pop'],
