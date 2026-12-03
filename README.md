@@ -38,11 +38,15 @@ unaffected.
 
 ## Updating
 ```
-./publish.sh "what changed"          # commit + push, Pages rebuild in ~40 s
-REBUILD=1 ./publish.sh "new deck"    # regenerate data + images before publishing
+./tools/deploy.sh "what changed"          # commit + push, Pages rebuild in ~40 s
+REBUILD=1 ./tools/deploy.sh "new deck"    # regenerate data + images before publishing
 ```
 Content lives in `tools/build_deck.py` (labels), then `python3 tools/build_deck.py`.
 Difficulty is recomputed automatically at every rebuild.
+
+`tools/deploy.sh` targets `3L0935/kallax-ou-koudougou` explicitly: it is this
+project's deploy script, not a reusable template. The site itself is plain static
+files, so any other host works by copying the folder minus `tools/`.
 
 ## Run locally
 ```
