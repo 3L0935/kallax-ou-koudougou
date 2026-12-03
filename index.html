@@ -95,6 +95,7 @@ body{
   cursor:pointer;transition:transform .18s var(--ease),opacity .2s;
 }
 .cta:active{transform:scale(.985)}
+.cta-ghost{background:transparent;color:var(--bone);border:1px solid rgba(243,235,224,.32);min-height:50px}
 .foot-meta{
   display:flex;justify-content:space-between;gap:10px;
   font-size:11px;letter-spacing:.06em;color:rgba(243,235,224,.6);
@@ -264,7 +265,8 @@ body{
   <div class="seam"><span>ou</span></div>
   <div class="home-foot">
     <p class="lead">Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.</p>
-    <button class="cta" id="play">Jouer</button>
+    <button class="cta" id="play">Partie rapide · 10 manches</button>
+    <button class="cta cta-ghost" id="endless">Mode infini · sans filet</button>
     <div class="foot-meta">
       <span><b id="deckCount">430</b> noms réels</span>
       <span id="homeBest">record —</span>
@@ -281,9 +283,9 @@ body{
         <small>un nom, deux mondes</small>
       </div>
       <div class="tally">
-        <span class="tally-item"><span id="score">0</span><small>/10</small></span>
+        <span class="tally-item"><span id="score">0</span><small id="scoreLabel">/10</small></span>
         <span class="tally-sep"></span>
-        <span class="tally-item"><small>série</small><span id="streak">0</span></span>
+        <span class="tally-item"><small id="streakLabel">série</small><span id="streak">0</span></span>
       </div>
     </header>
     <div class="ticks" id="ticks"></div>
@@ -334,7 +336,7 @@ body{
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home' };
+const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home', mode: 'classic' };
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch { return d } },
@@ -388,12 +390,36 @@ function buildRun(deck) {
   return out;
 }
 
+/* ---------------- mode infini ---------------- */
+function endlessItem() {
+  const streak = app.streak;
+  // plus la série monte, plus on pioche dans les cartes piégeuses
+  const weights = streak < 3 ? { d1: 5, d2: 4, d3: 1 }
+              : streak < 6 ? { d1: 2, d2: 5, d3: 3 }
+              : streak < 10 ? { d1: 0, d2: 4, d3: 6 }
+              : { d1: 0, d2: 2, d3: 8 };
+  const side = app.i % 2 ? 'africa' : 'ikea';
+  const bag = [];
+  for (const [k, w] of Object.entries(weights)) {
+    const d = Number(k[1]);
+    for (let n = 0; n < w; n++) {
+      const pool = app.deck.filter(x => x.a === side && x.d === d);
+      if (pool.length) bag.push(pool[Math.random() * pool.length | 0]);
+    }
+  }
+  const pick = bag[Math.random() * bag.length | 0] || app.deck[Math.random() * app.deck.length | 0];
+  const recent = new Set(app.run.slice(-12).map(x => normName(x.n)));
+  if (recent.has(normName(pick.n))) return endlessItem();   // évite le doublon immédiat
+  return pick;
+}
+
 /* ---------------- écrans ---------------- */
 function show(id) {
   $$('.screen').forEach(s => s.classList.toggle('on', s.id === id));
 }
 
 function renderTicks() {
+  if (app.mode === 'endless') { $('#ticks').innerHTML = ''; return; }
   $('#ticks').innerHTML = app.run.map((_, k) => {
     const r = app.log[k];
     return `<span class="${r ? (r.ok ? 'ok' : 'no') : ''}"></span>`;
@@ -406,16 +432,21 @@ function preload(k) {
 }
 
 function showRound() {
+  if (app.mode === 'endless' && !app.run[app.i]) app.run[app.i] = endlessItem();
   const it = app.run[app.i];
   if (!it) return finish();
   app.state = 'play';
-  $('#idx').textContent = String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
+  $('#idx').textContent = app.mode === 'endless'
+    ? 'série ' + app.streak
+    : String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
   const n = $('#name');
   n.classList.remove('out');
   fitName(n, it.n);
   n.classList.remove('in'); void n.offsetWidth; n.classList.add('in');
-  $('#score').textContent = app.score;
-  $('#streak').textContent = app.streak;
+  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
+  $('#streak').textContent = app.mode === 'endless'
+    ? Math.max(app.streak, store.get('koa.bestEndless', { streak: 0 }).streak)
+    : app.streak;
   renderTicks();
   $$('.ans').forEach(b => b.disabled = false);
   preload(app.i + 1);
@@ -430,8 +461,10 @@ function answer(choice) {
   else app.streak = 0;
   app.log[app.i] = { n: it.n, a: it.a, ok };
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
-  $('#score').textContent = app.score;
-  $('#streak').textContent = app.streak;
+  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
+  $('#streak').textContent = app.mode === 'endless'
+    ? Math.max(app.streak, store.get('koa.bestEndless', { streak: 0 }).streak)
+    : app.streak;
   $('#name').classList.add('out');
   $$('.ans').forEach(b => b.disabled = true);
 
@@ -454,13 +487,22 @@ function answer(choice) {
   img.addEventListener('error', () => shot.classList.add('none'));
   img.src = it.img;
 
-  $('#next').textContent = app.i === app.run.length - 1 ? 'Voir le score' : 'Manche suivante';
+  $('#next').textContent = app.mode === 'endless'
+    ? (ok ? 'Continuer' : 'Voir le score')
+    : (app.i === app.run.length - 1 ? 'Voir le score' : 'Manche suivante');
   requestAnimationFrame(() => f.classList.add('open'));
   renderTicks();
 }
 
 function nextRound() {
   if (app.state !== 'reveal') return;
+  const last = app.log[app.i];
+  if (app.mode === 'endless' && last && !last.ok) {         // une erreur clôt la série
+    app.state = 'closing';
+    $('#flood').classList.remove('open');
+    setTimeout(() => { $('#flood').classList.remove('closing'); finish(); }, 420);
+    return;
+  }
   app.state = 'closing';
   const f = $('#flood');
   f.classList.remove('open');
@@ -470,6 +512,30 @@ function nextRound() {
 
 function finish() {
   app.state = 'result';
+  if (app.mode === 'endless') {
+    const got = app.log.filter(r => r && r.ok).length;       // la série s'arrête à la 1re erreur
+    const best = store.get('koa.bestEndless', { streak: 0 });
+    const record = Math.max(best.streak, got);
+    store.set('koa.bestEndless', { streak: record });
+    $('#finalScore').textContent = got;
+    $('#result').querySelector('h2 small').textContent = 'd\u2019affilée';
+    const lastItem = app.run[app.i];
+    $('#finalLine').textContent = got === 0
+      ? (lastItem ? 'Éliminé d\u2019entrée sur ' + lastItem.n + '.' : '—')
+      : 'Série brisée' + (lastItem ? ' sur ' + lastItem.n : '') + (record === got ? ', nouveau record.' : '. Record ' + record + '.');
+    $('#best').textContent = 'Meilleure série : ' + record;
+    app.run.forEach((it, k) => {
+      if (!it) return;
+      const r = app.log[k];
+      $('#recap').insertAdjacentHTML('beforeend',
+        `<li><span class="r-name">${it.n.toUpperCase()}</span>
+         <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : 'Afrique'}</span>
+         <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? 'juste' : 'raté'}</span></li>`);
+    });
+    $('#replay').textContent = 'Nouvelle série';
+    $('#result').classList.add('show');
+    return;
+  }
   app.run.forEach((it, k) => {
     const r = app.log[k];
     $('#recap').insertAdjacentHTML('beforeend',
@@ -492,26 +558,44 @@ function finish() {
   $('#result').classList.add('show');
 }
 
-function start() {
+function resetRun(mode) {
+  app.mode = mode;
   $('#result').classList.remove('show');
-  show('game');
-  app.run = buildRun(app.deck);
-  app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
   $('#recap').innerHTML = '';
+  $('#replay').textContent = mode === 'endless' ? 'Nouvelle série' : 'Rejouer';
+  $('#result').querySelector('h2 small').textContent = mode === 'endless' ? 'd\u2019affilée' : 'sur 10';
+  $('#scoreLabel').textContent = mode === 'endless' ? 'série' : '/10';
+  $('#streakLabel').textContent = mode === 'endless' ? 'record' : 'série';
+  $('#ticks').style.display = 'flex';   // la barre reste dans le flux, vide en mode infini
+  show('game');
+  app.run = mode === 'endless' ? [] : buildRun(app.deck);
+  app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
   $('#score').textContent = 0; $('#streak').textContent = 0;
+  if (mode === 'endless') $('#streak').textContent = store.get('koa.bestEndless', { streak: 0 }).streak;
   showRound();
+}
+
+function start() { resetRun('classic') }
+function startEndless() { resetRun('endless') }
+
+function homeBestLabel(best, endlessBest) {
+  const bits = [];
+  if (best.score) bits.push(`record ${best.score}/10`);
+  if (endlessBest) bits.push(`série ${endlessBest}`);
+  $('#homeBest').textContent = bits.length ? bits.join(' · ') : 'record —';
 }
 
 /* ---------------- événements ---------------- */
 $$('.ans').forEach(b => b.addEventListener('click', () => answer(b.dataset.a)));
 $('#next').addEventListener('click', nextRound);
-$('#replay').addEventListener('click', start);
+$('#replay').addEventListener('click', () => resetRun(app.mode));
 $('#play').addEventListener('click', start);
+$('#endless').addEventListener('click', startEndless);
 $('#toHome').addEventListener('click', () => {
   $('#result').classList.remove('show');
   show('home');
-  const best = store.get('koa.best', { score: 0, streak: 0 });
-  $('#homeBest').textContent = best.score ? `record ${best.score}/10` : 'record —';
+  homeBestLabel(store.get('koa.best', { score: 0, streak: 0 }),
+                store.get('koa.bestEndless', { streak: 0 }).streak);
 });
 addEventListener('keydown', e => {
   if (app.state === 'play') {
@@ -534,8 +618,9 @@ fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => 
   app.deck = deck;
   $('#deckCount').textContent = deck.length;
   const best = store.get('koa.best', { score: 0, streak: 0 });
-  $('#homeBest').textContent = best.score ? `record ${best.score}/10` : 'record —';
-  $('#best').textContent = `Record ${best.score}/10 · meilleure série ${best.streak}`;
+  const endlessBest = store.get('koa.bestEndless', { streak: 0 }).streak;
+  homeBestLabel(best, endlessBest);
+  $('#best').textContent = `Record ${best.score}/10 · série max ${endlessBest}`;
   const fitHome = () => {
     fitName($('#hw-ikea'), 'KALLAX', 76, document.querySelector('.home-half.hw-blue').getBoundingClientRect().width - 32);
     fitName($('#hw-afr'), 'KOUDOUGOU', 76, document.querySelector('.home-half.hw-red').getBoundingClientRect().width - 32);

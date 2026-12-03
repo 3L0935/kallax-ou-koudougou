@@ -15,11 +15,12 @@ Elo, sur son téléphone, le soir, souvent une main, dans les transports ou au l
 - Statut de la réponse : pastille pleine verte « Juste » / rouge « Raté » en haut de la révélation, plus la barre de progression colorée. On ne peut pas se tromper sur ce qu'on vient de faire.
 
 ## Modes
-- Play : 10 manches, courbe de difficulté 2 faciles / 5 moyennes / 3 pièges, 5 IKEA / 5 Afrique.
+- Rapide : 10 manches, 5 IKEA / 5 Afrique en alternance stricte, 2 faciles puis moyennes et pièges mélangés.
+- Infini : une seule erreur arrête la série ; le tirage devient plus piégeux à mesure que la série monte, record gardé en localStorage.
 - Reveal : le camp gagnant inonde l'écran, la fiche monte.
 - Résultat : score, meilleure série, récap manche par manche, rejouer.
 
 ## Hors périmètre (POC)
-Pas de compte, pas de classement en ligne, pas de partage. Deck statique servi depuis le LAN/WireGuard.
+Pas de compte, pas de classement en ligne, pas de partage. 100 % statique, hébergé sur GitHub Pages.
 
 Assumptions (brief du 3/12/2026) : titre choisi par moi, règles déduites du format « LinkedIn ou Interpol ». Le pool est passé à 430 entrées, difficulté calculée par terciles de similarité.
