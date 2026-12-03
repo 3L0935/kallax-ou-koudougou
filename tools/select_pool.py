@@ -143,12 +143,12 @@ def pick_africa():
 I, A = pick_ikea(), pick_africa()
 json.dump(dict(ikea=I, africa=A), open(os.path.join(RAW, 'pool_full.json'), 'w'), ensure_ascii=False)
 
-SEL_I = [r for r in I if r['s'] >= 0.75][:170]
+SEL_I = [r for r in I if r['s'] >= 0.75][:320]
 sel_names = {r['norm'] for r in SEL_I}
 # les noms célèbres (BILLY, KALLAX, PAX…) sont trop reconnaissables : on ne les
 # injecte plus d'office, seuls les candidats data-driven (score >= 0.75) restent.
 
-SEL_A = [r for r in A if r['s'] >= 0.75][:170]
+SEL_A = [r for r in A if r['s'] >= 0.70][:150]
 sel_a = {r['norm'] for r in SEL_A}
 for name in FAMOUS_AFRICA:
     n = norm(name)

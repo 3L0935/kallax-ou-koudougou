@@ -1005,7 +1005,7 @@
 "tf": "Équerre murale",
 "te": "Wall bracket",
 "price": 7.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-vidga.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/vidga-wall-bracket-white__0603493_pe680824_s5.jpg"
 },
@@ -1015,7 +1015,7 @@
 "tf": "Table enfant",
 "te": "Children's table",
 "price": 19.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-utter.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/utter-childrens-table-indoor-outdoor-white__0735850_pe740210_s5.jpg"
 },
@@ -1025,7 +1025,7 @@
 "tf": "Boîte de rangement avec couvercle",
 "te": "Storage box with lid",
 "price": 7.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-tjena.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/tjena-storage-box-with-lid-white-black-dotted__1350117_pe951644_s5.jpg"
 },
@@ -1035,7 +1035,7 @@
 "tf": "Plafonnier 5 spots",
 "te": "Ceiling light with 5 spotlights",
 "price": 69.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-tidig.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/tidig-ceiling-light-with-5-spotlights-nickel-plated__0607352_pe682901_s5.jpg"
 },
@@ -1045,7 +1045,7 @@
 "tf": "Filet",
 "te": "Net",
 "price": 24.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-solig.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/solig-net-white__0712003_pe728611_s5.jpg"
 },
@@ -1055,7 +1055,7 @@
 "tf": "Plateau",
 "te": "Tray",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-smula.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/smula-tray-clear__12979_pe091936_s5.jpg"
 },
@@ -1065,7 +1065,7 @@
 "tf": "Hareng mariné sauce moutarde",
 "te": "Marinated herring w mustard sauce",
 "price": 3.49,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-sill.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/sill-senap-marinated-herring-w-mustard-sauce__0443183_pe594198_s5.jpg"
 },
@@ -1075,7 +1075,7 @@
 "tf": "Moutarde douce",
 "te": "Mild mustard",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-senap.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/senap-mild-mild-mustard__0134940_pe291690_s5.jpg"
 },
@@ -1085,7 +1085,7 @@
 "tf": "Ampoule G4 100 lumens",
 "te": "Bulb g4 100 lumen",
 "price": 2.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-ryet.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/ryet-led-bulb-g4-100-lumen-opal__0628914_pe694103_s5.jpg"
 },
@@ -1095,7 +1095,7 @@
 "tf": "Verre",
 "te": "Glass",
 "price": 2.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-reko.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/reko-glass-clear-glass__0712792_pe729062_s5.jpg"
 },
@@ -1105,7 +1105,7 @@
 "tf": "Vase et bougeoir",
 "te": "Vase/candle holder",
 "price": 6.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-pomp.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/pomp-vase-candle-holder-clear-glass__0637228_pe698184_s5.jpg"
 },
@@ -1115,7 +1115,7 @@
 "tf": "Verre à schnaps",
 "te": "Snaps glass",
 "price": 4.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-pokal.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/pokal-snaps-glass-clear-glass__0712795_pe729065_s5.jpg"
 },
@@ -1125,7 +1125,7 @@
 "tf": "Porte-crochets vertical",
 "te": "Vertical hook rack",
 "price": 29.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-ploga.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/ploga-vertical-hook-rack__1085365_pe860081_s5.jpg"
 },
@@ -1135,7 +1135,7 @@
 "tf": "Étagère avec tringle",
 "te": "Shelving unit with clothes rail",
 "price": 168.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-omar.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/omar-shelving-unit-with-clothes-rail-with-1-shelf-galvanized__1114459_pe871768_s5.jpg"
 },
@@ -1145,7 +1145,7 @@
 "tf": "Substrat de culture",
 "te": "Growing media",
 "price": 9.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-odla.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/odla-growing-media-clay-pellets__0255344_pe399442_s5.jpg"
 },
@@ -1155,7 +1155,7 @@
 "tf": "Organisateur",
 "te": "Organizer",
 "price": 0.39,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-nojig.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/nojig-organizer-plastic-beige__0954145_pe804497_s5.jpg"
 },
@@ -1165,7 +1165,7 @@
 "tf": "Étendoir",
 "te": "Drying rack",
 "price": 39.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-mulig.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/mulig-drying-rack-indoor-outdoor-white__0710880_pe727820_s5.jpg"
 },
@@ -1175,7 +1175,7 @@
 "tf": "Tapis tissé plat",
 "te": "Rug flatwoven",
 "price": 79.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-morum.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/morum-rug-flatwoven-in-outdoor-dark-gray__0123531_pe279667_s5.jpg"
 },
@@ -1185,7 +1185,7 @@
 "tf": "Pichet avec couvercle",
 "te": "Pitcher with lid",
 "price": 6.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-moppa.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/moppa-pitcher-with-lid-dark-blue-transparent__0711278_pe728116_s5.jpg"
 },
@@ -1195,7 +1195,7 @@
 "tf": "Grille de ventilation",
 "te": "Ventilation grill",
 "price": 12.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-metod.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/metod-ventilation-grill-stainless-steel__0625695_pe692431_s5.jpg"
 },
@@ -1205,7 +1205,7 @@
 "tf": "Boîte de rangement sous lit surélevé",
 "te": "Underbed storage box for high bed",
 "price": 80.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-malm.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/malm-underbed-storage-box-for-high-bed-white__0636233_pe697745_s5.jpg"
 },
@@ -1215,7 +1215,7 @@
 "tf": "Rideaux voilages",
 "te": "Sheer curtains",
 "price": 4.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-lill.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/lill-sheer-curtains-1-pair-white-with-rod-pocket__0099863_pe242253_s5.jpg"
 },
@@ -1225,7 +1225,7 @@
 "tf": "Étagère murale",
 "te": "Wall shelf",
 "price": 6.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-lack.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/lack-wall-shelf-white-stained-oak-effect__0670328_pe715455_s5.jpg"
 },
@@ -1235,7 +1235,7 @@
 "tf": "Placard mural avec portes",
 "te": "Wall cabinet with doors",
 "price": 200.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-ivar.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/ivar-wall-cabinet-with-doors-pine__1027212_pe834800_s5.jpg"
 },
@@ -1245,7 +1245,7 @@
 "tf": "Miroir",
 "te": "Mirror",
 "price": 149.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-hovet.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/hovet-mirror-black__1100010_pe866038_s5.jpg"
 },
@@ -1255,7 +1255,7 @@
 "tf": "Paire de portes coulissantes",
 "te": "Pair of sliding doors",
 "price": 340.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-grimo.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/grimo-pair-of-sliding-doors-white__0955137_pe803664_s5.jpg"
 },
@@ -1265,7 +1265,7 @@
 "tf": "Peluche",
 "te": "Soft toy",
 "price": 12.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-gosig.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/gosig-golden-soft-toy-dog-golden-retriever__0710164_pe727367_s5.jpg"
 },
@@ -1275,7 +1275,7 @@
 "tf": "Set de 3 ustensiles de cuisine",
 "te": "3-piece kitchen utensil set",
 "price": 1.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-gnarp.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/gnarp-3-piece-kitchen-utensil-set-black__0711742_pe728431_s5.jpg"
 },
@@ -1285,7 +1285,7 @@
 "tf": "Boîte avec couvercle",
 "te": "Box with lid",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-glis.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/glis-box-with-lid-yellow-blue__0795103_pe765864_s5.jpg"
 },
@@ -1295,7 +1295,7 @@
 "tf": "Passoire",
 "te": "Colander",
 "price": 19.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-gemak.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/gemak-colander-off-white__0711084_pe727969_s5.jpg"
 },
@@ -1305,7 +1305,7 @@
 "tf": "Bougeoir",
 "te": "Tealight holder",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-galej.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/galej-tealight-holder__0637482_pe698312_s5.jpg"
 },
@@ -1315,7 +1315,7 @@
 "tf": "Table",
 "te": "Table",
 "price": 19.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-fejan.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/fejan-table-outdoor-white__1035316_pe838042_s5.jpg"
 },
@@ -1325,7 +1325,7 @@
 "tf": "Tablette de chocolat au lait",
 "te": "Milk chocolate bar",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-fazer.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/fazer-milk-chocolate-bar-toffee-pieces__1246675_pe922222_s5.jpg"
 },
@@ -1335,7 +1335,7 @@
 "tf": "Parure de draps",
 "te": "Sheet set",
 "price": 34.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-dvala.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/dvala-sheet-set-white__1279647_pe931458_s5.jpg"
 },
@@ -1345,7 +1345,7 @@
 "tf": "Tapis de bain",
 "te": "Bathtub mat",
 "price": 9.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-doppa.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/doppa-bathtub-mat-beige__1168862_pe892270_s5.jpg"
 },
@@ -1355,7 +1355,7 @@
 "tf": "Gâteau amande et chocolat",
 "te": "Almond cake chocolate and crunch",
 "price": 8.49,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-daim.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/daim-almond-cake-chocolate-and-crunch-frozen__1200801_pe905028_s5.jpg"
 },
@@ -1365,7 +1365,7 @@
 "tf": "Tapis",
 "te": "Rug",
 "price": 299.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-befodran.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/befodran-rug-high-pile-yellow-handmade__1116164_pe872375_s5.jpg"
 },
@@ -1375,7 +1375,7 @@
 "tf": "Mug",
 "te": "Mug",
 "price": 5.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-batikbotia.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/batikbotia-mug-yellow__1373402_pe959944_s5.jpg"
 },
@@ -1385,7 +1385,7 @@
 "tf": "Brosse WC",
 "te": "Toilet brush",
 "price": 7.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-baren.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/baren-toilet-brush-stainless-steel__0711692_pe728385_s5.jpg"
 },
@@ -1395,7 +1395,7 @@
 "tf": "Porte-manteau enfant",
 "te": "Children's coat-hanger",
 "price": 1.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-bagis.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/bagis-childrens-coat-hanger-mixed-colors__1425379_pe979495_s5.jpg"
 },
@@ -1405,7 +1405,7 @@
 "tf": "Paire de portes coulissantes",
 "te": "Pair of sliding doors",
 "price": 400.0,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-auli.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/auli-pair-of-sliding-doors-mirror-glass__0640306_pe699693_s5.jpg"
 },
@@ -1415,7 +1415,7 @@
 "tf": "Fromage à pâte semi-dure",
 "te": "Semi-hard cheese",
 "price": 9.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-arla.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/arla-svecia-semi-hard-cheese__1426790_pe980027_s5.jpg"
 },
@@ -1425,7 +1425,7 @@
 "tf": "Plante en pot",
 "te": "Potted plant",
 "price": 5.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-aloe.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/aloe-vera-potted-plant-aloe__1368841_pe957973_s5.jpg"
 },
@@ -1435,7 +1435,7 @@
 "tf": "Chaise junior",
 "te": "Junior chair",
 "price": 69.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-agam.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/agam-junior-chair-white__0727929_pe735943_s5.jpg"
 },
@@ -1445,7 +1445,7 @@
 "tf": "Bougie chauffe-plat parfumée",
 "te": "Scented tealight",
 "price": 3.99,
-"d": 2,
+"d": 3,
 "img": "assets/img/ikea-adlad.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/adlad-scented-tealight-scandinavian-woods-white__1060230_pe849856_s5.jpg"
 },
@@ -1455,7 +1455,7 @@
 "tf": "Chaise de bureau enfant",
 "te": "Child's desk chair",
 "price": 109.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-vimund.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/vimund-childs-desk-chair-turquoise__1185891_pe898595_s5.jpg"
 },
@@ -1465,7 +1465,7 @@
 "tf": "Miroir",
 "te": "Mirror",
 "price": 9.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-trensum.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/trensum-mirror-stainless-steel__0637644_pe698434_s5.jpg"
 },
@@ -1475,7 +1475,7 @@
 "tf": "Rideaux voilages",
 "te": "Sheer curtains",
 "price": 9.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-teresia.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/teresia-sheer-curtains-1-pair-white-with-rod-pocket__0598868_pe677881_s5.jpg"
 },
@@ -1485,7 +1485,7 @@
 "tf": "Table extensible",
 "te": "Extendable table",
 "price": 699.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-tarsele.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/tarsele-extendable-table-oak-veneer-black__0916857_pe785431_s5.jpg"
 },
@@ -1495,7 +1495,7 @@
 "tf": "Tapis",
 "te": "Rug",
 "price": 14.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-storabo.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/storabo-rug-green__0399526_pe564508_s5.jpg"
 },
@@ -1505,7 +1505,7 @@
 "tf": "Chargeur et 4 piles",
 "te": "Battery charger and 4 batteries",
 "price": 17.98,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-stenkol.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/stenkol-ladda-battery-charger-and-4-batteries__0984081_pe816154_s5.jpg"
 },
@@ -1515,7 +1515,7 @@
 "tf": "Poubelle à pédale",
 "te": "Step trash can",
 "price": 59.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-stabben.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/stabben-step-trash-can-stainless-steel__1029089_pe835659_s5.jpg"
 },
@@ -1525,7 +1525,7 @@
 "tf": "Plateau tournant",
 "te": "Lazy susan",
 "price": 19.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-snudda.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/snudda-lazy-susan-rubberwood__1100254_pe866093_s5.jpg"
 },
@@ -1535,7 +1535,7 @@
 "tf": "Table de chevet et étagère",
 "te": "Bedside table/shelf unit",
 "price": 39.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-smussla.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/smussla-bedside-table-shelf-unit-white__0931281_pe791191_s5.jpg"
 },
@@ -1545,7 +1545,7 @@
 "tf": "Tablier de taille",
 "te": "Waist apron",
 "price": 7.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-sandviva.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/sandviva-waist-apron-blue__0790753_pe764377_s5.jpg"
 },
@@ -1555,7 +1555,7 @@
 "tf": "Miroir",
 "te": "Mirror",
 "price": 219.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-sandtorg.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/sandtorg-mirror-black__0836095_pe778498_s5.jpg"
 },
@@ -1565,7 +1565,7 @@
 "tf": "Housse de fauteuil",
 "te": "Armchair cover",
 "price": 40.0,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-sakarias.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/sakarias-armchair-cover-sporda-dark-gray__0872606_pe690045_s5.jpg"
 },
@@ -1575,7 +1575,7 @@
 "tf": "Capteur de porte et fenêtre",
 "te": "Door/window sensor",
 "price": 14.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-parasoll.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/parasoll-door-window-sensor-smart-white__1209776_pe909547_s5.jpg"
 },
@@ -1585,7 +1585,7 @@
 "tf": "Pot à ustensiles",
 "te": "Utensil holder",
 "price": 4.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-ordning.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/ordning-utensil-holder-stainless-steel__0711105_pe727961_s5.jpg"
 },
@@ -1595,7 +1595,7 @@
 "tf": "Verre à vin",
 "te": "Wine glass",
 "price": 24.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-ombonad.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/ombonad-wine-glass-gray__1062859_pe851069_s5.jpg"
 },
@@ -1605,7 +1605,7 @@
 "tf": "Table de cuisson à induction",
 "te": "Induction cooktop",
 "price": 799.0,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-nedersta.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/nedersta-induction-cooktop-black__1384248_pe962930_s5.jpg"
 },
@@ -1615,7 +1615,7 @@
 "tf": "Barrière de lit",
 "te": "Guard rail",
 "price": 20.0,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-nattapa.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/nattapa-guard-rail-white__1057784_pe848973_s5.jpg"
 },
@@ -1625,7 +1625,7 @@
 "tf": "Tabouret de rangement",
 "te": "Storage stool",
 "price": 59.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-muskan.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/muskan-storage-stool-white__0503380_pe632621_s5.jpg"
 },
@@ -1635,7 +1635,7 @@
 "tf": "Assiette à dessert",
 "te": "Side plate",
 "price": 2.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-mossmal.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/mossmal-side-plate-dot-pattern-light-green__1343640_pe949607_s5.jpg"
 },
@@ -1645,7 +1645,7 @@
 "tf": "Canapé avec méridienne",
 "te": "Sofa with chaise",
 "price": 999.0,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-morabo.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/morabo-sofa-with-chaise-gunnared-light-green-wood__0602395_pe680328_s5.jpg"
 },
@@ -1655,7 +1655,7 @@
 "tf": "Plante en pot",
 "te": "Potted plant",
 "price": 24.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-monstera.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/monstera-deliciosa-potted-plant__1473794_pe997862_s5.jpg"
 },
@@ -1665,7 +1665,7 @@
 "tf": "Rideaux",
 "te": "Curtains",
 "price": 29.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-moalina.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/moalina-curtains-1-pair-white__0924031_pe788491_s5.jpg"
 },
@@ -1675,7 +1675,7 @@
 "tf": "Tableau blanc et d'affichage",
 "te": "Whiteboard/noticeboard",
 "price": 120.0,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-mittzon.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/mittzon-whiteboard-noticeboard-white__1238006_pe918252_s5.jpg"
 },
@@ -1685,7 +1685,7 @@
 "tf": "Rideaux occultants",
 "te": "Room darkening curtains",
 "price": 59.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-merete.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/merete-room-darkening-curtains-1-pair-white-with-eyelets__74221_pe190980_s5.jpg"
 },
@@ -1695,9 +1695,1509 @@
 "tf": "Chaise de bureau",
 "te": "Office chair",
 "price": 299.99,
-"d": 1,
+"d": 2,
 "img": "assets/img/ikea-markus.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/markus-office-chair-vissle-light-gray__1101440_pe866425_s5.jpg"
+},
+{
+"n": "MAMMUT",
+"a": "ikea",
+"tf": "Table enfant",
+"te": "Children's table",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-mammut.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mammut-childrens-table-indoor-outdoor-white__0735842_pe740215_s5.jpg"
+},
+{
+"n": "LJUNGAN",
+"a": "ikea",
+"tf": "Sac à linge",
+"te": "Laundry bag",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-ljungan.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ljungan-laundry-bag__1185405_pe898388_s5.jpg"
+},
+{
+"n": "KVITTERA",
+"a": "ikea",
+"tf": "Présentoir",
+"te": "Serving stand",
+"price": 24.99,
+"d": 2,
+"img": "assets/img/ikea-kvittera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kvittera-serving-stand-3-tiers-clear-glass-stainless-steel__0713435_pe729524_s5.jpg"
+},
+{
+"n": "KULLEN",
+"a": "ikea",
+"tf": "Commode 6 tiroirs",
+"te": "6-drawer dresser",
+"price": 149.99,
+"d": 2,
+"img": "assets/img/ikea-kullen.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kullen-6-drawer-dresser-white__1291253_pe934866_s5.jpg"
+},
+{
+"n": "KRUBBET",
+"a": "ikea",
+"tf": "Support téléphone",
+"te": "Holder for mobile phone",
+"price": 2.99,
+"d": 2,
+"img": "assets/img/ikea-krubbet.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/krubbet-holder-for-mobile-phone-black__1094925_pe863680_s5.jpg"
+},
+{
+"n": "KRANBALK",
+"a": "ikea",
+"tf": "Plafonnier",
+"te": "Ceiling lamp",
+"price": 59.99,
+"d": 2,
+"img": "assets/img/ikea-kranbalk.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kranbalk-ceiling-lamp-beige__1341876_pe948922_s5.jpg"
+},
+{
+"n": "KORSNING",
+"a": "ikea",
+"tf": "Tapis tissé plat",
+"te": "Rug flatwoven",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-korsning.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/korsning-rug-flatwoven-in-outdoor-green-purple-stripe__1136247_pe879315_s5.jpg"
+},
+{
+"n": "KARTOTEK",
+"a": "ikea",
+"tf": "Porte-crochets 5 crochets",
+"te": "Rack with 5 hooks",
+"price": 16.99,
+"d": 2,
+"img": "assets/img/ikea-kartotek.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kartotek-rack-with-5-hooks-pine-gray__0710868_pe727810_s5.jpg"
+},
+{
+"n": "KALERUM",
+"a": "ikea",
+"tf": "Bouton de meuble",
+"te": "Knob",
+"price": 5.0,
+"d": 2,
+"img": "assets/img/ikea-kalerum.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kalerum-knob-stainless-steel-color__1242038_pe920031_s5.jpg"
+},
+{
+"n": "JANINGE",
+"a": "ikea",
+"tf": "Tabouret de bar",
+"te": "Bar stool",
+"price": 155.0,
+"d": 2,
+"img": "assets/img/ikea-janinge.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/janinge-bar-stool-white__0728069_pe736042_s5.jpg"
+},
+{
+"n": "IKORNNES",
+"a": "ikea",
+"tf": "Miroir de table",
+"te": "Table mirror",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-ikornnes.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ikornnes-table-mirror-ash__0637396_pe698269_s5.jpg"
+},
+{
+"n": "HUSBONDE",
+"a": "ikea",
+"tf": "Set de 12 autocollants",
+"te": "12-piece sticker set",
+"price": 1.99,
+"d": 2,
+"img": "assets/img/ikea-husbonde.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/husbonde-12-piece-sticker-set-trash-recycling__1391300_pe965742_s5.jpg"
+},
+{
+"n": "GESTALTA",
+"a": "ikea",
+"tf": "Figurine",
+"te": "Artist's figure",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-gestalta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/gestalta-artists-figure-natural__24799_pe109573_s5.jpg"
+},
+{
+"n": "ENGELSBORG",
+"a": "ikea",
+"tf": "Tapis",
+"te": "Rug",
+"price": 199.99,
+"d": 2,
+"img": "assets/img/ikea-engelsborg.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/engelsborg-rug-low-pile-beige__0800570_pe767921_s5.jpg"
+},
+{
+"n": "EKLATERA",
+"a": "ikea",
+"tf": "Bocal avec couvercle",
+"te": "Jar with lid",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-eklatera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/eklatera-jar-with-lid-black__1353525_pe952242_s5.jpg"
+},
+{
+"n": "BUSUNGE",
+"a": "ikea",
+"tf": "Lit extensible",
+"te": "Extendable bed",
+"price": 299.0,
+"d": 2,
+"img": "assets/img/ikea-busunge.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/busunge-extendable-bed-white__0637820_pe698559_s5.jpg"
+},
+{
+"n": "BUMERANG",
+"a": "ikea",
+"tf": "Épaulière pour cintre",
+"te": "Shoulder shaper for hanger",
+"price": 0.99,
+"d": 2,
+"img": "assets/img/ikea-bumerang.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bumerang-shoulder-shaper-for-hanger-white__0710674_pe727705_s5.jpg"
+},
+{
+"n": "BUDDINGE",
+"a": "ikea",
+"tf": "Tapis",
+"te": "Rug",
+"price": 229.99,
+"d": 2,
+"img": "assets/img/ikea-buddinge.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/buddinge-rug-flatwoven-handmade-multicolor-stripe-pattern__1014735_pe829724_s5.jpg"
+},
+{
+"n": "BRUSALI",
+"a": "ikea",
+"tf": "Meuble à chaussures 3 cases",
+"te": "Shoe cabinet with 3 compartments",
+"price": 99.99,
+"d": 2,
+"img": "assets/img/ikea-brusali.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/brusali-shoe-cabinet-with-3-compartments-white__0828435_pe776595_s5.jpg"
+},
+{
+"n": "BOTAREN",
+"a": "ikea",
+"tf": "Barre de douche à pression",
+"te": "Shower curtain tension rod",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-botaren.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/botaren-shower-curtain-tension-rod-white__0601992_pe680081_s5.jpg"
+},
+{
+"n": "BEKANT",
+"a": "ikea",
+"tf": "Meuble de rangement à roulettes",
+"te": "Storage unit on casters",
+"price": 379.99,
+"d": 2,
+"img": "assets/img/ikea-bekant.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bekant-storage-unit-on-casters-mesh-black__1302670_pe938129_s5.jpg"
+},
+{
+"n": "BALTSAR",
+"a": "ikea",
+"tf": "Fauteuil pivotant",
+"te": "Swivel chair",
+"price": 235.0,
+"d": 2,
+"img": "assets/img/ikea-baltsar.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/baltsar-swivel-chair-white__1118662_pe873208_s5.jpg"
+},
+{
+"n": "BAGGBODA",
+"a": "ikea",
+"tf": "Table d'appoint",
+"te": "Side table",
+"price": 79.99,
+"d": 2,
+"img": "assets/img/ikea-baggboda.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/baggboda-side-table-white__1265558_pe927740_s5.jpg"
+},
+{
+"n": "ANSLUTA",
+"a": "ikea",
+"tf": "Câble d'alimentation",
+"te": "Power supply cord",
+"price": 8.0,
+"d": 2,
+"img": "assets/img/ikea-ansluta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ansluta-power-supply-cord__77429_pe199012_s5.jpg"
+},
+{
+"n": "ALOCASIA",
+"a": "ikea",
+"tf": "Plante en pot",
+"te": "Potted plant",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-alocasia.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/alocasia-amazonica-potted-plant-elephant-ear__1471181_pe997123_s5.jpg"
+},
+{
+"n": "KARLPETTER",
+"a": "ikea",
+"tf": "Chaise",
+"te": "Chair",
+"price": 80.0,
+"d": 2,
+"img": "assets/img/ikea-karlpetter.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/karlpetter-chair-gunnared-medium-gray-sefast-white__1106913_pe868876_s5.jpg"
+},
+{
+"n": "HIMALAYAMIX",
+"a": "ikea",
+"tf": "Plante en pot",
+"te": "Potted plant",
+"price": 4.99,
+"d": 2,
+"img": "assets/img/ikea-himalayamix.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/himalayamix-potted-plant-assorted-species-plants-plants-with-foliage__1474358_pe998023_s5.jpg"
+},
+{
+"n": "VIVALLA",
+"a": "ikea",
+"tf": "Support de tablette",
+"te": "Tablet stand",
+"price": 14.99,
+"d": 2,
+"img": "assets/img/ikea-vivalla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/vivalla-tablet-stand-bamboo__0713732_pe729730_s5.jpg"
+},
+{
+"n": "VITVAL",
+"a": "ikea",
+"tf": "Lit mezzanine avec bureau",
+"te": "Loft bed frame with desk top",
+"price": 299.0,
+"d": 2,
+"img": "assets/img/ikea-vitval.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/vitval-loft-bed-frame-with-desk-top-white-light-gray__0688141_pe722337_s5.jpg"
+},
+{
+"n": "VITARNA",
+"a": "ikea",
+"tf": "Lit à baldaquin",
+"te": "Four-poster bed frame",
+"price": 214.98,
+"d": 2,
+"img": "assets/img/ikea-vitarna.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/vitarna-four-poster-bed-frame-white-luroey-skadis-wood__1339964_pe948475_s5.jpg"
+},
+{
+"n": "VISPAD",
+"a": "ikea",
+"tf": "Saladier mélangeur",
+"te": "Mixing bowl",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-vispad.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/vispad-mixing-bowl-set-of-2-white__0711811_pe728490_s5.jpg"
+},
+{
+"n": "VARIERA",
+"a": "ikea",
+"tf": "Poubelle",
+"te": "Trash can",
+"price": 5.99,
+"d": 2,
+"img": "assets/img/ikea-variera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/variera-trash-can-white__0626881_pe693059_s5.jpg"
+},
+{
+"n": "UTRUSTA",
+"a": "ikea",
+"tf": "Panier métallique",
+"te": "Wire basket",
+"price": 25.0,
+"d": 2,
+"img": "assets/img/ikea-utrusta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/utrusta-wire-basket__0625589_pe692380_s5.jpg"
+},
+{
+"n": "TUVIRIS",
+"a": "ikea",
+"tf": "Set de table",
+"te": "Place mat",
+"price": 1.99,
+"d": 2,
+"img": "assets/img/ikea-tuviris.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tuviris-place-mat-gray-green-patterned-plastic__1211442_pe910252_s5.jpg"
+},
+{
+"n": "TRETUR",
+"a": "ikea",
+"tf": "Store enrouleur occultant",
+"te": "Black-out roller blind",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-tretur.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tretur-black-out-roller-blind-white__1416403_pe975539_s5.jpg"
+},
+{
+"n": "TRANEBO",
+"a": "ikea",
+"tf": "Table de salle à manger",
+"te": "Dining table",
+"price": 899.0,
+"d": 2,
+"img": "assets/img/ikea-tranebo.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tranebo-dining-table-black__0930629_pe790842_s5.jpg"
+},
+{
+"n": "TORKA",
+"a": "ikea",
+"tf": "Fleurs séchées",
+"te": "Dried parts of flowers/plants",
+"price": 4.99,
+"d": 2,
+"img": "assets/img/ikea-torka.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/torka-dried-parts-of-flowers-plants-pink__1330267_pe945539_s5.jpg"
+},
+{
+"n": "TORARED",
+"a": "ikea",
+"tf": "Abat-jour de suspension",
+"te": "Pendant lamp shade",
+"price": 31.99,
+"d": 2,
+"img": "assets/img/ikea-torared.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/torared-pendant-lamp-shade-sedge-handmade__0764657_pe753261_s5.jpg"
+},
+{
+"n": "TJABBA",
+"a": "ikea",
+"tf": "Bac à revues",
+"te": "Magazine file",
+"price": 0.99,
+"d": 2,
+"img": "assets/img/ikea-tjabba.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tjabba-magazine-file-white__0976988_pe813364_s5.jpg"
+},
+{
+"n": "TINGBY",
+"a": "ikea",
+"tf": "Table d'appoint à roulettes",
+"te": "Side table on casters",
+"price": 64.99,
+"d": 2,
+"img": "assets/img/ikea-tingby.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tingby-side-table-on-casters-white__0441842_pe593578_s5.jpg"
+},
+{
+"n": "TILLAGD",
+"a": "ikea",
+"tf": "Service de table",
+"te": "Serving set",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-tillagd.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tillagd-serving-set-2-pieces-brass-color__1397570_pe967639_s5.jpg"
+},
+{
+"n": "TIBAST",
+"a": "ikea",
+"tf": "Rideaux occultants",
+"te": "Room darkening curtains",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-tibast.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tibast-room-darkening-curtains-1-pair-dark-red-with-heading-tape__0803922_pe769343_s5.jpg"
+},
+{
+"n": "TAGGHAJ",
+"a": "ikea",
+"tf": "Poêle à frire",
+"te": "Frying pan",
+"price": 4.99,
+"d": 2,
+"img": "assets/img/ikea-tagghaj.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tagghaj-frying-pan-non-stick-coating-black__1299739_pe936743_s5.jpg"
+},
+{
+"n": "SULTEN",
+"a": "ikea",
+"tf": "Poubelle à pédale",
+"te": "Step trash can",
+"price": 99.99,
+"d": 2,
+"img": "assets/img/ikea-sulten.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sulten-step-trash-can-stainless-steel__1029091_pe835660_s5.jpg"
+},
+{
+"n": "STYRBAR",
+"a": "ikea",
+"tf": "Télécommande",
+"te": "Remote control",
+"price": 14.99,
+"d": 2,
+"img": "assets/img/ikea-styrbar.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/styrbar-remote-control-smart-white__0956695_pe804773_s5.jpg"
+},
+{
+"n": "SORTERA",
+"a": "ikea",
+"tf": "Poubelle de tri avec couvercle",
+"te": "Recycling bin with lid",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-sortera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sortera-recycling-bin-with-lid-white__0711187_pe728056_s5.jpg"
+},
+{
+"n": "SNUTTIG",
+"a": "ikea",
+"tf": "Peluche",
+"te": "Soft toy",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-snuttig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/snuttig-soft-toy-white-polar-bear__1232514_pe916544_s5.jpg"
+},
+{
+"n": "SNIDAD",
+"a": "ikea",
+"tf": "Panier",
+"te": "Basket",
+"price": 29.99,
+"d": 2,
+"img": "assets/img/ikea-snidad.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/snidad-basket-rattan__0713103_pe729252_s5.jpg"
+},
+{
+"n": "SKOTAT",
+"a": "ikea",
+"tf": "Rallonge électrique",
+"te": "Extension cord",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-skotat.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/skotat-extension-cord-green__1299458_pe936555_s5.jpg"
+},
+{
+"n": "SEDLIG",
+"a": "ikea",
+"tf": "Service de table",
+"te": "Serving set",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-sedlig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sedlig-serving-set-2-pieces-stainless-steel__0713294_pe729404_s5.jpg"
+},
+{
+"n": "SAMBORD",
+"a": "ikea",
+"tf": "Suspension 3 lampes",
+"te": "Pendant lamp with 3 lamps",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-sambord.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sambord-pendant-lamp-with-3-lamps-black-white__1369061_pe958009_s5.jpg"
+},
+{
+"n": "RUNDLIG",
+"a": "ikea",
+"tf": "Saladier",
+"te": "Serving bowl",
+"price": 17.99,
+"d": 2,
+"img": "assets/img/ikea-rundlig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/rundlig-serving-bowl-bamboo-white__0713551_pe729607_s5.jpg"
+},
+{
+"n": "RISSLA",
+"a": "ikea",
+"tf": "Tapis de bureau",
+"te": "Desk pad",
+"price": 34.99,
+"d": 2,
+"img": "assets/img/ikea-rissla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/rissla-desk-pad-black__0715861_pe730632_s5.jpg"
+},
+{
+"n": "RINGSTA",
+"a": "ikea",
+"tf": "Lampadaire",
+"te": "Floor lamp",
+"price": 61.99,
+"d": 2,
+"img": "assets/img/ikea-ringsta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ringsta-skaftet-floor-lamp-white-nickel-plated__0856897_pe780852_s5.jpg"
+},
+{
+"n": "RAMSTA",
+"a": "ikea",
+"tf": "Mini lampe",
+"te": "Mini lamp",
+"price": 6.99,
+"d": 2,
+"img": "assets/img/ikea-ramsta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ramsta-led-mini-lamp-battery-operated-white__0504058_pe633082_s5.jpg"
+},
+{
+"n": "RAMSELE",
+"a": "ikea",
+"tf": "Suspension",
+"te": "Pendant lamp",
+"price": 79.99,
+"d": 2,
+"img": "assets/img/ikea-ramsele.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ramsele-pendant-lamp-flower-white__0743946_pe743537_s5.jpg"
+},
+{
+"n": "RAGGARV",
+"a": "ikea",
+"tf": "Coussin cervical et lombaire",
+"te": "Neck/lumbar pillow",
+"price": 11.99,
+"d": 2,
+"img": "assets/img/ikea-raggarv.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/raggarv-neck-lumbar-pillow__1078190_pe857143_s5.jpg"
+},
+{
+"n": "POETISK",
+"a": "ikea",
+"tf": "Plat à four",
+"te": "Baking dish",
+"price": 15.99,
+"d": 2,
+"img": "assets/img/ikea-poetisk.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/poetisk-baking-dish-oval-light-yellow__1299787_pe936775_s5.jpg"
+},
+{
+"n": "PLUTTIS",
+"a": "ikea",
+"tf": "Horloge murale",
+"te": "Wall clock",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-pluttis.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/pluttis-wall-clock-red__1013097_pe829051_s5.jpg"
+},
+{
+"n": "PATRULL",
+"a": "ikea",
+"tf": "Cache-prise de sécurité",
+"te": "Safety plug",
+"price": 3.99,
+"d": 2,
+"img": "assets/img/ikea-patrull.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/patrull-safety-plug-white__0755343_pe748379_s5.jpg"
+},
+{
+"n": "OFELIA",
+"a": "ikea",
+"tf": "Housse de couette et taie",
+"te": "Duvet cover and pillowcase(s)",
+"price": 59.99,
+"d": 2,
+"img": "assets/img/ikea-ofelia.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ofelia-vass-duvet-cover-and-pillowcase-s-white__0643366_pe701799_s5.jpg"
+},
+{
+"n": "NORDEN",
+"a": "ikea",
+"tf": "Table et 4 chaises",
+"te": "Table and 4 chairs",
+"price": 549.99,
+"d": 2,
+"img": "assets/img/ikea-norden.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/norden-teodores-table-and-4-chairs-white-white__1328457_pe944788_s5.jpg"
+},
+{
+"n": "NATTBAD",
+"a": "ikea",
+"tf": "Enceinte Bluetooth",
+"te": "Bluetooth speaker",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-nattbad.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/nattbad-bluetooth-speaker-yellow__1380151_pe961635_s5.jpg"
+},
+{
+"n": "MYDAL",
+"a": "ikea",
+"tf": "Structure de lit superposé",
+"te": "Bunk bed frame",
+"price": 349.0,
+"d": 2,
+"img": "assets/img/ikea-mydal.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mydal-bunk-bed-frame-white__0797007_pe766651_s5.jpg"
+},
+{
+"n": "MUREN",
+"a": "ikea",
+"tf": "Fauteuil relax",
+"te": "Recliner",
+"price": 479.0,
+"d": 2,
+"img": "assets/img/ikea-muren.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/muren-recliner-remmarn-light-gray__0908542_pe783275_s5.jpg"
+},
+{
+"n": "MOTTAGA",
+"a": "ikea",
+"tf": "Serviette en papier",
+"te": "Paper napkin",
+"price": 6.99,
+"d": 2,
+"img": "assets/img/ikea-mottaga.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mottaga-paper-napkin-black__0773584_pe756337_s5.jpg"
+},
+{
+"n": "MOFALLA",
+"a": "ikea",
+"tf": "Chaise",
+"te": "Chair",
+"price": 99.99,
+"d": 2,
+"img": "assets/img/ikea-mofalla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mofalla-chair__1322488_pe942185_s5.jpg"
+},
+{
+"n": "MEHAMN",
+"a": "ikea",
+"tf": "Paire de portes coulissantes",
+"te": "Pair of sliding doors",
+"price": 390.0,
+"d": 2,
+"img": "assets/img/ikea-mehamn.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mehamn-pair-of-sliding-doors-double-sided-white-stained-oak-effect-white__0704047_pe724965_s5.jpg"
+},
+{
+"n": "MARULK",
+"a": "ikea",
+"tf": "Set de pique-nique 21 pièces",
+"te": "21-pieces picnic set",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-marulk.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/marulk-21-pieces-picnic-set-mixed-colors__1397466_pe967573_s5.jpg"
+},
+{
+"n": "MARIUS",
+"a": "ikea",
+"tf": "Tabouret",
+"te": "Stool",
+"price": 7.99,
+"d": 2,
+"img": "assets/img/ikea-marius.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/marius-stool-white__0727398_pe735650_s5.jpg"
+},
+{
+"n": "LUBBAN",
+"a": "ikea",
+"tf": "Chariot de service avec rangement",
+"te": "Serving cart with storage",
+"price": 99.99,
+"d": 2,
+"img": "assets/img/ikea-lubban.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lubban-serving-cart-with-storage-rattan-anthracite__0713688_pe729711_s5.jpg"
+},
+{
+"n": "LOHALS",
+"a": "ikea",
+"tf": "Tapis",
+"te": "Rug",
+"price": 79.99,
+"d": 2,
+"img": "assets/img/ikea-lohals.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lohals-rug-flatwoven-natural__0982474_pe815667_s5.jpg"
+},
+{
+"n": "LINDRIG",
+"a": "ikea",
+"tf": "Couteau",
+"te": "Knife",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-lindrig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lindrig-knife-dark-brown__0713266_pe729376_s5.jpg"
+},
+{
+"n": "LILLA",
+"a": "ikea",
+"tf": "Pot de chambre enfant",
+"te": "Children's potty",
+"price": 6.99,
+"d": 2,
+"img": "assets/img/ikea-lilla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lilla-childrens-potty-turquoise__1383245_pe962507_s5.jpg"
+},
+{
+"n": "LEDAMOT",
+"a": "ikea",
+"tf": "Placard",
+"te": "Cabinet",
+"price": 249.0,
+"d": 2,
+"img": "assets/img/ikea-ledamot.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ledamot-cabinet-light-grey-beige__1369359_pe958105_s5.jpg"
+},
+{
+"n": "LATMASK",
+"a": "ikea",
+"tf": "Poignée à clipser",
+"te": "Clip-on handle",
+"price": 3.0,
+"d": 2,
+"img": "assets/img/ikea-latmask.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/latmask-clip-on-handle-white__0937377_pe793680_s5.jpg"
+},
+{
+"n": "KRAMIG",
+"a": "ikea",
+"tf": "Peluche",
+"te": "Soft toy",
+"price": 3.99,
+"d": 2,
+"img": "assets/img/ikea-kramig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kramig-soft-toy-white-black__0162448_pe317642_s5.jpg"
+},
+{
+"n": "KRALLIG",
+"a": "ikea",
+"tf": "Panier",
+"te": "Basket",
+"price": 14.99,
+"d": 2,
+"img": "assets/img/ikea-krallig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/krallig-basket-sedge-natural-white__0674207_pe717590_s5.jpg"
+},
+{
+"n": "KRAGSTA",
+"a": "ikea",
+"tf": "Tables gigognes",
+"te": "Nesting tables",
+"price": 169.99,
+"d": 2,
+"img": "assets/img/ikea-kragsta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kragsta-nesting-tables-set-of-2-white__0313796_pe517046_s5.jpg"
+},
+{
+"n": "KONCIS",
+"a": "ikea",
+"tf": "Fouet",
+"te": "Whisk",
+"price": 4.99,
+"d": 2,
+"img": "assets/img/ikea-koncis.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/koncis-whisk-stainless-steel__0713025_pe729204_s5.jpg"
+},
+{
+"n": "KNORRIG",
+"a": "ikea",
+"tf": "Peluche",
+"te": "Soft toy",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-knorrig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/knorrig-soft-toy-pig-pink__0710181_pe727384_s5.jpg"
+},
+{
+"n": "KNOPARE",
+"a": "ikea",
+"tf": "Crochet",
+"te": "Hook",
+"price": 1.99,
+"d": 2,
+"img": "assets/img/ikea-knopare.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/knopare-hook-green__1014976_pe829811_s5.jpg"
+},
+{
+"n": "KNIPSA",
+"a": "ikea",
+"tf": "Panier",
+"te": "Basket",
+"price": 24.99,
+"d": 2,
+"img": "assets/img/ikea-knipsa.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/knipsa-basket-seagrass__0713061_pe729165_s5.jpg"
+},
+{
+"n": "KLADDIG",
+"a": "ikea",
+"tf": "Bavoir",
+"te": "Bib",
+"price": 6.99,
+"d": 2,
+"img": "assets/img/ikea-kladdig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kladdig-bib-white-green__1390188_pe965382_s5.jpg"
+},
+{
+"n": "KJUGE",
+"a": "ikea",
+"tf": "Pouf de rangement",
+"te": "Ottoman with storage",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-kjuge.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kjuge-ottoman-with-storage-knisa-medium-blue__1245556_pe921670_s5.jpg"
+},
+{
+"n": "KEDJEBO",
+"a": "ikea",
+"tf": "Pouf",
+"te": "Ottoman",
+"price": 119.99,
+"d": 2,
+"img": "assets/img/ikea-kedjebo.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kedjebo-ottoman-brown-beige__0998160_pe822950_s5.jpg"
+},
+{
+"n": "KATTARP",
+"a": "ikea",
+"tf": "Plafonnier",
+"te": "Ceiling lamp",
+"price": 69.99,
+"d": 2,
+"img": "assets/img/ikea-kattarp.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kattarp-ceiling-lamp-glass-black__0793470_pe765386_s5.jpg"
+},
+{
+"n": "KARAFF",
+"a": "ikea",
+"tf": "Carafe",
+"te": "Carafe",
+"price": 2.49,
+"d": 2,
+"img": "assets/img/ikea-karaff.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/karaff-carafe-clear-glass__0711268_pe728106_s5.jpg"
+},
+{
+"n": "KABBARP",
+"a": "ikea",
+"tf": "Pied de meuble",
+"te": "Leg",
+"price": 10.0,
+"d": 2,
+"img": "assets/img/ikea-kabbarp.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kabbarp-leg-white__0827645_pe776459_s5.jpg"
+},
+{
+"n": "INGOLF",
+"a": "ikea",
+"tf": "Tabouret",
+"te": "Stool",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-ingolf.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ingolf-stool-white__0727383_pe735636_s5.jpg"
+},
+{
+"n": "IDGRAN",
+"a": "ikea",
+"tf": "Housse de coussin",
+"te": "Cushion cover",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-idgran.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/idgran-cushion-cover-stripe-pink-green__1247197_pe922584_s5.jpg"
+},
+{
+"n": "IBBARBO",
+"a": "ikea",
+"tf": "Tabouret",
+"te": "Stool",
+"price": 9.99,
+"d": 2,
+"img": "assets/img/ikea-ibbarbo.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ibbarbo-stool-dark-gray__1367673_pe957380_s5.jpg"
+},
+{
+"n": "HUNDHAJ",
+"a": "ikea",
+"tf": "Étagère à épices",
+"te": "Spice rack",
+"price": 2.99,
+"d": 2,
+"img": "assets/img/ikea-hundhaj.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/hundhaj-spice-rack-green__1401897_pe969094_s5.jpg"
+},
+{
+"n": "HENNY",
+"a": "ikea",
+"tf": "Rideaux",
+"te": "Curtains",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-henny.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/henny-rand-curtains-1-pair-white-gray-yellow__0403759_pe566139_s5.jpg"
+},
+{
+"n": "HEMMA",
+"a": "ikea",
+"tf": "Set de cordons",
+"te": "Cord set",
+"price": 10.0,
+"d": 2,
+"img": "assets/img/ikea-hemma.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/hemma-cord-set-white__1152048_pe885137_s5.jpg"
+},
+{
+"n": "GUBBARP",
+"a": "ikea",
+"tf": "Bouton de meuble",
+"te": "Knob",
+"price": 0.75,
+"d": 2,
+"img": "assets/img/ikea-gubbarp.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/gubbarp-knob-white__0754163_pe747805_s5.jpg"
+},
+{
+"n": "GNABBAS",
+"a": "ikea",
+"tf": "Panier",
+"te": "Basket",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-gnabbas.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/gnabbas-basket__0713076_pe729180_s5.jpg"
+},
+{
+"n": "GLASMAL",
+"a": "ikea",
+"tf": "Verre",
+"te": "Glass",
+"price": 11.99,
+"d": 2,
+"img": "assets/img/ikea-glasmal.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/glasmal-glass-mixed-colors__1142485_pe881304_s5.jpg"
+},
+{
+"n": "GLASIG",
+"a": "ikea",
+"tf": "Bougeoir plat",
+"te": "Candle dish",
+"price": 2.99,
+"d": 2,
+"img": "assets/img/ikea-glasig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/glasig-candle-dish-clear-glass__0368118_pe549847_s5.jpg"
+},
+{
+"n": "GLADOM",
+"a": "ikea",
+"tf": "Table plateau",
+"te": "Tray table",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-gladom.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/gladom-tray-table-white__0470732_pe612912_s5.jpg"
+},
+{
+"n": "GETRUTA",
+"a": "ikea",
+"tf": "Parure de couette",
+"te": "Comforter set",
+"price": 39.99,
+"d": 2,
+"img": "assets/img/ikea-getruta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/getruta-comforter-set-green-white__1329869_pe945286_s5.jpg"
+},
+{
+"n": "GERSBY",
+"a": "ikea",
+"tf": "Bibliothèque",
+"te": "Bookcase",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-gersby.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/gersby-bookcase-white__0251910_pe390723_s5.jpg"
+},
+{
+"n": "FREDDE",
+"a": "ikea",
+"tf": "Bureau gaming et chaise",
+"te": "Gaming desk and chair",
+"price": 699.98,
+"d": 2,
+"img": "assets/img/ikea-fredde.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/fredde-styrspel-gaming-desk-and-chair-black-purple__1123708_pe874868_s5.jpg"
+},
+{
+"n": "FRAKTA",
+"a": "ikea",
+"tf": "Sac de rangement pour chariot",
+"te": "Storage bag for cart",
+"price": 5.0,
+"d": 2,
+"img": "assets/img/ikea-frakta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/frakta-storage-bag-for-cart-blue__0711261_pe728099_s5.jpg"
+},
+{
+"n": "FLINTAN",
+"a": "ikea",
+"tf": "Paire d'accoudoirs",
+"te": "Pair of armrests",
+"price": 30.0,
+"d": 2,
+"img": "assets/img/ikea-flintan.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/flintan-pair-of-armrests-black__1007197_pe825953_s5.jpg"
+},
+{
+"n": "FARDAL",
+"a": "ikea",
+"tf": "Porte avec charnières",
+"te": "Door with hinges",
+"price": 145.0,
+"d": 2,
+"img": "assets/img/ikea-fardal.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/fardal-door-with-hinges-high-gloss-white__0637298_pe698204_s5.jpg"
+},
+{
+"n": "FANTAST",
+"a": "ikea",
+"tf": "Thermomètre à viande",
+"te": "Meat thermometer/timer",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-fantast.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/fantast-meat-thermometer-timer-digital-black__0712963_pe729190_s5.jpg"
+},
+{
+"n": "ENSEN",
+"a": "ikea",
+"tf": "Robinet de baignoire",
+"te": "Bath faucet",
+"price": 60.0,
+"d": 2,
+"img": "assets/img/ikea-ensen.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ensen-bath-faucet-chrome-plated__0755162_pe748289_s5.jpg"
+},
+{
+"n": "DUBBLA",
+"a": "ikea",
+"tf": "Support d'ordinateur portable",
+"te": "Laptop stand",
+"price": 49.99,
+"d": 2,
+"img": "assets/img/ikea-dubbla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dubbla-laptop-stand-white__1342777_pe949115_s5.jpg"
+},
+{
+"n": "DRAGAN",
+"a": "ikea",
+"tf": "Porte-brosse à dents",
+"te": "Toothbrush holder",
+"price": 7.99,
+"d": 2,
+"img": "assets/img/ikea-dragan.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dragan-toothbrush-holder-bamboo__0718829_pe731700_s5.jpg"
+},
+{
+"n": "DRABOR",
+"a": "ikea",
+"tf": "Housse de coussin",
+"te": "Cushion cover",
+"price": 4.99,
+"d": 2,
+"img": "assets/img/ikea-drabor.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/drabor-cushion-cover-black-light-beige__1384973_pe963082_s5.jpg"
+},
+{
+"n": "DIREKT",
+"a": "ikea",
+"tf": "Set de 3 ustensiles de cuisine",
+"te": "3-piece kitchen utensil set",
+"price": 7.99,
+"d": 2,
+"img": "assets/img/ikea-direkt.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/direkt-3-piece-kitchen-utensil-set-black-stainless-steel__0711746_pe728435_s5.jpg"
+},
+{
+"n": "DAMMOTT",
+"a": "ikea",
+"tf": "Housse de coussin",
+"te": "Cushion cover",
+"price": 19.99,
+"d": 2,
+"img": "assets/img/ikea-dammott.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dammott-cushion-cover-dark-gray-off-white__0974571_pe812456_s5.jpg"
+},
+{
+"n": "DALFRED",
+"a": "ikea",
+"tf": "Tabouret de bar",
+"te": "Bar stool",
+"price": 85.0,
+"d": 2,
+"img": "assets/img/ikea-dalfred.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dalfred-bar-stool-black__0727486_pe735711_s5.jpg"
+},
+{
+"n": "DAGOTTO",
+"a": "ikea",
+"tf": "Repose-pieds",
+"te": "Footrest",
+"price": 29.99,
+"d": 2,
+"img": "assets/img/ikea-dagotto.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dagotto-footrest-black__0156454_pe315498_s5.jpg"
+},
+{
+"n": "DAGNAR",
+"a": "ikea",
+"tf": "Chaise de bureau enfant",
+"te": "Child's desk chair",
+"price": 179.99,
+"d": 2,
+"img": "assets/img/ikea-dagnar.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/dagnar-childs-desk-chair-yellow__1185360_pe898369_s5.jpg"
+},
+{
+"n": "CISSAN",
+"a": "ikea",
+"tf": "Porte-serviettes",
+"te": "Napkin holder",
+"price": 12.99,
+"d": 2,
+"img": "assets/img/ikea-cissan.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/cissan-napkin-holder-water-hyacinth__0439528_pe592131_s5.jpg"
+},
+{
+"n": "BROBOCK",
+"a": "ikea",
+"tf": "Chaise avec coussin",
+"te": "Chair with cushion",
+"price": 149.99,
+"d": 2,
+"img": "assets/img/ikea-brobock.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/brobock-bjoerktrast-chair-with-cushion-rattan-white-black__1201769_pe905718_s5.jpg"
+},
+{
+"n": "BRAVUR",
+"a": "ikea",
+"tf": "Horloge murale",
+"te": "Wall clock",
+"price": 79.99,
+"d": 2,
+"img": "assets/img/ikea-bravur.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bravur-wall-clock-black__0633568_pe695902_s5.jpg"
+},
+{
+"n": "BINTJE",
+"a": "ikea",
+"tf": "Cache-pot",
+"te": "Plant pot",
+"price": 0.79,
+"d": 2,
+"img": "assets/img/ikea-bintje.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bintje-plant-pot-galvanized__0638860_pe699222_s5.jpg"
+},
+{
+"n": "BINGSTA",
+"a": "ikea",
+"tf": "Fauteuil haut dossier",
+"te": "High back armchair",
+"price": 269.0,
+"d": 2,
+"img": "assets/img/ikea-bingsta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bingsta-high-back-armchair-vissle-dark-gray-kabusa-dark-gray__0761747_pe751417_s5.jpg"
+},
+{
+"n": "BEVARA",
+"a": "ikea",
+"tf": "Pince de fermeture",
+"te": "Sealing clip",
+"price": 3.99,
+"d": 2,
+"img": "assets/img/ikea-bevara.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/bevara-sealing-clip-set-of-26-mixed-colors__1173157_pe893826_s5.jpg"
+},
+{
+"n": "AURDAL",
+"a": "ikea",
+"tf": "Panier métallique sur rail",
+"te": "Wire basket with pull-out rail",
+"price": 15.0,
+"d": 2,
+"img": "assets/img/ikea-aurdal.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/aurdal-wire-basket-with-pull-out-rail-white__0825346_pe776295_s5.jpg"
+},
+{
+"n": "ALSEDA",
+"a": "ikea",
+"tf": "Tabouret en fibre de bananier",
+"te": "Banana fiber rattan stool - popular & comfy",
+"price": 64.99,
+"d": 2,
+"img": "assets/img/ikea-alseda.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/alseda-stool-banana-fiber__24302_pe089431_s5.jpg"
+},
+{
+"n": "VARDAGEN",
+"a": "ikea",
+"tf": "Zesteur avec manche",
+"te": "Zester with handle",
+"price": 8.99,
+"d": 1,
+"img": "assets/img/ikea-vardagen.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/vardagen-zester-with-handle-stainless-steel-beech__1300289_pe937078_s5.jpg"
+},
+{
+"n": "TREBENT",
+"a": "ikea",
+"tf": "Baguettes",
+"te": "Chopsticks",
+"price": 2.99,
+"d": 1,
+"img": "assets/img/ikea-trebent.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/trebent-chopsticks-4-pairs-bamboo__0713331_pe729440_s5.jpg"
+},
+{
+"n": "TOMELILLA",
+"a": "ikea",
+"tf": "Lampe de table avec ampoule LED",
+"te": "Table lamp with led bulb",
+"price": 41.99,
+"d": 1,
+"img": "assets/img/ikea-tomelilla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/tomelilla-table-lamp-with-led-bulb-nickel-plated-white__0928819_pe789978_s5.jpg"
+},
+{
+"n": "SVINDINGE",
+"a": "ikea",
+"tf": "Tapis",
+"te": "Rug",
+"price": 19.99,
+"d": 1,
+"img": "assets/img/ikea-svindinge.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/svindinge-rug-beige__1086042_pe860315_s5.jpg"
+},
+{
+"n": "SORGMANTEL",
+"a": "ikea",
+"tf": "Housse de couette et taie",
+"te": "Duvet cover and pillowcase(s)",
+"price": 24.99,
+"d": 1,
+"img": "assets/img/ikea-sorgmantel.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sorgmantel-duvet-cover-and-pillowcase-s-white-green__1149547_pe884083_s5.jpg"
+},
+{
+"n": "SKOMAKARE",
+"a": "ikea",
+"tf": "Étagère murale",
+"te": "Wall shelf",
+"price": 29.99,
+"d": 1,
+"img": "assets/img/ikea-skomakare.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/skomakare-wall-shelf-white-aspen__1241192_pe919716_s5.jpg"
+},
+{
+"n": "SKALLKNEKT",
+"a": "ikea",
+"tf": "Set de 2 couverts à salade",
+"te": "2-piece salad server set",
+"price": 4.99,
+"d": 1,
+"img": "assets/img/ikea-skallknekt.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/skallknekt-2-piece-salad-server-set-solid-birch__1397556_pe967634_s5.jpg"
+},
+{
+"n": "SANDVEDEL",
+"a": "ikea",
+"tf": "Store enrouleur",
+"te": "Roller blind",
+"price": 46.99,
+"d": 1,
+"img": "assets/img/ikea-sandvedel.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sandvedel-roller-blind-beige__0812603_pe772057_s5.jpg"
+},
+{
+"n": "SALUDING",
+"a": "ikea",
+"tf": "Panier à linge",
+"te": "Laundry basket",
+"price": 59.99,
+"d": 1,
+"img": "assets/img/ikea-saluding.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/saluding-laundry-basket-handmade-bamboo__1025991_pe834285_s5.jpg"
+},
+{
+"n": "RINGBLOMMA",
+"a": "ikea",
+"tf": "Store bateau",
+"te": "Roman blind",
+"price": 59.99,
+"d": 1,
+"img": "assets/img/ikea-ringblomma.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ringblomma-roman-blind-white-green-stripe__0921813_pe787969_s5.jpg"
+},
+{
+"n": "RELATERA",
+"a": "ikea",
+"tf": "Tableau blanc",
+"te": "Writing board+whiteboard",
+"price": 20.0,
+"d": 1,
+"img": "assets/img/ikea-relatera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/relatera-writing-board-whiteboard-set-of-2-light-gray-green__1292582_pe935056_s5.jpg"
+},
+{
+"n": "PLANENLIG",
+"a": "ikea",
+"tf": "Hotte aspirante",
+"te": "Under cabinet range hood",
+"price": 699.0,
+"d": 1,
+"img": "assets/img/ikea-planenlig.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/planenlig-under-cabinet-range-hood-stainless-steel__0820724_pe775127_s5.jpg"
+},
+{
+"n": "MOROTSMOTT",
+"a": "ikea",
+"tf": "Housse de coussin",
+"te": "Cushion cover",
+"price": 12.99,
+"d": 1,
+"img": "assets/img/ikea-morotsmott.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/morotsmott-cushion-cover-white-light-pink__1284475_pe932891_s5.jpg"
+},
+{
+"n": "LURPASSA",
+"a": "ikea",
+"tf": "Boîte avec couvercle",
+"te": "Box with lid",
+"price": 14.99,
+"d": 1,
+"img": "assets/img/ikea-lurpassa.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lurpassa-box-with-lid-set-of-2-seagrass__0918866_pe786497_s5.jpg"
+},
+{
+"n": "LINDRANDE",
+"a": "ikea",
+"tf": "Décoration",
+"te": "Decoration",
+"price": 14.99,
+"d": 1,
+"img": "assets/img/ikea-lindrande.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/lindrande-decoration-globe-black__0665693_pe713140_s5.jpg"
+},
+{
+"n": "LANDKRABBA",
+"a": "ikea",
+"tf": "Porte-crochets 5 crochets",
+"te": "Rack with 5 hooks",
+"price": 19.99,
+"d": 1,
+"img": "assets/img/ikea-landkrabba.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/landkrabba-rack-with-5-hooks-white__1108746_pe869582_s5.jpg"
+},
+{
+"n": "KLIPPLAX",
+"a": "ikea",
+"tf": "Verre",
+"te": "Glass",
+"price": 1.49,
+"d": 1,
+"img": "assets/img/ikea-klipplax.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/klipplax-glass-stripe-pink__1394597_pe966632_s5.jpg"
+},
+{
+"n": "KALKGRUND",
+"a": "ikea",
+"tf": "Porte-papier toilette",
+"te": "Toilet roll holder",
+"price": 17.99,
+"d": 1,
+"img": "assets/img/ikea-kalkgrund.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kalkgrund-toilet-roll-holder-chrome-plated__0711710_pe728401_s5.jpg"
+},
+{
+"n": "KAFFEREP",
+"a": "ikea",
+"tf": "Biscuits à l'avoine",
+"te": "Oatmeal cookies",
+"price": 9.99,
+"d": 1,
+"img": "assets/img/ikea-kafferep.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/kafferep-oatmeal-cookies-with-chocolate-rainforest-alliance-certified__1137060_pe879565_s5.jpg"
+},
+{
+"n": "HORNFELS",
+"a": "ikea",
+"tf": "Rallonge électrique",
+"te": "Extension cord",
+"price": 24.99,
+"d": 1,
+"img": "assets/img/ikea-hornfels.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/hornfels-extension-cord-yellow__1299470_pe936563_s5.jpg"
+},
+{
+"n": "HANDSKALAD",
+"a": "ikea",
+"tf": "Décoration",
+"te": "Decoration",
+"price": 19.99,
+"d": 1,
+"img": "assets/img/ikea-handskalad.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/handskalad-decoration-hand-natural__0628918_pe694107_s5.jpg"
+},
+{
+"n": "GRYNSOPP",
+"a": "ikea",
+"tf": "Beurrier",
+"te": "Butter dish",
+"price": 6.99,
+"d": 1,
+"img": "assets/img/ikea-grynsopp.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/grynsopp-butter-dish-clear-glass__0865122_pe781376_s5.jpg"
+},
+{
+"n": "GODTAGBAR",
+"a": "ikea",
+"tf": "Chandelier",
+"te": "Candlestick",
+"price": 9.99,
+"d": 1,
+"img": "assets/img/ikea-godtagbar.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/godtagbar-candlestick-ceramic-white__0749277_pe745645_s5.jpg"
+},
+{
+"n": "GLANSGRAN",
+"a": "ikea",
+"tf": "Vase",
+"te": "Vase",
+"price": 14.99,
+"d": 1,
+"img": "assets/img/ikea-glansgran.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/glansgran-vase-beige-black__1394036_pe966382_s5.jpg"
+},
+{
+"n": "FRANKLIN",
+"a": "ikea",
+"tf": "Tabouret de bar avec dossier",
+"te": "Bar stool with backrest",
+"price": 45.0,
+"d": 1,
+"img": "assets/img/ikea-franklin.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/franklin-bar-stool-with-backrest-foldable-white-white__0727489_pe735714_s5.jpg"
+},
+{
+"n": "CENTERHALV",
+"a": "ikea",
+"tf": "Chaise de bureau",
+"te": "Office chair",
+"price": 299.99,
+"d": 1,
+"img": "assets/img/ikea-centerhalv.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/centerhalv-office-chair-black__1408739_pe971989_s5.jpg"
 },
 {
 "n": "Eket",
@@ -3755,6 +5255,201 @@
 "lon": 31.5519
 },
 {
+"n": "Moramanga",
+"a": "africa",
+"cf": "Madagascar",
+"ce": "Madagascar",
+"nf": "",
+"ne": "",
+"pop": 60456,
+"reg": "Alaotra Mangoro",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-moramanga-mg.webp",
+"lat": -18.9495,
+"lon": 48.2301
+},
+{
+"n": "Nyagatare",
+"a": "africa",
+"cf": "Rwanda",
+"ce": "Rwanda",
+"nf": "",
+"ne": "",
+"pop": 100000,
+"reg": "Eastern",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-nyagatare-rw.webp",
+"lat": -1.2952,
+"lon": 30.3226
+},
+{
+"n": "Kigonsera",
+"a": "africa",
+"cf": "Tanzanie",
+"ce": "Tanzania",
+"nf": "",
+"ne": "",
+"pop": 22155,
+"reg": "Ruvuma",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-kigonsera-tz.webp",
+"lat": -10.8,
+"lon": 35.05
+},
+{
+"n": "Pampierstad",
+"a": "africa",
+"cf": "Afrique du Sud",
+"ce": "South Africa",
+"nf": "",
+"ne": "",
+"pop": 21707,
+"reg": "Northern Cape",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-pampierstad-za.webp",
+"lat": -27.7832,
+"lon": 24.6877
+},
+{
+"n": "Dundo",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 177604,
+"reg": "Luanda Norte",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-dundo-ao.webp",
+"lat": -7.3664,
+"lon": 20.8156
+},
+{
+"n": "Malanje",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 455000,
+"reg": "",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-malanje-ao.webp",
+"lat": -9.5402,
+"lon": 16.341
+},
+{
+"n": "Golfe",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 655796,
+"reg": "Luanda",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-golfe-ao.webp",
+"lat": -8.8664,
+"lon": 13.2617
+},
+{
+"n": "Mungo",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 21662,
+"reg": "Huambo",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-mungo-ao.webp",
+"lat": -11.8327,
+"lon": 16.2361
+},
+{
+"n": "Ganda",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 65000,
+"reg": "Benguela",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-ganda-ao.webp",
+"lat": -13.0159,
+"lon": 14.635
+},
+{
+"n": "Kikolo",
+"a": "africa",
+"cf": "Angola",
+"ce": "Angola",
+"nf": "",
+"ne": "",
+"pop": 728205,
+"reg": "Luanda",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-kikolo-ao.webp",
+"lat": -8.7815,
+"lon": 13.3338
+},
+{
+"n": "Yalgo",
+"a": "africa",
+"cf": "Burkina Faso",
+"ce": "Burkina Faso",
+"nf": "",
+"ne": "",
+"pop": 26340,
+"reg": "Centre-Nord",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-yalgo-bf.webp",
+"lat": 12.9333,
+"lon": -0.85
+},
+{
+"n": "Sabou",
+"a": "africa",
+"cf": "Burkina Faso",
+"ce": "Burkina Faso",
+"nf": "",
+"ne": "",
+"pop": 15060,
+"reg": "Centre-Ouest",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-sabou-bf.webp",
+"lat": 12.0667,
+"lon": -2.2333
+},
+{
+"n": "Kindi",
+"a": "africa",
+"cf": "Burkina Faso",
+"ce": "Burkina Faso",
+"nf": "",
+"ne": "",
+"pop": 16424,
+"reg": "Centre-Ouest",
+"cap": false,
+"d": 2,
+"img": "assets/img/geo-kindi-bf.webp",
+"lat": 12.4386,
+"lon": -2.0328
+},
+{
 "n": "Ouagadougou",
 "a": "africa",
 "cf": "Burkina Faso",
@@ -4169,7 +5864,7 @@
 "pop": 2587183,
 "reg": "Banaadir",
 "cap": true,
-"d": 2,
+"d": 1,
 "img": "assets/img/geo-mogadishu-so.webp",
 "lat": 2.0371,
 "lon": 45.3438
@@ -4709,7 +6404,7 @@
 "pop": 2112693,
 "reg": "Gauteng",
 "cap": true,
-"d": 2,
+"d": 1,
 "img": "assets/img/geo-pretoria-za.webp",
 "lat": -25.7449,
 "lon": 28.1878
