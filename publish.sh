@@ -21,10 +21,10 @@ else
 fi
 git push
 
-echo "poussé. Rebuild en cours : https://3l0935.github.io/ikea-ou-koudougou/"
+echo "poussé. Rebuild en cours : https://3l0935.github.io/kallax-ou-koudougou/"
 for i in $(seq 1 24); do
   sleep 5
-  st=$(gh api repos/3L0935/ikea-ou-koudougou/pages --jq .status 2>/dev/null || echo "?")
+  st=$(gh api repos/3L0935/kallax-ou-koudougou/pages --jq .status 2>/dev/null || echo "?")
   printf '  %2d s  %s\n' "$((i * 5))" "$st"
   [ "$st" = "built" ] && { echo "en ligne."; exit 0; }
 done

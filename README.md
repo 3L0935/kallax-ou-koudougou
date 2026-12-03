@@ -1,6 +1,6 @@
 # KALLAX ou KOUDOUGOU
 
-**En ligne : https://3l0935.github.io/ikea-ou-koudougou/** (GitHub Pages, repo public)
+**En ligne : https://3l0935.github.io/kallax-ou-koudougou/** (GitHub Pages, repo public)
 
 Un nom s'affiche. C'est un produit du catalogue IKEA ou un toponyme africain ?
 Les deux existent pour de vrai, c'est tout le problème.
