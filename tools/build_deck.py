@@ -1,14 +1,15 @@
-"""Build the game deck from real IKEA + GeoNames data.
+"""Construit le deck final (data-driven) depuis pool_sel.json.
 
-Every fact shown in the game comes from ikea_names.json (IKEA US catalogue,
-July 2025) or africa_raw.json (GeoNames cities15000 + allCountries).
-Nothing is invented here: only the French labels are hand-written.
+- difficulté = similarité orthographique avec le camp opposé (pièges à 0.88+)
+- les faits affichés viennent des données brutes (IKEA US 2025, GeoNames)
+- seuls les libellés français sont écrits ici, à la main
 """
-import json, re, unicodedata, os, sys
+import json, os, re, unicodedata
+from collections import Counter
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, '..', 'data')
 RAW = os.path.expanduser('~/.hermes/cache/scratch/ikea-africa')
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+sel = json.load(open(os.path.join(RAW, 'pool_sel.json')))
 
 CC_FR = {
  'DZ': 'Algérie', 'AO': 'Angola', 'BJ': 'Bénin', 'BW': 'Botswana', 'BF': 'Burkina Faso',
@@ -25,189 +26,160 @@ CC_FR = {
  'ZM': 'Zambie', 'ZW': 'Zimbabwe', 'EH': 'Sahara occidental', 'YT': 'Mayotte',
  'RE': 'La Réunion', 'SH': 'Sainte-Hélène',
 }
+FEM = {'Algérie', 'Tunisie', 'Mauritanie', 'Guinée', 'Guinée-Bissau', 'Guinée équatoriale',
+       'Tanzanie', 'Zambie', 'Namibie', 'Érythrée', 'Éthiopie', 'Somalie', 'Libye', 'Gambie',
+       'Sierra Leone', 'Afrique du Sud', 'RD Congo', "Côte d'Ivoire", 'Maurice',
+       'République centrafricaine', 'Sao Tomé-et-Principe', 'Sainte-Hélène', 'La Réunion'}
 
-def norm(s):
+TYPE_FR = {
+ '2-piece knife set': "Set de 2 couteaux", '20-piece flatware set': "Ménagère 20 pièces",
+ '3-drawer chest': "Commode 3 tiroirs", '3-piece bathroom set': "Set de salle de bain 3 pièces",
+ '3-piece flatware set': "Ménagère 3 pièces", '4-piece dinnerware set': "Service de table 4 pièces",
+ '4-piece kitchen utensil set': "Set de 4 ustensiles", '6-drawer dresser': "Commode 6 tiroirs",
+ 'activity table with storage': "Table d'activités avec rangement", 'alarm clock': "Réveil",
+ 'armchair': "Fauteuil", 'baby gym': "Tapis d'éveil", 'basket': "Panier",
+ 'bed canopy': "Ciel de lit", 'bedspread': "Plaid de lit", 'block-out curtain': "Rideau occultant",
+ 'box': "Boîte", 'box with lid': "Boîte avec couvercle", 'built-in dishwasher': "Lave-vaisselle encastrable",
+ 'bulb g4 100 lumen': "Ampoule G4 100 lumens", 'cable management': "Gestion de câbles",
+ 'ceiling light with 5 spotlights': "Plafonnier 5 spots", 'ceiling track': "Rail de plafond",
+ 'chair': "Chaise", 'chair pad': "Galette de chaise", 'chair with armrests': "Chaise avec accoudoirs",
+ 'chair with cushion': "Chaise avec coussin", "children's coat-hanger": "Porte-manteau enfant",
+ "children's table": "Table enfant", 'clothes rack': "Portant à vêtements",
+ 'coffee table': "Table basse", 'conference chair': "Chaise de conférence",
+ 'connection cord': "Cordon de connexion", 'countertop': "Plan de travail",
+ 'cover for changing pad': "Housse de matelas à langer", 'crib': "Lit bébé",
+ 'cross-brace': "Entretoise", 'curtains with tie-backs': "Rideaux avec attaches",
+ 'cushion': "Coussin", 'cushion cover': "Housse de coussin", 'desk and chair': "Bureau et chaise",
+ 'desk sit/stand': "Bureau assis-debout", 'desk with pull-out storage unit': "Bureau avec caisson",
+ 'door mat': "Tapis de porte", 'drawer unit on casters': "Caisson à roulettes",
+ 'edging strip': "Bordure de massif", 'ext bed frame with slatted bed base': "Sommier extensible à lattes",
+ 'extendable table': "Table extensible", 'floor protector': "Protège-parquet",
+ 'fruit smoothie': "Smoothie aux fruits", 'glass': "Verre", 'grill pan': "Poêle grill",
+ 'hanging dryer with 16 clothes clips': "Séchoir suspendu 16 pinces",
+ 'hat and coat stand': "Porte-chapeaux et manteaux", 'headboard': "Tête de lit",
+ 'high chair with tray': "Chaise haute avec plateau", 'hook': "Crochet",
+ 'ironing board': "Planche à repasser", 'junior chair': "Chaise junior",
+ 'knife sharpener': "Aiguiseur", 'knob': "Bouton de meuble", 'laundry bag': "Sac à linge",
+ 'lazy susan': "Plateau tournant", 'leg': "Pied de meuble", 'leg with caster': "Pied à roulette",
+ 'lid': "Couvercle", 'lid for box': "Couvercle de boîte", 'loft bed frame': "Lit mezzanine",
+ 'loveseat': "Canapé 2 places", 'marinated herring w mustard sauce': "Hareng mariné sauce moutarde",
+ 'memo board with pins': "Tableau mémo avec punaises", 'mild mustard': "Moutarde douce",
+ 'mirror': "Miroir", 'mirror cabinet with doors': "Armoire de toilette avec portes",
+ 'mug': "Mug", 'net': "Filet", 'office chair': "Chaise de bureau",
+ 'office chair with armrests': "Chaise de bureau avec accoudoirs",
+ 'organizer with 5 compartments': "Organisateur 5 compartiments", 'oven mitt': "Manique",
+ 'papertowel holder': "Porte-essuie-tout", 'pendant lamp': "Suspension",
+ 'picture ledge': "Étagère à cadres", 'place mat': "Set de table", 'plant pot': "Cache-pot",
+ 'potted plant': "Plante en pot", 'privacy screen': "Paravent",
+ 'rechargeable battery': "Batterie rechargeable", 'reversible bed': "Lit réversible",
+ 'rocking chair': "Fauteuil à bascule", 'rocking moose': "Élan à bascule", 'rug': "Tapis",
+ 'salt & pepper shaker': "Salière et poivrière", 'scented tealight': "Bougie chauffe-plat parfumée",
+ 'scissors': "Ciseaux", 'seat shell for junior chair': "Coque de chaise junior",
+ 'serving bowl': "Saladier", 'sheer curtains': "Rideaux voilages", 'shelf': "Étagère",
+ 'shoe cabinet with 3 compartments': "Meuble à chaussures 3 cases", 'shovel': "Pelle",
+ 'side table': "Table d'appoint", 'sifter/funnel set of 3': "Set de 3 passoires et entonnoirs",
+ 'sleeper sofa': "Canapé-lit", 'snaps glass': "Verre à schnaps", 'soap dispenser': "Distributeur de savon",
+ 'sofa': "Canapé", 'sofa cover': "Housse de canapé", 'soft toy': "Peluche",
+ 'spray bottle': "Spray nettoyant", 'stackable bed with 2 mattresses': "Lit empilable et 2 matelas",
+ 'storage bag': "Sac de rangement", 'storage bag for cart': "Sac de rangement pour chariot",
+ 'storage bench': "Banc de rangement", 'storage box with lid': "Boîte de rangement avec couvercle",
+ 'storage case': "Boîte de rangement", 'storage combination': "Combiné de rangement",
+ 'storage combination with filing': "Combiné de rangement avec dossiers",
+ 'storage pocket for bed': "Poche de rangement pour lit", 'storage unit': "Meuble de rangement",
+ 'string light w/16lights': "Guirlande lumineuse 16 points", 'swivel chair': "Fauteuil pivotant",
+ 'table': "Table", 'table and 2 chairs': "Table et 2 chaises", 'table lamp': "Lampe de table",
+ 'tabletop': "Plateau de table", 'teaspoon': "Cuillère à café", 'toilet seat': "Abattant de WC",
+ 'towel rack with suction cup': "Porte-serviette à ventouse", 'trash can': "Poubelle",
+ 'tray': "Plateau", 'tray table': "Table plateau", 'tumbler': "Verre", 'umbrella': "Parasol",
+ 'umbrella canopy': "Toile de parasol", 'under cabinet extractor hood': "Hotte aspirante",
+ 'underbed storage box': "Boîte de rangement sous lit",
+ 'underbed storage box for high bed': "Boîte de rangement sous lit surélevé",
+ 'underframe for table top': "Piètement de table", 'utensil holder tray': "Bac à couverts",
+ 'utensil tray': "Bac à couverts", 'utility cart': "Chariot de rangement",
+ 'vacuum flask': "Bouteille isotherme", 'valet hanger': "Porte-vêtements de valet",
+ 'vase': "Vase", 'vase/candle holder': "Vase et bougeoir", 'vegetable knife': "Couteau à légumes",
+ 'wall bracket': "Équerre murale", 'wall clock': "Horloge murale", 'wall lamp': "Applique murale",
+ 'wall lamp with mirror': "Applique avec miroir", 'wall open cabinet': "Étagère murale ouverte",
+ 'wall shelf': "Étagère murale", 'wall shelf combination': "Combiné d'étagères murales",
+ 'wall storage': "Rangement mural", 'wall-mounted cabinet combination': "Combiné de meubles muraux",
+ 'wall-mounted storage combination': "Combiné de rangement mural", 'wardrobe': "Armoire",
+ 'wardrobe with 3 doors': "Armoire 3 portes", 'washcloth': "Gant de toilette",
+ 'water leak sensor': "Détecteur de fuite d'eau",
+ 'whiteboard pen with holder/eraser': "Feutre tableau blanc avec support",
+ 'wing chair': "Fauteuil à oreilles", 'wire basket': "Panier métallique",
+ 'work lamp with wireless charging': "Lampe de travail à charge sans fil",
+}
+
+FAMOUS_IKEA = set("""BILLY KALLAX PAX MALM POÄNG HEMNES LACK MAMMUT RÅSKOG FJÄLLBO
+TROFAST SNIGLAR VITTSJÖ GLADOM BESTÅ KOMPLEMENT KULLEN NORDLI SÖDERHAMN EKTORP
+VIMLE FRIHETEN STRANDMON JÄRVFJÄLLET MARKUS ALEX MICKE LISABO ODGER TEODORES
+FANBYN SKUBB VARIERA KUGGIS SAMLA DRÖNA GURLI FRAKTA DIMPA SNUDDA""".split())
+
+
+def clean_type(t):
+    t = re.sub(r'^[/ ]*[A-ZÅÄÖÜÆØÉÈ0-9][A-ZÅÄÖÜÆØÉÈ0-9/ ]{2,}\s+(?=[A-Za-z])', '', t).strip()
+    t = re.sub(r'\s*,\s*.*$', '', t).strip()
+    t = t[:1].lower() + t[1:]
+    return t.lower()
+
+
+def slug(s):
     s = unicodedata.normalize('NFKD', s)
     s = ''.join(c for c in s if not unicodedata.combining(c))
-    return re.sub(r'[^A-Z]', '', s.upper())
+    return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
 
-ike = {r['name']: r for r in json.load(open(os.path.join(RAW, 'ikea_names.json')))}
-raw = json.load(open(os.path.join(RAW, 'africa_raw.json')))
-
-cities = {}
-for c in raw['cities']:
-    n = norm(c['name'])
-    if n not in cities or c['pop'] > cities[n]['pop']:
-        cities[n] = c
-
-admin1 = {}
-with open(os.path.join(RAW, 'admin1.txt'), encoding='utf-8') as f:
-    for line in f:
-        p = line.rstrip('\n').split('\t')
-        if len(p) > 1:
-            admin1[p[0]] = p[1]
-
-# ---------------------------------------------------------------- IKEA side
-# (name, type français, difficulté 1..3)  3 = piège, 2 = moyen, 1 = facile
-IKEA = [
-    # pièges : noms qui ont un cousin africain quasi identique
-    ('EKET', "Rangement mural", 3),
-    ('TUNNIS', "Horloge murale", 3),
-    ('BISSA', "Meuble à chaussures", 3),
-    ('SMARRA', "Boîte avec couvercle", 3),
-    ('MALINDA', "Galette de chaise", 3),
-    ('MATA', "Service de table 4 pièces", 3),
-    ('TIBAST', "Rideaux occultants", 3),
-    ('MEHAMN', "Portes coulissantes", 3),
-    ('KABBARP', "Pied de meuble", 3),
-    ('INDIRA', "Plaid de lit", 3),
-    ('DRAGAN', "Porte-brosse à dents", 3),
-    ('GONATT', "Lit bébé avec tiroir", 3),
-    ('KARAFF', "Carafe", 3),
-    ('MORABO', "Canapé avec méridienne", 3),
-    ('BLANDA', "Saladier", 3),
-    ('MANDAL', "Tête de lit", 3),
-    ('BINGSTA', "Fauteuil haut dossier", 3),
-    ('LIDÅS', "Chaise", 3),
-    ('KLÖSAN', "Galette de chaise extérieure", 3),
-    ('DIREKT', "Set de 3 ustensiles", 3),
-    ('TOMAT', "Spray nettoyant", 3),
-    ('PÅTÅR', "Café moulu", 3),
-    ('ÄTBART', "Ménagère 20 pièces", 3),
-    ('BEFÄSTA', "Lanterne", 3),
-    ('KABOMBA', "Applique LED avec miroir", 3),
-    ('SINDAL', "Tapis de porte", 3),
-    ('VRENA', "Plan de travail", 3),
-    ('SMÅTUNGA', "Porte-essuie-tout", 3),
-    ('MÅLERÅS', "Étagère à cadres", 3),
-    ('SKÄRIG', "Horloge murale", 3),
-    ('TAGELSÄV', "Protège-matelas", 3),
-    ('SONGESAND', "Armoire", 3),
-    ('BUSUNGE', "Lit évolutif", 3),
-    ('HÖLASS', "Poubelle avec couvercle", 3),
-    ('FÄRSKHET', "Réfrigérateur combiné", 3),
-    ('BROBOCK', "Chaise avec coussin", 3),
-    ('SANDTORG', "Miroir", 3),
-    # moyens
-    ('VUKU', "Armoire miniature", 2),
-    ('TOBIAS', "Chaise transparente", 2),
-    ('KURA', "Lit réversible enfant", 2),
-    ('LEKA', "Tapis d'éveil", 2),
-    ('FADO', "Lampe de table", 2),
-    ('KOLON', "Protège-parquet", 2),
-    ('CAPITA', "Pied inox", 2),
-    ('LOTE', "Commode 3 tiroirs", 2),
-    ('LÖVA', "Ciel de lit", 2),
-    ('LENDA', "Rideaux avec attaches", 2),
-    ('BÖJA', "Lampe de table bambou", 2),
-    ('AINA', "Housse de coussin", 2),
-    ('AGEN', "Chaise avec coussin", 2),
-    ('DÄNKA', "Planche à repasser", 2),
-    ('KRAMA', "Gant de toilette", 2),
-    ('SOARÉ', "Set de table", 2),
-    ('MELODI', "Suspension", 2),
-    ('MÅLA', "Feutre tableau blanc", 2),
-    ('LANGUR', "Coque de chaise enfant", 2),
-    ('HÄNGA', "Porte-manteau enfant", 2),
-    ('URBAN', "Chaise junior", 2),
-    ('TURBO', "Portant à vêtements", 2),
-    # faciles
-    ('BILLY', "Bibliothèque", 1),
-    ('KALLAX', "Étagère à cases", 1),
-    ('MALM', "Lit avec sommier", 1),
-    ('POÄNG', "Fauteuil à bascule", 1),
-    ('HEMNES', "Commode", 1),
-    ('RÅSKOG', "Chariot de rangement", 1),
-    ('LACK', "Table basse", 1),
-    ('PAX', "Armoire penderie", 1),
-    ('GODIS', "Assortiment de bonbons", 1),
-    ('MAMMUT', "Chaise enfant", 1),
-]
-
-# ---------------------------------------------------------------- Africa side
-# (nom tel que dans GeoNames, difficulté, note courte ou None)
-AFRICA = [
-    # pièges : sonnent catalogue suédois
-    ('Eket', 3, None), ('Tunis', 3, 'capitale de la Tunisie'), ('Bissau', 3, 'capitale de la Guinée-Bissau'),
-    ('Asmara', 3, "capitale de l'Érythrée"), ('Smara', 3, None), ('Verena', 3, None),
-    ('Sinda', 3, None), ('Toma', 3, None), ('Matam', 3, None), ('Atar', 3, None),
-    ('Alindao', 3, None), ('Mazeras', 3, None), ('Matuga', 3, None),
-    ('Malindi', 3, 'station balnéaire kényane'), ('Alasia', 3, None), ('Bassar', 3, None),
-    ('Belfast', 3, 'oui, il y a un Belfast en Afrique du Sud'), ('Mpanda', 3, None),
-    ('Binga', 3, None), ('Moanda', 3, None), ('Gonaté', 3, None), ('Tibati', 3, None),
-    ('Obock', 3, None), ('Hennaya', 3, None), ('Adrar', 3, None), ('Barentu', 3, None),
-    ('Kindia', 3, None), ('Méhana', 3, None), ('Kabba', 3, None), ('Muhanga', 3, None),
-    ('Shangi', 3, None), ('Atbara', 3, 'ville ferroviaire du Soudan'), ('Dagana', 3, None),
-    ('Kilosa', 3, None), ('Lindi', 3, None), ('Ibanda', 3, None), ('Matala', 3, None),
-    ('Manga', 3, None), ('Kérou', 3, None), ('Dogbo', 3, None), ('Kabo', 3, None),
-    ('Abba', 3, None), ('Mora', 3, None), ('Blida', 3, 'ville de la Mitidja, Algérie'),
-    ('Farshūţ', 3, None), ('Pita', 3, None), ('Malabo', 3, "capitale de la Guinée équatoriale"),
-    ('Malaba', 3, 'poste-frontière Ouganda/Kenya'), ('Hola', 3, None), ('Potiskum', 3, None),
-    ('Kari', 3, None), ('Bushenge', 3, None), ('Mangalmé', 3, None), ('Kara', 3, None),
-    ('Tanga', 3, 'port du nord de la Tanzanie'), ('Songea', 3, None), ('Takelsa', 3, None),
-    ('Déressia', 3, None), ('Missira', 3, None), ('Matadi', 3, 'port du fleuve Congo'),
-    ('Kumba', 3, None), ('Luena', 3, None),
-    # moyennes
-    ('Kigali', 2, 'capitale du Rwanda'), ('Windhoek', 2, 'capitale de la Namibie'),
-    ('Gaborone', 2, 'capitale du Botswana'), ('Maseru', 2, 'capitale du Lesotho'),
-    ('Mbabane', 2, 'capitale de l’Eswatini'), ('Bujumbura', 2, 'ex-capitale du Burundi'),
-    ('Lubumbashi', 2, 'capitale du cuivre, RD Congo'), ('Kisangani', 2, None),
-    ('Ndola', 2, None), ('Lilongwe', 2, 'capitale du Malawi'), ('Blantyre', 2, None),
-    ('Beira', 2, None), ('Huambo', 2, None), ('Kisumu', 2, None), ('Nakuru', 2, None),
-    ('Arusha', 2, 'porte du Kilimandjaro'), ('Dodoma', 2, 'capitale administrative tanzanienne'),
-    ('Djibouti', 2, None), ('Nouakchott', 2, 'capitale de la Mauritanie'),
-    ('Niamey', 2, 'capitale du Niger'), ('Lomé', 2, 'capitale du Togo'),
-    ('Bamako', 2, 'capitale du Mali'), ('Kampala', 2, "capitale de l'Ouganda"),
-    ('Juba', 2, 'capitale du Soudan du Sud'), ('Gitega', 2, 'capitale politique du Burundi'),
-    # faciles
-    ('Ouagadougou', 1, 'capitale du Burkina Faso'), ('Timbuktu', 1, 'la mythique Tombouctou'),
-    ('Zanzibar', 1, 'archipel tanzanien'), ('N’Djamena', 1, 'capitale du Tchad'),
-    ('Bobo-Dioulasso', 1, None), ('Antananarivo', 1, 'capitale de Madagascar'),
-    ('Mogadishu', 1, 'capitale de la Somalie'), ('Khartoum', 1, 'capitale du Soudan'),
-    ('Maputo', 1, 'capitale du Mozambique'), ('Harare', 1, 'capitale du Zimbabwe'),
-    ('Bulawayo', 1, None), ('Mombasa', 1, 'port kényan'), ('Abuja', 1, 'capitale du Nigeria'),
-    ('Accra', 1, 'capitale du Ghana'), ('Dakar', 1, 'capitale du Sénégal'),
-    ('Marrakesh', 1, None), ('Casablanca', 1, None), ('Addis Ababa', 1, "capitale de l'Éthiopie"),
-    ('Kinshasa', 1, 'capitale de la RD Congo'), ('Luanda', 1, 'capitale de l’Angola'),
-]
 
 def fmt_pop(p):
     return f"{p:,}".replace(',', '\u202f')
 
-deck = []
-missing = []
-for name, tfr, d in IKEA:
-    r = ike.get(name)
-    if not r:
-        missing.append(('ikea', name)); continue
+
+def tertiles(rows, key):
+    ss = sorted(key(r) for r in rows)
+    return ss[len(ss) // 3], ss[2 * len(ss) // 3]
+
+
+I1, I2 = tertiles(sel['ikea'], lambda r: r['s'])
+A1, A2 = tertiles(sel['africa'], lambda r: r['s'])
+print("seuils IKEA:", I1, I2, "| Afrique:", A1, A2)
+
+
+def difficulty(s, fam, t1, t2):
+    if fam:
+        return 1
+    return 1 if s < t1 else (2 if s < t2 else 3)
+
+
+deck, missing_types = [], []
+for r in sel['ikea']:
+    ct = clean_type(r['type'])
+    fr = TYPE_FR.get(ct)
+    if not fr:
+        missing_types.append(ct)
+        fr = r['type']
     price = float(r['price']) if r['price'] else None
     deck.append({
-        'n': name, 'a': 'ikea', 't': tfr,
+        'n': r['name'], 'a': 'ikea', 't': fr,
         'x': (f"{price:g} $ · catalogue IKEA US 2025" if price else "catalogue IKEA US 2025"),
-        'd': d, 'cat': (r['cat'][-2] if isinstance(r['cat'], list) and len(r['cat']) > 1 else ''),
+        'note': '', 'd': difficulty(r['s'], r['name'] in FAMOUS_IKEA, I1, I2),
+        'img': 'assets/img/ikea-' + slug(r['name']) + '.webp',
+        'imgurl': 'https://www.ikea.com/us/en/images/products/' + (r['img'] or '').split('/', 1)[-1],
     })
 
-for name, d, note in AFRICA:
-    c = cities.get(norm(name))
-    if not c:
-        missing.append(('africa', name)); continue
-    region = admin1.get(f"{c['cc']}.{c['admin1']}", '')
-    region = re.sub(r' (Region|Province|State|District|Prefecture|County|Oblast|Governorate|Wilaya)$', '', region)
-    x = f"{fmt_pop(c['pop'])} hab."
-    if region and norm(region) != norm(name) and not norm(region).startswith(norm(name)):
-        x += f" · {region}"
-    deck.append({'n': c['name'], 'a': 'africa', 't': CC_FR.get(c['cc'], c['cc']),
-                 'x': x, 'note': note, 'd': d})
+for r in sel['africa']:
+    cc = CC_FR.get(r['cc'], r['cc'])
+    art = "de la " if cc in FEM else "du "
+    note = f"capitale {art}{cc}" if r['fcode'] == 'PPLC' else ''
+    deck.append({
+        'n': r['name'], 'a': 'africa', 't': cc,
+        'x': fmt_pop(r['pop']) + ' hab.', 'note': note,
+        'd': difficulty(r['s'], r['fam'] or r['fcode'] == 'PPLC', A1, A2),
+        'img': 'assets/img/geo-' + slug(r['name']) + '-' + r['cc'].lower() + '.webp',
+        'lat': round(r['lat'], 4), 'lon': round(r['lon'], 4), 'pop': r['pop'],
+    })
 
-os.makedirs(DATA, exist_ok=True)
-json.dump(deck, open(os.path.join(DATA, 'deck.json'), 'w'), ensure_ascii=False, indent=0)
-counts = {}
-for it in deck:
-    counts[(it['a'], it['d'])] = counts.get((it['a'], it['d']), 0) + 1
-print("deck:", len(deck), "items")
-for k in sorted(counts):
-    print(" ", k, counts[k])
-if missing:
-    print("!! MISSING:", missing)
-for it in deck[:3] + deck[len(IKEA):len(IKEA)+3]:
-    print(it)
+os.makedirs(OUT, exist_ok=True)
+json.dump(deck, open(os.path.join(OUT, 'deck.json'), 'w'), ensure_ascii=False, indent=0)
+print("deck:", len(deck), dict(Counter((d['a'], d['d']) for d in deck)))
+print("types non traduits:", sorted(set(missing_types)))
+for d in deck[:2] + [x for x in deck if x['a'] == 'africa'][:2]:
+    print({k: v for k, v in d.items() if k != 'img'})

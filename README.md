@@ -1,20 +1,44 @@
 # KALLAX ou KOUDOUGOU
 
-Un nom, deux mondes. Dix manches : c'est un produit du catalogue IKEA ou un toponyme africain ?
+Un nom s'affiche. C'est un produit du catalogue IKEA ou un toponyme africain ?
+Les deux existent pour de vrai, c'est tout le problème.
+
+10 manches, 5 IKEA / 5 Afrique, difficulté croissante. À la révélation : fiche
+vérifiée + photo (produit, ville ou carte muette avec pastille).
 
 ## Lancer
 ```
 python3 -m http.server 8899 --bind 0.0.0.0
 ```
-Puis http://192.168.1.36:8899 (WireGuard) ou http://100.100.236.39:8899 (Tailscale).
+- http://192.168.1.36:8899 (WireGuard Freebox)
+- http://100.100.236.39:8899 (Tailscale)
 
 ## Données
-- `data/deck.json` : 176 entrées, générées par `tools/build_deck.py` à partir de
-  - catalogue IKEA US juillet 2025 (30 511 produits, 2 511 noms uniques),
-  - GeoNames `cities15000` + `allCountries` filtrés sur l'Afrique.
-- `tools/score.py` : classement par similarité orthographique IKEA <-> Afrique, sert à choisir les pièges.
-- `tools/build_deck.py` : jointure données réelles + libellés FR, écrit le deck. À relancer après édition des listes.
+`data/deck.json` : 430 cartes, générées par `tools/build_deck.py`.
 
-## Contenu du deck
-176 entrées, 3 niveaux de difficulté (1 facile, 2 moyen, 3 piège). Une manche = 10 cartes,
-5 IKEA / 5 Afrique, courbe 2-5-3. Meilleur score et série en localStorage.
+- **IKEA** : catalogue IKEA US juillet 2025 (30 511 produits -> 2 511 noms uniques),
+  type de produit et prix réels.
+- **Afrique** : GeoNames `cities15000` + `allCountries` filtrés sur l'Afrique
+  (4 053 villes >= 15 000 hab., 212 832 reliefs, cours d'eau, parcs, régions).
+- `tools/select_pool.py` rapproche les deux mondes par trigrammes + SequenceMatcher
+  et garde les voisins les plus proches : ce sont les pièges (EKET / Eket, TUNNIS / Tunis,
+  BISSA / Bissau, SMARRA / Asmara...).
+- La difficulté sort du score de similarité (terciles), jamais d'une appréciation à la main.
+- `tools/fetch_images.py` télécharge les vignettes : photo produit IKEA, sinon article
+  Wikipédia (fr puis en), sinon photo Commons géolocalisée, sinon carte Carto sans
+  libellés avec pastille sur les coordonnées GeoNames. Drapeaux, blasons et cartes sont
+  écartés par le nom de fichier puis par le nombre de couleurs.
+
+## Structure
+- `index.html` : mono-fichier, aucune dépendance. Écrans accueil / jeu / révélation / score.
+- `assets/fonts` : Instrument Serif + Archivo, auto-hébergées.
+- `assets/img` : une vignette webp par carte.
+- Meilleur score et série en localStorage.
+
+## Régénérer
+```
+cd tools
+python3 select_pool.py     # pools + scores (nécessite les données brutes)
+python3 build_deck.py      # data/deck.json
+python3 fetch_images.py    # assets/img (reprenable)
+```

@@ -11,6 +11,8 @@ Elo, sur son téléphone, le soir, souvent une main, dans les transports ou au l
 - Les noms sont **réels** : catalogue IKEA US (juillet 2025, 30 511 produits, 2 511 noms uniques) et GeoNames (villes africaines ≥ 15 000 hab. + reliefs/régions).
 - La sélection est data-driven : noms IKEA dont le plus proche voisin africain est à forte similarité orthographique, et villes africaines proches d'un nom IKEA. Les pièges (EKET ≈ Eket au Nigeria, TUNNIS ≈ Tunis, BISSA ≈ Bissau) sont le cœur du jeu.
 - Après chaque réponse, la fiche révélée est une information vraie, pas une vanne : c'est ce qui fait la blague.
+- Images : photo produit IKEA, sinon photo Wikipédia vérifiée par proximité géographique (25 km), sinon photo Commons géolocalisée, sinon vue satellite muette avec pastille. Aucun blason, drapeau ni carte légendée (pas de script local à l'écran).
+- Statut de la réponse : pastille pleine verte « Juste » / rouge « Raté » en haut de la révélation, plus la barre de progression colorée. On ne peut pas se tromper sur ce qu'on vient de faire.
 
 ## Modes
 - Play : 10 manches, courbe de difficulté 2 faciles / 5 moyennes / 3 pièges, 5 IKEA / 5 Afrique.
@@ -20,4 +22,4 @@ Elo, sur son téléphone, le soir, souvent une main, dans les transports ou au l
 ## Hors périmètre (POC)
 Pas de compte, pas de classement en ligne, pas de partage. Deck statique servi depuis le LAN/WireGuard.
 
-Assumptions (brief du 3/12/2026) : titre choisi par moi, règles déduites du format « LinkedIn ou Interpol », pool initial curé à 176 entrées.
+Assumptions (brief du 3/12/2026) : titre choisi par moi, règles déduites du format « LinkedIn ou Interpol ». Le pool est passé à 430 entrées, difficulté calculée par terciles de similarité.
