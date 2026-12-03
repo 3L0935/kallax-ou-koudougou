@@ -724,7 +724,13 @@ function answer(choice) {
   app.state = 'reveal';
   const it = app.run[app.i];
   const ok = choice === it.a;
-  if (ok) { app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak) } else app.streak = 0;
+  if (ok) {
+    app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak);
+    if (app.mode === 'endless') {                       // record sauvé à chaque bonne réponse
+      const b = store.get('koa.bestEndless', { streak: 0 });
+      if (app.streak > b.streak) store.set('koa.bestEndless', { streak: app.streak });
+    }
+  } else app.streak = 0;
   app.log[app.i] = { n: it.n, a: it.a, ok };
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
   paintTally();
