@@ -9,8 +9,32 @@ Ten rounds per game, 5 IKEA / 5 Africa, increasing difficulty. The reveal
 shows a verified card plus a picture: product photo, town photo, or a
 label-free satellite tile with a pin on the coordinates.
 
-Other modes: endless (streak, no game over), and a two-player online duel
-over WebRTC (PeerJS) where both players get the same ten names.
+## Modes
+
+**Quick** — ten rounds, 5 IKEA / 5 Africa in strict alternation, easy cards first,
+traps mixed in as you go. Score out of ten at the end.
+
+**Endless** — the run never stops: a wrong answer resets the streak and nothing
+else, hit "Continue" and keep going. The draw gets trap-heavy as the streak
+grows. Best streak is saved in the browser (`koa.bestEndless`) on every correct
+answer, so it survives a reload or a closed tab.
+
+**Duel** — two players, two devices, the same ten names, live.
+
+1. One player picks "Duel en ligne" then "Create a game": a six-character code
+   appears (alphabet without I, O, 0 and 1).
+2. The other player opens the same URL on their own device, picks "Duel en
+   ligne", types the code and hits "Join".
+3. Both get the same ten cards. 100 points per right answer, plus a speed bonus
+   up to 200 over a five-second window, so a slow correct answer still beats a
+   fast wrong one.
+4. The score screen shows each player's own result — win or loss — plus the
+   points won by each side on every round.
+
+No account, no server: the connection is WebRTC between the two browsers, with
+PeerJS (vendored in `assets/vendor`) using the public signalling server
+`0.peerjs.com`. If that broker is down, duels cannot connect; solo modes are
+unaffected.
 
 ## Updating
 ```
