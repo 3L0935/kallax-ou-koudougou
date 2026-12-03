@@ -169,6 +169,10 @@ body{
 .duelbox{width:100%;max-width:420px;min-width:0;display:grid;gap:12px}
 .duel-h{font-family:"Instrument Serif",Georgia,serif;font-size:56px;line-height:.9;margin:0}
 .duel-p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.8)}
+.wait-label{margin:6px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.wait-hint{margin:10px 0 4px;font-size:12.5px;line-height:1.45;color:rgba(243,235,224,.72)}
+#lobbyWaiting{display:grid;gap:10px}
+#lobbyWaiting[hidden]{display:none}
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;
   border:1px solid rgba(243,235,224,.22);border-radius:14px;padding:12px 14px;
   background:rgba(243,235,224,.04)}
@@ -366,16 +370,23 @@ body{
   <div class="duelbox">
     <p class="duel-h">Duel</p>
     <p class="duel-p">Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
-    <div class="codebox" id="codeBox" hidden>
-      <span class="codev" id="codeValue">······</span>
-      <button class="copybtn" id="codeCopy">copier</button>
+    <div id="lobbyActions">
+      <button class="cta" id="duelCreate">Créer une partie</button>
+      <div class="joinrow">
+        <input id="duelCode" placeholder="CODE" maxlength="6" autocapitalize="characters"
+               autocomplete="off" spellcheck="false" inputmode="text">
+        <button class="cta cta-ghost" id="duelJoin">Rejoindre</button>
+      </div>
     </div>
-    <button class="cta" id="duelCreate">Créer une partie</button>
-    <div class="joinrow">
-      <input id="duelCode" placeholder="CODE" maxlength="6" autocapitalize="characters"
-             autocomplete="off" spellcheck="false" inputmode="text">
-      <button class="cta cta-ghost" id="duelJoin">Rejoindre</button>
+    <div id="lobbyWaiting" hidden>
+      <p class="wait-label">Ton code</p>
+      <div class="codebox" id="codeBox">
+        <span class="codev" id="codeValue">······</span>
+        <button class="copybtn" id="codeCopy">copier</button>
+      </div>
+      <p class="wait-hint">Donne ce code à l'autre joueur : il le tape dans « Duel en ligne ».</p>
     </div>
+    <button class="cta cta-ghost" id="duelCancel" hidden>Annuler</button>
     <p class="duel-status" id="duelStatus">Prêt.</p>
     <button class="linkbtn" id="duelBack">Retour à l'accueil</button>
   </div>
@@ -447,11 +458,22 @@ function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.ra
 
 const normName = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 
+function mixedSides(n) {
+  // 5 IKEA / 5 Afrique, ordre tiré au sort, jamais plus de deux fois le même camp d'affilée
+  const out = [], left = { ikea: n / 2, africa: n / 2 };
+  for (let i = 0; i < n; i++) {
+    const ok = s => left[s] > 0 && !(out.length >= 2 && out[i - 1] === s && out[i - 2] === s);
+    let opts = ['ikea', 'africa'].filter(ok);
+    if (!opts.length) opts = ['ikea', 'africa'].filter(s => left[s] > 0);
+    const pick = opts[Math.random() * opts.length | 0];
+    out.push(pick); left[pick]--;
+  }
+  return out;
+}
+
 function buildRun(deck) {
   const plan = [1, 1, ...shuffle([2, 2, 2, 2, 3, 3, 3, 3])];
-  const first = Math.random() < 0.5 ? 'ikea' : 'africa';
-  const other = first === 'ikea' ? 'africa' : 'ikea';
-  const sides = Array.from({ length: 10 }, (_, k) => (k % 2 ? other : first));  // alternance stricte
+  const sides = mixedSides(10);          // 5/5 mais jamais périodique
   const pool = { ikea: {}, africa: {} };
   for (const it of deck) (pool[it.a][it.d] ||= []).push(it);
   for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d]);
@@ -479,7 +501,9 @@ function endlessItem() {
               : streak < 6 ? { d1: 2, d2: 5, d3: 3 }
               : streak < 10 ? { d1: 0, d2: 4, d3: 6 }
               : { d1: 0, d2: 2, d3: 8 };
-  const side = app.i % 2 ? 'africa' : 'ikea';
+  const last2 = app.run.slice(-2).map(x => x.a);
+  let side = Math.random() < 0.5 ? 'ikea' : 'africa';
+  if (last2.length === 2 && last2[0] === last2[1] && last2[0] === side) side = side === 'ikea' ? 'africa' : 'ikea';
   const bag = [];
   for (const [k, w] of Object.entries(weights)) {
     const d = Number(k[1]);
@@ -669,6 +693,26 @@ const duel = { peer:null, conn:null, code:'', host:false, items:[], i:0, mine:0,
                roundStart:0, got:{}, oppGot:{}, advanced:-1, to:null, ended:false };
 
 function dStatus(m){ const el = $('#duelStatus'); if (el) el.textContent = m }
+
+function lobbyState(state){
+  // 'idle' : création + rejoindre | 'waiting' : code seul | 'joining' : connexion en cours
+  $('#lobbyActions').hidden = state !== 'idle';
+  $('#lobbyWaiting').hidden = state !== 'waiting';
+  $('#duelCancel').hidden = state === 'idle';
+}
+function peerError(e){
+  const t = e && e.type;
+  const map = {
+    'peer-unavailable': 'Ce code ne repond pas. Verifie-le et reessaie.',
+    'unavailable-id': 'Ce code vient d\'etre pris, on retente.',
+    'network': 'Serveur de mise en relation injoignable. Reessaie dans un instant.',
+    'server-error': 'Serveur de mise en relation injoignable. Reessaie dans un instant.',
+    'browser-incompatible': 'Ce navigateur ne gere pas le pair-a-pair.'
+  };
+  dStatus((map[t] || 'Echec de la connexion (' + t + ').').replace('repond','répond').replace('Verifie','Vérifie').replace('reessaie','réessaie').replace('etre','être').replace('gere','gère').replace('pair-a-pair','pair-à-pair'));
+  if (t === 'peer-unavailable' || t === 'unavailable-id' || t === 'browser-incompatible') lobbyState('idle');
+}
+
 function rndCode(){ const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s=''; for (let i=0;i<6;i++) s += A[Math.random()*A.length|0]; return s }
 function send(o){ if (duel.conn && duel.conn.open) duel.conn.send(o) }
 function pts(ms, ok){ return ok ? Math.round(100 * (0.5 + 1.5 * Math.max(0, 1 - ms/5000))) : 0 }
@@ -677,11 +721,11 @@ function duelCreate(){
   if (!window.Peer) return dStatus('PeerJS indisponible.');
   duel.host = true; duel.code = rndCode(); duel.ended = false;
   $('#codeValue').textContent = duel.code;
-  $('#codeBox').hidden = false;
+  lobbyState('waiting');
   dStatus('En attente de l\'adversaire…');
   const peer = new Peer('koa-' + duel.code, { debug: 0 });
   duel.peer = peer;
-  peer.on('error', e => dStatus('Erreur réseau : ' + (e.type || e)));
+  peer.on('error', peerError);
   peer.on('connection', c => {
     duel.conn = c;
     c.on('open', onConnOpen);
@@ -694,10 +738,12 @@ function duelJoin(){
   const code = String($('#duelCode').value || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (code.length !== 6) return dStatus('Il faut 6 caractères.');
   duel.host = false; duel.code = code; duel.ended = false;
+  lobbyState('joining');
+  $('#duelCancel').hidden = false;
   dStatus('Connexion à ' + code + '…');
   const peer = new Peer(undefined, { debug: 0 });
   duel.peer = peer;
-  peer.on('error', e => dStatus('Erreur réseau : ' + (e.type || e)));
+  peer.on('error', peerError);
   peer.on('open', () => {
     const c = peer.connect('koa-' + code, { reliable: true });
     duel.conn = c;
@@ -884,7 +930,7 @@ $('#quit').addEventListener('click', () => {
   f.classList.remove('open');
   setTimeout(() => { app.state = 'result'; finish() }, 380);
 });
-$('#duelBtn').addEventListener('click', () => { show('duel'); dStatus('Prêt.'); });
+$('#duelBtn').addEventListener('click', () => { lobbyState('idle'); dStatus('Prêt.'); show('duel'); });
 $('#duelCreate').addEventListener('click', duelCreate);
 $('#codeCopy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(duel.code); $('#codeCopy').textContent = 'copié'; }
@@ -892,7 +938,18 @@ $('#codeCopy').addEventListener('click', async () => {
   setTimeout(() => { $('#codeCopy').textContent = 'copier' }, 1600);
 });
 $('#duelJoin').addEventListener('click', duelJoin);
-$('#duelBack').addEventListener('click', () => show('home'));
+$('#duelCancel').addEventListener('click', () => {
+  try { if (duel.peer) duel.peer.destroy() } catch (e) {}
+  duel.peer = null; duel.conn = null; duel.code = '';
+  lobbyState('idle');
+  dStatus('Prêt.');
+});
+$('#duelBack').addEventListener('click', () => {
+  try { if (duel.peer) duel.peer.destroy() } catch (e) {}
+  duel.peer = null; duel.conn = null;
+  lobbyState('idle');
+  show('home');
+});
 $('#duelCode').addEventListener('keydown', e => { if (e.key === 'Enter') duelJoin() });
 $('#play').addEventListener('click', start);
 $('#endless').addEventListener('click', startEndless);
