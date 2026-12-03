@@ -143,11 +143,6 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .duel-p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.8)}
 .wait-head{margin:4px 0 2px;font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1.08}
 .wait-hint{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:rgba(243,235,224,.72)}
-.wait-dots{display:flex;gap:6px;margin:12px 0 0}
-.wait-dots i{width:6px;height:6px;border-radius:50%;background:var(--bone);opacity:.25;animation:pulse 1.4s infinite}
-.wait-dots i:nth-child(2){animation-delay:.2s}
-.wait-dots i:nth-child(3){animation-delay:.4s}
-@keyframes pulse{0%,100%{opacity:.2}50%{opacity:.9}}
 #lobbyWaiting{display:grid;gap:10px}
 #lobbyWaiting[hidden],#lobbyActions[hidden]{display:none}
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -159,7 +154,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .joinrow input{min-width:0;width:100%;background:transparent;border:1px solid rgba(243,235,224,.28);
   border-radius:14px;color:var(--bone);font-family:inherit;font-size:18px;font-weight:700;
   letter-spacing:.32em;text-align:center;text-transform:uppercase;padding:0 12px;min-height:50px}
-.joinrow input::placeholder{color:rgba(243,235,224,.35);letter-spacing:.2em;font-size:14px}
+.joinrow input::placeholder{color:#A79C90;letter-spacing:.2em;font-size:14px}
 .joinrow .cta{min-height:50px;padding:0 18px;font-size:11px}
 .duel-status{margin:4px 0 0;font-size:12px;letter-spacing:.04em;color:var(--mute);min-height:1.4em}
 .linkbtn{background:none;border:0;color:rgba(243,235,224,.55);font-family:inherit;font-size:11px;
@@ -383,7 +378,6 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
         <button class="copybtn" id="codeCopy" data-i18n="copy">copier</button>
       </div>
       <p class="wait-hint" data-i18n="waitingHint">Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.</p>
-      <p class="wait-dots"><i></i><i></i><i></i></p>
     </div>
     <button class="cta cta-ghost" id="duelCancel" hidden data-i18n="cancel">Annuler</button>
     <p class="duel-status" id="duelStatus">—</p>
