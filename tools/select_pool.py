@@ -25,9 +25,19 @@ for c in raw['cities']:
 ALLOWED = AFR_CHARS | set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-'")
 
 
+# morceaux de toponymie suédoise, ou mots suédois courants : ils se lisent
+# immédiatement comme du catalogue, pas comme un lieu.
+BLOCK = ('BERG HOLM LUND STAD TORP BACKA FORS KVARN HULT HAGA TUNA RYD SKOG SJO '
+         'SUND GARD SATER VIK MAXIMERA NUMRERAD INBAKAD MAGASIN KOSINGEN ANTAGEN '
+         'TRONES HANSOLLE DALHOLEN MOSSLANDA LANDBANA BUSENKEL').split()
+
+
 def looks_african(name):
     # aucun accent côté IKEA : un Å, un É ou un Ü cramerait la réponse
-    return name.isascii()
+    if not name.isascii():
+        return False
+    up = name.upper()
+    return not any(p in up for p in BLOCK)
 
 
 IKEA = {}

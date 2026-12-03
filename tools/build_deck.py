@@ -122,6 +122,14 @@ TYPE_FR = {
  'shoe/storage cabinet': "Meuble chaussures et rangement", 'sofa with chaise': "Canapé avec méridienne",
  'tealight holder': "Bougeoir", 'toilet brush': "Brosse WC", 'ventilation grill': "Grille de ventilation",
  'vertical hook rack': "Porte-crochets vertical", 'wall cabinet with doors': "Placard mural avec portes",
+ 'armchair cover': "Housse de fauteuil", 'battery charger and 4 batteries': "Chargeur et 4 piles",
+ 'bedside table/shelf unit': "Table de chevet et étagère", 'curtains': "Rideaux",
+ 'door/window sensor': "Capteur de porte et fenêtre", 'guard rail': "Barrière de lit",
+ 'induction cooktop': "Table de cuisson à induction", 'room darkening curtains': "Rideaux occultants",
+ 'side plate': "Assiette à dessert", 'step trash can': "Poubelle à pédale",
+ 'storage stool': "Tabouret de rangement", 'utensil holder': "Pot à ustensiles",
+ 'waist apron': "Tablier de taille", 'whiteboard/noticeboard': "Tableau blanc et d'affichage",
+ 'wine glass': "Verre à vin",
 }
 
 FAMOUS_IKEA = set("""BILLY KALLAX PAX MALM POÄNG HEMNES LACK MAMMUT RÅSKOG FJÄLLBO

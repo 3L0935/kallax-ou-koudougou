@@ -260,36 +260,6 @@
 "imgurl": "https://www.ikea.com/us/en/images/products/adde-chair-white__0728280_pe736170_s5.jpg"
 },
 {
-"n": "SANDSBERG",
-"a": "ikea",
-"t": "Table",
-"x": "69.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 3,
-"img": "assets/img/ikea-sandsberg.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/sandsberg-table-black__1074348_pe856162_s5.jpg"
-},
-{
-"n": "RANSBERG",
-"a": "ikea",
-"t": "Lave-vaisselle encastrable",
-"x": "599 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 3,
-"img": "assets/img/ikea-ransberg.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/ransberg-built-in-dishwasher-panel-ready__1384359_pe962980_s5.jpg"
-},
-{
-"n": "LANEBERG",
-"a": "ikea",
-"t": "Table extensible",
-"x": "229.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 3,
-"img": "assets/img/ikea-laneberg.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/laneberg-extendable-table-white__0722925_pe733775_s5.jpg"
-},
-{
 "n": "STENSELE",
 "a": "ikea",
 "t": "Plateau de table",
@@ -1260,26 +1230,6 @@
 "imgurl": "https://www.ikea.com/us/en/images/products/lack-wall-shelf-white-stained-oak-effect__0670328_pe715455_s5.jpg"
 },
 {
-"n": "KIVIK",
-"a": "ikea",
-"t": "Canapé avec méridienne",
-"x": "1149 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 2,
-"img": "assets/img/ikea-kivik.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/kivik-sofa-with-chaise-tresund-light-beige__1124123_pe875030_s5.jpg"
-},
-{
-"n": "KILBERGET",
-"a": "ikea",
-"t": "Commode 6 tiroirs",
-"x": "199.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 2,
-"img": "assets/img/ikea-kilberget.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/kilberget-6-drawer-chest-white-anchor-unlock-function__1283566_pe932527_s5.jpg"
-},
-{
 "n": "IVAR",
 "a": "ikea",
 "t": "Placard mural avec portes",
@@ -1500,146 +1450,6 @@
 "imgurl": "https://www.ikea.com/us/en/images/products/adlad-scented-tealight-scandinavian-woods-white__1060230_pe849856_s5.jpg"
 },
 {
-"n": "TOSSBERG",
-"a": "ikea",
-"t": "Fauteuil pivotant",
-"x": "284.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-tossberg.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/tossberg-malskaer-swivel-chair-gunnared-dark-gray-white__1200020_pe904822_s5.jpg"
-},
-{
-"n": "NUMRERAD",
-"a": "ikea",
-"t": "Cave à vin 52 bouteilles",
-"x": "699 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-numrerad.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/numrerad-52-bottle-wine-cooler-stainless-steel__0956239_pe805138_s5.jpg"
-},
-{
-"n": "MOSSLANDA",
-"a": "ikea",
-"t": "Étagère à cadres",
-"x": "9.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-mosslanda.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/mosslanda-picture-ledge-white-stained-pine-effect__0990574_pe819076_s5.jpg"
-},
-{
-"n": "MAXIMERA",
-"a": "ikea",
-"t": "Aménagement intérieur coulissant",
-"x": "86 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-maximera.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/maximera-pull-out-interior-fittings__0625750_pe692440_s5.jpg"
-},
-{
-"n": "MAGASIN",
-"a": "ikea",
-"t": "Rouleau à pâtisserie",
-"x": "8.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-magasin.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/magasin-rolling-pin__0711093_pe727978_s5.jpg"
-},
-{
-"n": "LANDBANA",
-"a": "ikea",
-"t": "Tapis",
-"x": "149.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-landbana.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/landbana-rug-flatwoven-dark-green__1254202_pe924393_s5.jpg"
-},
-{
-"n": "KOSINGEN",
-"a": "ikea",
-"t": "Boîte",
-"x": "2.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-kosingen.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/kosingen-box-light-gray__1369599_pe958228_s5.jpg"
-},
-{
-"n": "INBAKAD",
-"a": "ikea",
-"t": "Moule à tarte",
-"x": "1.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-inbakad.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/inbakad-pie-plate-dark-gray__1100034_pe866045_s5.jpg"
-},
-{
-"n": "HANSOLLE",
-"a": "ikea",
-"t": "Chaise",
-"x": "205 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-hansolle.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/hansolle-chair-black-brown__0987281_pe817496_s5.jpg"
-},
-{
-"n": "DALHOLEN",
-"a": "ikea",
-"t": "Banc",
-"x": "149.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-dalholen.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/dalholen-bench-gray-black-brown__1347041_pe951145_s5.jpg"
-},
-{
-"n": "BUSENKEL",
-"a": "ikea",
-"t": "Tapis",
-"x": "69.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-busenkel.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/busenkel-rug-harlequin-pattern-multicolor__1032940_pe837065_s5.jpg"
-},
-{
-"n": "BERGTUNGA",
-"a": "ikea",
-"t": "Planche à découper",
-"x": "4.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-bergtunga.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/bergtunga-cutting-board-set-of-2-dark-blue-red__1173126_pe893812_s5.jpg"
-},
-{
-"n": "BERGENES",
-"a": "ikea",
-"t": "Support téléphone et tablette",
-"x": "3.49 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-bergenes.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/bergenes-holder-for-mobile-phone-tablet-bamboo__0730164_pe737412_s5.jpg"
-},
-{
-"n": "ANTAGEN",
-"a": "ikea",
-"t": "Écouvillon",
-"x": "0.79 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-antagen.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/antagen-dish-brush-white__1119403_pe873496_s5.jpg"
-},
-{
 "n": "VIMUND",
 "a": "ikea",
 "t": "Chaise de bureau enfant",
@@ -1648,16 +1458,6 @@
 "d": 1,
 "img": "assets/img/ikea-vimund.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/vimund-childs-desk-chair-turquoise__1185891_pe898595_s5.jpg"
-},
-{
-"n": "TRONES",
-"a": "ikea",
-"t": "Meuble chaussures et rangement",
-"x": "39.99 $ · catalogue IKEA US 2025",
-"note": "",
-"d": 1,
-"img": "assets/img/ikea-trones.webp",
-"imgurl": "https://www.ikea.com/us/en/images/products/trones-shoe-storage-cabinet-white__0710711_pe727734_s5.jpg"
 },
 {
 "n": "TRENSUM",
@@ -1698,6 +1498,206 @@
 "d": 1,
 "img": "assets/img/ikea-storabo.webp",
 "imgurl": "https://www.ikea.com/us/en/images/products/storabo-rug-green__0399526_pe564508_s5.jpg"
+},
+{
+"n": "STENKOL",
+"a": "ikea",
+"t": "Chargeur et 4 piles",
+"x": "17.98 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-stenkol.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/stenkol-ladda-battery-charger-and-4-batteries__0984081_pe816154_s5.jpg"
+},
+{
+"n": "STABBEN",
+"a": "ikea",
+"t": "Poubelle à pédale",
+"x": "59.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-stabben.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/stabben-step-trash-can-stainless-steel__1029089_pe835659_s5.jpg"
+},
+{
+"n": "SNUDDA",
+"a": "ikea",
+"t": "Plateau tournant",
+"x": "19.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-snudda.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/snudda-lazy-susan-rubberwood__1100254_pe866093_s5.jpg"
+},
+{
+"n": "SMUSSLA",
+"a": "ikea",
+"t": "Table de chevet et étagère",
+"x": "39.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-smussla.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/smussla-bedside-table-shelf-unit-white__0931281_pe791191_s5.jpg"
+},
+{
+"n": "SANDVIVA",
+"a": "ikea",
+"t": "Tablier de taille",
+"x": "7.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-sandviva.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sandviva-waist-apron-blue__0790753_pe764377_s5.jpg"
+},
+{
+"n": "SANDTORG",
+"a": "ikea",
+"t": "Miroir",
+"x": "219.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-sandtorg.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sandtorg-mirror-black__0836095_pe778498_s5.jpg"
+},
+{
+"n": "SAKARIAS",
+"a": "ikea",
+"t": "Housse de fauteuil",
+"x": "40 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-sakarias.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/sakarias-armchair-cover-sporda-dark-gray__0872606_pe690045_s5.jpg"
+},
+{
+"n": "PARASOLL",
+"a": "ikea",
+"t": "Capteur de porte et fenêtre",
+"x": "14.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-parasoll.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/parasoll-door-window-sensor-smart-white__1209776_pe909547_s5.jpg"
+},
+{
+"n": "ORDNING",
+"a": "ikea",
+"t": "Pot à ustensiles",
+"x": "4.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-ordning.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ordning-utensil-holder-stainless-steel__0711105_pe727961_s5.jpg"
+},
+{
+"n": "OMBONAD",
+"a": "ikea",
+"t": "Verre à vin",
+"x": "24.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-ombonad.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/ombonad-wine-glass-gray__1062859_pe851069_s5.jpg"
+},
+{
+"n": "NEDERSTA",
+"a": "ikea",
+"t": "Table de cuisson à induction",
+"x": "799 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-nedersta.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/nedersta-induction-cooktop-black__1384248_pe962930_s5.jpg"
+},
+{
+"n": "NATTAPA",
+"a": "ikea",
+"t": "Barrière de lit",
+"x": "20 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-nattapa.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/nattapa-guard-rail-white__1057784_pe848973_s5.jpg"
+},
+{
+"n": "MUSKAN",
+"a": "ikea",
+"t": "Tabouret de rangement",
+"x": "59.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-muskan.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/muskan-storage-stool-white__0503380_pe632621_s5.jpg"
+},
+{
+"n": "MOSSMAL",
+"a": "ikea",
+"t": "Assiette à dessert",
+"x": "2.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-mossmal.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mossmal-side-plate-dot-pattern-light-green__1343640_pe949607_s5.jpg"
+},
+{
+"n": "MORABO",
+"a": "ikea",
+"t": "Canapé avec méridienne",
+"x": "999 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-morabo.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/morabo-sofa-with-chaise-gunnared-light-green-wood__0602395_pe680328_s5.jpg"
+},
+{
+"n": "MONSTERA",
+"a": "ikea",
+"t": "Plante en pot",
+"x": "24.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-monstera.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/monstera-deliciosa-potted-plant__1473794_pe997862_s5.jpg"
+},
+{
+"n": "MOALINA",
+"a": "ikea",
+"t": "Rideaux",
+"x": "29.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-moalina.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/moalina-curtains-1-pair-white__0924031_pe788491_s5.jpg"
+},
+{
+"n": "MITTZON",
+"a": "ikea",
+"t": "Tableau blanc et d'affichage",
+"x": "120 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-mittzon.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/mittzon-whiteboard-noticeboard-white__1238006_pe918252_s5.jpg"
+},
+{
+"n": "MERETE",
+"a": "ikea",
+"t": "Rideaux occultants",
+"x": "59.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-merete.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/merete-room-darkening-curtains-1-pair-white-with-eyelets__74221_pe190980_s5.jpg"
+},
+{
+"n": "MARKUS",
+"a": "ikea",
+"t": "Chaise de bureau",
+"x": "299.99 $ · catalogue IKEA US 2025",
+"note": "",
+"d": 1,
+"img": "assets/img/ikea-markus.webp",
+"imgurl": "https://www.ikea.com/us/en/images/products/markus-office-chair-vissle-light-gray__1101440_pe866425_s5.jpg"
 },
 {
 "n": "Eket",
