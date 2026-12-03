@@ -393,7 +393,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 <section class="screen duelscr" id="duel">
   <div class="duelbox">
     <p class="duel-h">Duel</p>
-    <p class="duel-p" data-i18n="duelLead">Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
+    <p class="duel-p" data-i18n="duelLead">Mêmes 10 noms, deux appareils. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
     <div id="lobbyActions">
       <button class="cta" id="duelCreate" data-i18n="create">Créer une partie</button>
       <div class="joinrow">
@@ -403,7 +403,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
       </div>
     </div>
     <div id="lobbyWaiting" hidden>
-      <p class="wait-head" data-i18n-html="waitingHead">Fais taper ce code<br>sur l'autre téléphone</p>
+      <p class="wait-head" data-i18n-html="waitingHead">Fais taper ce code<br>sur l'autre appareil</p>
       <div class="codebox" id="codeBox">
         <span class="codev" id="codeValue">······</span>
         <button class="copybtn" id="codeCopy" data-i18n="copy">copier</button>
@@ -474,10 +474,10 @@ const STR = {
     noStreak: "Aucune série tenue.", newRecord: "Nouveau record de série.",
     beatRecord: "Record {k} à battre.", bestStreakLbl: "Meilleure série : {k}",
     win: "victoire.", lose: "défaite.", draw: "égalité.", themScore: "Eux : {s}",
-    duelLead: "Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).",
+    duelLead: "Mêmes 10 noms, deux appareils. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).",
     create: "Créer une partie", creating: "Création…", join: "Rejoindre", codePh: "CODE",
     ready: "Prêt.", connecting: "Connexion à {c}…", connected: "Adversaire prêt.",
-    waitingHead: "Fais taper ce code<br>sur l'autre téléphone",
+    waitingHead: "Fais taper ce code<br>sur l'autre appareil",
     waitingHint: "Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.",
     copy: "copier", copied: "copié", cancel: "Annuler",
     err6: "Il faut 6 caractères.", errNoAnswer: "Ce code ne répond pas. Vérifie-le et réessaie.",
@@ -508,10 +508,10 @@ const STR = {
     noStreak: "No streak kept.", newRecord: "New streak record.",
     beatRecord: "Record of {k} to beat.", bestStreakLbl: "Best streak: {k}",
     win: "you win.", lose: "you lose.", draw: "a draw.", themScore: "Them: {s}",
-    duelLead: "Same 10 names, two phones. Right answer = 100 points, plus a speed bonus (up to 200).",
+    duelLead: "Same 10 names, two devices. Right answer = 100 points, plus a speed bonus (up to 200).",
     create: "Create a game", creating: "Creating…", join: "Join", codePh: "CODE",
     ready: "Ready.", connecting: "Connecting to {c}…", connected: "Opponent ready.",
-    waitingHead: "Get them to type this code<br>on the other phone",
+    waitingHead: "Get them to type this code<br>on the other device",
     waitingHint: "They open the game, pick « Online duel », type the code and hit Join.",
     copy: "copy", copied: "copied", cancel: "Cancel",
     err6: "The code is 6 characters.", errNoAnswer: "That code doesn't answer. Check it and try again.",
