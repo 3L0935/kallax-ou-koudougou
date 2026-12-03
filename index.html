@@ -54,8 +54,8 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   white-space:nowrap;margin:0}
 .home-half.hw-blue .home-word{animation:slideUp .8s var(--ease) both}
 .home-half.hw-red .home-word{animation:slideDown .8s var(--ease) .06s both}
-@keyframes slideUp{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
-@keyframes slideDown{from{opacity:0;transform:translateY(-30px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes slideUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
 .home-top{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 18px);z-index:3;
   display:flex;align-items:center;justify-content:center;gap:14px;
   font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,235,224,.55)}
@@ -111,10 +111,10 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   transform-origin:left;transition:transform 5s linear}
 .name{margin:0;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:96px;
   line-height:.86;letter-spacing:.005em;text-transform:uppercase;text-align:center;white-space:nowrap;
-  transition:transform .5s var(--ease),filter .45s var(--ease),opacity .4s var(--ease)}
+  transition:transform .42s var(--ease),opacity .34s var(--ease);will-change:transform,opacity}
 .name.in{animation:nameIn .62s var(--ease) both}
-.name.out{transform:translateY(-26px) scale(.985);filter:blur(9px);opacity:0;transition-duration:.34s}
-@keyframes nameIn{from{opacity:0;transform:translateY(26px);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+.name.out{transform:translateY(-26px) scale(.985);opacity:0;transition-duration:.3s}
+@keyframes nameIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 .answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ans{appearance:none;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--bone);
   font-family:inherit;cursor:pointer;min-height:88px;padding:16px 12px;display:flex;flex-direction:column;
@@ -163,7 +163,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 /* ============ REVELATION ============ */
 .flood{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:20;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
-  clip-path:inset(100% 0 0 0);transition:clip-path .66s var(--ease);
+  transform:translateY(100%);transition:transform .62s var(--ease);will-change:transform;
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .flood[data-world="ikea"]{background:radial-gradient(135% 95% at 50% -10%,#3B57CB 0%,#23357F 52%,#161F4E 100%)}
 .flood[data-world="africa"]{background:radial-gradient(135% 95% at 50% -10%,#B74D1E 0%,#7C2F12 52%,#511F0C 100%)}
@@ -172,8 +172,8 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
                    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 52px)}
 .flood[data-world="africa"]::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:repeating-radial-gradient(circle at 82% 12%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px)}
-.flood.open{clip-path:inset(0 0 0 0)}
-.flood.closing{clip-path:inset(0 0 100% 0);transition-duration:.46s}
+.flood.open{transform:translateY(0)}
+.flood.closing{transform:translateY(-100%);transition-duration:.44s}
 .reveal{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;
   max-width:620px;margin:0 auto;width:100%;opacity:0;transform:translateY(14px)}
 .flood.open .reveal{opacity:1;transform:none;transition:opacity .5s var(--ease) .16s,transform .6s var(--ease) .16s}
@@ -260,41 +260,69 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 
 /* écrans larges : le jeu n'est pas que mobile */
 @media (min-width:900px){
-  :root{--pad:28px}
-  .wrap{max-width:960px;gap:22px;
-    padding-top:calc(env(safe-area-inset-top) + 26px);padding-bottom:calc(env(safe-area-inset-bottom) + 26px)}
+  :root{--pad:32px}
+
+  /* ---- jeu ---- */
+  .wrap{max-width:1080px;gap:26px;
+    padding-top:calc(env(safe-area-inset-top) + 28px);padding-bottom:calc(env(safe-area-inset-bottom) + 28px)}
   .stage{padding:0}
-  .name{font-size:190px}
-  .answers{max-width:760px;width:100%;margin:0 auto;gap:14px}
-  .ans{min-height:104px}
+  .name{font-size:210px}
+  .answers{max-width:820px;width:100%;margin:0 auto;gap:16px}
+  .ans{min-height:112px}
   .ans-ikea:hover{background:rgba(58,86,200,.16)}
   .ans-afr:hover{background:rgba(162,72,31,.16)}
-  .hint{font-size:11.5px;margin-top:6px}
+  .hint{font-size:12px;margin-top:8px}
   .wordmark{font-size:12px}
   .tally-item{font-size:15px}
-  .ticks{max-width:760px;width:100%;margin:0 auto}
-  .home-word{font-size:112px}
-  .home-foot{padding:120px 0 calc(env(safe-area-inset-bottom) + 24px);
-    max-width:560px;left:50%;transform:translateX(-50%);width:100%}
-  .cta{min-height:54px}
+  .ticks{max-width:820px;width:100%;margin:0 auto}
+
+  /* ---- accueil ---- */
+  .home-word{font-size:150px}
+  .home-foot{padding:150px max(32px, calc((100% - 640px) / 2)) calc(env(safe-area-inset-bottom) + 32px);
+    max-width:none;left:0;right:0;transform:none;gap:12px}
+  .lead{font-size:15px;max-width:46ch}
+  .cta{min-height:56px;font-size:12.5px}
   .cta:hover{opacity:.92}
-  .reveal{max-width:820px}
-  .reveal-name{font-size:96px}
-  .shot{max-height:46vh}
-  .reveal-type{font-size:30px}
-  .reveal-fact{font-size:13.5px}
-  .reveal-note{font-size:20px}
-  .next{max-width:520px;align-self:center}
-  .result{max-width:820px}
-  .recap{max-width:640px}
-  .duelbox{max-width:520px}
-  .duel-h{font-size:64px}
+
+  /* ---- révélation ---- */
+  .reveal{max-width:1040px}
+  .reveal-name{font-size:128px}
+  .shot{max-height:48vh}
+  .reveal-type{font-size:34px}
+  .reveal-fact{font-size:15px}
+  .reveal-note{font-size:22px}
+  .reveal-ans{font-size:12px}
+  .next{max-width:560px;align-self:center;min-height:58px}
+
+  /* ---- résultat : score à gauche, récap à droite ---- */
+  .result{max-width:none;grid-template-columns:minmax(320px, 400px) 1fr;grid-template-rows:auto auto auto auto;
+    column-gap:56px;align-content:center;
+    padding:calc(env(safe-area-inset-top) + 40px) max(32px, calc((100% - 1120px) / 2))
+            calc(env(safe-area-inset-bottom) + 40px)}
+  .result.show{display:grid}
+  .result h2{grid-column:1;grid-row:1;font-size:150px}
+  .result h2 small{font-size:15px}
+  .result-line{grid-column:1;grid-row:2;font-size:14px;margin-top:14px}
+  .recap{grid-column:2;grid-row:1 / span 4;margin:0;border-top:0;max-height:60vh;align-self:start}
+  .recap li{font-size:14px;padding:11px 0}
+  .result-actions{grid-column:1;grid-row:3;align-self:start;margin-top:26px;padding-right:24px}
+  .best{grid-column:1;grid-row:4;align-self:start;text-align:left;margin-top:14px}
+
+  /* ---- duel ---- */
+  .duelbox{max-width:620px}
+  .duel-h{font-size:80px}
+  .duel-p{font-size:15px}
+  .wait-head{font-size:40px}
+  .wait-hint{font-size:13.5px}
+  .codev{font-size:36px}
+  .joinrow input{min-height:58px;font-size:20px}
+  .joinrow .cta{min-height:58px}
   .copybtn:hover,.linkbtn:hover{color:var(--bone)}
   .ans:focus-visible,.cta:focus-visible,.next:focus-visible{outline-offset:4px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .flood{clip-path:inset(0)!important}
+  .flood{transform:none!important}
 }
 </style>
 </head>
@@ -633,6 +661,17 @@ function factOf(it) {
 /* ---------------- écrans ---------------- */
 function show(id) { $$('.screen').forEach(s => s.classList.toggle('on', s.id === id)) }
 
+function hideFloodNow() {
+  // remet la révélation hors écran sans animation (nouvelle partie après un score)
+  const f = $('#flood');
+  f.classList.remove('open', 'closing');
+  f.style.transition = 'none';
+  f.style.transform = 'translateY(100%)';
+  void f.offsetHeight;
+  f.style.transition = '';
+  f.style.transform = '';
+}
+
 function renderTicks() {
   if (app.mode === 'endless') { $('#ticks').innerHTML = ''; return }
   $('#ticks').innerHTML = app.run.map((_, k) => {
@@ -781,6 +820,7 @@ function resetRun(mode) {
   $('#ticks').style.display = 'flex';
   $('#quit').classList.toggle('on', mode === 'endless');
   $('#hint').style.display = mode === 'endless' ? 'none' : 'block';
+  hideFloodNow();
   show('game');
   app.run = mode === 'endless' ? [] : buildRun(app.deck);
   app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
@@ -894,6 +934,7 @@ function beginDuel(at) {
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
   duel.myPts = {}; duel.theirPts = {};
   duel.advanced = -1; duel.ended = false;
+  hideFloodNow();
   show('game');
   $('#scoreLabel').textContent = t('you');
   $('#streakLabel').textContent = t('them');
