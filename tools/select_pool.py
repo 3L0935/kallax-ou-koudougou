@@ -18,6 +18,17 @@ ike = json.load(open(os.path.join(RAW, 'ikea_names.json')))
 raw = json.load(open(os.path.join(RAW, 'africa_raw.json')))
 
 # --- pools -------------------------------------------------------------
+# accents réellement attestés dans les toponymes africains (Å, Ä, Ö, Ø, Æ : jamais)
+AFR_CHARS = set()
+for c in raw['cities']:
+    AFR_CHARS |= {ch for ch in c['name'] if ord(ch) > 127}
+ALLOWED = AFR_CHARS | set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-'")
+
+
+def looks_african(name):
+    return all(ch in ALLOWED for ch in name)
+
+
 IKEA = {}
 for r in ike:
     n = norm(r['name'])
@@ -83,6 +94,8 @@ Kumasi Ibadan Kano Kaduna Onitsha Aba Enugu Sokoto Zaria""".split()
 def pick_ikea():
     rows = []
     for n, r in IKEA.items():
+        if not looks_african(r['name']):
+            continue                       # Å/Ä/Ö trahissent le catalogue suédois
         bc = best(n, CITY_IDX, 1)
         bf = best(n, FEAT_IDX, 1)
         c = bc[0] if bc else (0.0, None)
@@ -124,7 +137,9 @@ sel_names = {r['norm'] for r in SEL_I}
 for name in FAMOUS_IKEA:
     n = norm(name)
     if n in IKEA and n not in sel_names:
-        r = next(x for x in I if x['norm'] == n)
+        r = next((x for x in I if x['norm'] == n), None)
+        if r is None:
+            continue
         r['fam'] = True
         SEL_I.append(r); sel_names.add(n)
 

@@ -108,6 +108,20 @@ TYPE_FR = {
  'whiteboard pen with holder/eraser': "Feutre tableau blanc avec support",
  'wing chair': "Fauteuil à oreilles", 'wire basket': "Panier métallique",
  'work lamp with wireless charging': "Lampe de travail à charge sans fil",
+ '3-piece kitchen utensil set': "Set de 3 ustensiles de cuisine", '52-bottle wine cooler': "Cave à vin 52 bouteilles",
+ '6-drawer chest': "Commode 6 tiroirs", 'almond cake chocolate and crunch': "Gâteau amande et chocolat",
+ 'bathtub mat': "Tapis de bain", 'bench': "Banc", "child's desk chair": "Chaise de bureau enfant",
+ 'colander': "Passoire", 'cutting board': "Planche à découper", 'dish brush': "Écouvillon",
+ 'drying rack': "Étendoir", 'growing media': "Substrat de culture",
+ 'holder for mobile phone/tablet': "Support téléphone et tablette", 'milk chocolate bar': "Tablette de chocolat au lait",
+ 'organizer': "Organisateur", 'pair of sliding doors': "Paire de portes coulissantes",
+ 'pie plate': "Moule à tarte", 'pitcher with lid': "Pichet avec couvercle",
+ 'pull-out interior fittings': "Aménagement intérieur coulissant", 'rolling pin': "Rouleau à pâtisserie",
+ 'rug flatwoven': "Tapis tissé plat", 'semi-hard cheese': "Fromage à pâte semi-dure",
+ 'sheet set': "Parure de draps", 'shelving unit with clothes rail': "Étagère avec tringle",
+ 'shoe/storage cabinet': "Meuble chaussures et rangement", 'sofa with chaise': "Canapé avec méridienne",
+ 'tealight holder': "Bougeoir", 'toilet brush': "Brosse WC", 'ventilation grill': "Grille de ventilation",
+ 'vertical hook rack': "Porte-crochets vertical", 'wall cabinet with doors': "Placard mural avec portes",
 }
 
 FAMOUS_IKEA = set("""BILLY KALLAX PAX MALM POÄNG HEMNES LACK MAMMUT RÅSKOG FJÄLLBO
