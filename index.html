@@ -169,6 +169,14 @@ body{
 .duelbox{width:100%;max-width:420px;min-width:0;display:grid;gap:12px}
 .duel-h{font-family:"Instrument Serif",Georgia,serif;font-size:56px;line-height:.9;margin:0}
 .duel-p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.8)}
+.codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  border:1px solid rgba(243,235,224,.22);border-radius:14px;padding:12px 14px;
+  background:rgba(243,235,224,.04)}
+.codebox[hidden]{display:none}
+.codev{font-size:28px;font-weight:700;letter-spacing:.34em;font-variant-numeric:tabular-nums}
+.copybtn{background:none;border:1px solid rgba(243,235,224,.28);border-radius:99px;
+  color:var(--bone);font-family:inherit;font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  padding:8px 12px;cursor:pointer}
 .joinrow{display:grid;grid-template-columns:1fr auto;gap:10px}
 .joinrow input{
   min-width:0;width:100%;
@@ -358,6 +366,10 @@ body{
   <div class="duelbox">
     <p class="duel-h">Duel</p>
     <p class="duel-p">Mêmes 10 noms, deux téléphones. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).</p>
+    <div class="codebox" id="codeBox" hidden>
+      <span class="codev" id="codeValue">······</span>
+      <button class="copybtn" id="codeCopy">copier</button>
+    </div>
     <button class="cta" id="duelCreate">Créer une partie</button>
     <div class="joinrow">
       <input id="duelCode" placeholder="CODE" maxlength="6" autocapitalize="characters"
@@ -664,7 +676,9 @@ function pts(ms, ok){ return ok ? Math.round(100 * (0.5 + 1.5 * Math.max(0, 1 - 
 function duelCreate(){
   if (!window.Peer) return dStatus('PeerJS indisponible.');
   duel.host = true; duel.code = rndCode(); duel.ended = false;
-  dStatus('Code ' + duel.code + ' · en attente de l\'adversaire…');
+  $('#codeValue').textContent = duel.code;
+  $('#codeBox').hidden = false;
+  dStatus('En attente de l\'adversaire…');
   const peer = new Peer('koa-' + duel.code, { debug: 0 });
   duel.peer = peer;
   peer.on('error', e => dStatus('Erreur réseau : ' + (e.type || e)));
@@ -872,6 +886,11 @@ $('#quit').addEventListener('click', () => {
 });
 $('#duelBtn').addEventListener('click', () => { show('duel'); dStatus('Prêt.'); });
 $('#duelCreate').addEventListener('click', duelCreate);
+$('#codeCopy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(duel.code); $('#codeCopy').textContent = 'copié'; }
+  catch { $('#codeCopy').textContent = duel.code }
+  setTimeout(() => { $('#codeCopy').textContent = 'copier' }, 1600);
+});
 $('#duelJoin').addEventListener('click', duelJoin);
 $('#duelBack').addEventListener('click', () => show('home'));
 $('#duelCode').addEventListener('keydown', e => { if (e.key === 'Enter') duelJoin() });
