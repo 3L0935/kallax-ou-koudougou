@@ -169,8 +169,13 @@ body{
 .duelbox{width:100%;max-width:420px;min-width:0;display:grid;gap:12px}
 .duel-h{font-family:"Instrument Serif",Georgia,serif;font-size:56px;line-height:.9;margin:0}
 .duel-p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.8)}
-.wait-label{margin:6px 0 0;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.wait-hint{margin:10px 0 4px;font-size:12.5px;line-height:1.45;color:rgba(243,235,224,.72)}
+.wait-head{margin:4px 0 2px;font-family:"Instrument Serif",Georgia,serif;font-size:30px;line-height:1.08}
+.wait-hint{margin:4px 0 0;font-size:12.5px;line-height:1.45;color:rgba(243,235,224,.72)}
+.wait-dots{display:flex;gap:6px;margin:12px 0 0}
+.wait-dots i{width:6px;height:6px;border-radius:50%;background:var(--bone);opacity:.25;animation:pulse 1.4s infinite}
+.wait-dots i:nth-child(2){animation-delay:.2s}
+.wait-dots i:nth-child(3){animation-delay:.4s}
+@keyframes pulse{0%,100%{opacity:.2}50%{opacity:.9}}
 #lobbyWaiting{display:grid;gap:10px}
 #lobbyWaiting[hidden]{display:none}
 .codebox{display:flex;align-items:center;justify-content:space-between;gap:12px;
@@ -379,12 +384,13 @@ body{
       </div>
     </div>
     <div id="lobbyWaiting" hidden>
-      <p class="wait-label">Ton code</p>
+      <p class="wait-head">Fais taper ce code<br>sur l'autre téléphone</p>
       <div class="codebox" id="codeBox">
         <span class="codev" id="codeValue">······</span>
         <button class="copybtn" id="codeCopy">copier</button>
       </div>
-      <p class="wait-hint">Donne ce code à l'autre joueur : il le tape dans « Duel en ligne ».</p>
+      <p class="wait-hint">Il ouvre le jeu, choisit « Duel en ligne », tape le code et appuie sur Rejoindre.</p>
+      <p class="wait-dots"><i></i><i></i><i></i></p>
     </div>
     <button class="cta cta-ghost" id="duelCancel" hidden>Annuler</button>
     <p class="duel-status" id="duelStatus">Prêt.</p>
@@ -700,6 +706,9 @@ function lobbyState(state){
   $('#lobbyActions').hidden = state !== 'idle';
   $('#lobbyWaiting').hidden = state !== 'waiting';
   $('#duelCancel').hidden = state === 'idle';
+  const btn = $('#duelCreate');
+  btn.disabled = state !== 'idle';
+  btn.textContent = state === 'idle' ? 'Créer une partie' : 'Création…';
 }
 function peerError(e){
   const t = e && e.type;
