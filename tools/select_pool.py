@@ -26,7 +26,8 @@ ALLOWED = AFR_CHARS | set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-
 
 
 def looks_african(name):
-    return all(ch in ALLOWED for ch in name)
+    # aucun accent côté IKEA : un Å, un É ou un Ü cramerait la réponse
+    return name.isascii()
 
 
 IKEA = {}
@@ -38,9 +39,9 @@ for r in ike:
 CITY = {}
 for c in raw['cities']:
     n = norm(c['name'])
+    if not c['name'].isascii():
+        continue                      # symétrie : pas d'accent non plus côté Afrique
     if not (4 <= len(n) <= 13):
-        if len(n) > 13:
-            pass
         continue
     if n not in CITY or c['pop'] > CITY[n]['pop']:
         CITY[n] = c
@@ -134,14 +135,8 @@ json.dump(dict(ikea=I, africa=A), open(os.path.join(RAW, 'pool_full.json'), 'w')
 
 SEL_I = [r for r in I if r['s'] >= 0.75][:170]
 sel_names = {r['norm'] for r in SEL_I}
-for name in FAMOUS_IKEA:
-    n = norm(name)
-    if n in IKEA and n not in sel_names:
-        r = next((x for x in I if x['norm'] == n), None)
-        if r is None:
-            continue
-        r['fam'] = True
-        SEL_I.append(r); sel_names.add(n)
+# les noms célèbres (BILLY, KALLAX, PAX…) sont trop reconnaissables : on ne les
+# injecte plus d'office, seuls les candidats data-driven (score >= 0.75) restent.
 
 SEL_A = [r for r in A if r['s'] >= 0.75][:170]
 sel_a = {r['norm'] for r in SEL_A}

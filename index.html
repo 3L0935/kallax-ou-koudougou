@@ -529,7 +529,7 @@ addEventListener('resize', () => {
 });
 
 /* ---------------- boot ---------------- */
-fetch('data/deck.json').then(r => r.json()).then(deck => {
+fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => {
   if (!Array.isArray(deck) || !deck.length) throw new Error('deck vide');
   app.deck = deck;
   $('#deckCount').textContent = deck.length;

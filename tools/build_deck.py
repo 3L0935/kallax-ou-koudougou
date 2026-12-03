@@ -158,8 +158,6 @@ print("seuils IKEA:", I1, I2, "| Afrique:", A1, A2)
 
 
 def difficulty(s, fam, t1, t2):
-    if fam:
-        return 1
     return 1 if s < t1 else (2 if s < t2 else 3)
 
 
