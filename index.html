@@ -237,6 +237,9 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .best{text-align:center;font-size:11px;letter-spacing:.08em;color:var(--mute);margin:0}
 
 /* écrans courts */
+.recap .recap-head{border-bottom:1px solid var(--line);padding:2px 0 6px}
+.recap .recap-head .r-ans,.recap .recap-head .r-v{font-size:10px;letter-spacing:.16em;color:var(--mute);opacity:.8}
+
 @media (max-height:720px){
   .reveal-name{font-size:clamp(28px,8vh,52px);margin:8px 0 6px}
   .shot{min-height:100px;max-height:23vh}
@@ -787,7 +790,8 @@ function resetRun(mode) {
 
 /* ---------------- duel (PeerJS) ---------------- */
 const duel = { peer: null, conn: null, code: '', host: false, items: [], i: 0, mine: 0, theirs: 0,
-               roundStart: 0, got: {}, oppGot: {}, advanced: -1, to: null, ended: false };
+               roundStart: 0, got: {}, oppGot: {}, advanced: -1, to: null, ended: false,
+               myPts: {}, theirPts: {} };
 
 function dStatus(m) { const el = $('#duelStatus'); if (el) el.textContent = m }
 
@@ -870,12 +874,14 @@ function onMsg(m) {
   else if (m.t === 'start') { beginDuel(m.at) }
   else if (m.t === 'ans') {
     duel.oppGot[m.i] = true;
-    duel.theirs += pts(m.ms, m.ok);
+    const gained = pts(m.ms, m.ok);
+    duel.theirPts[m.i] = gained;
+    duel.theirs += gained;
     paintDuelScore();
     if (duel.host) maybeNext(m.i);
   }
   else if (m.t === 'next') { advanceDuel(m.i) }
-  else if (m.t === 'end') { showDuelEnd(m.mine, m.theirs) }
+  else if (m.t === 'end') { showDuelEnd(duel.mine, duel.theirs) }
 }
 
 function paintDuelScore() {
@@ -886,6 +892,7 @@ function paintDuelScore() {
 function beginDuel(at) {
   app.mode = 'duel';
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
+  duel.myPts = {}; duel.theirPts = {};
   duel.advanced = -1; duel.ended = false;
   show('game');
   $('#scoreLabel').textContent = t('you');
@@ -928,6 +935,7 @@ function answerDuel(choice) {
   const ms = Date.now() - duel.roundStart;
   const gain = pts(ms, ok);
   duel.mine += gain;
+  duel.myPts[duel.i] = gain;
   duel.got[duel.i] = true;
   send({ t: 'ans', i: duel.i, ok, ms });
   paintDuelScore();
@@ -994,6 +1002,17 @@ function showDuelEnd(mine, theirs) {
   $('#finalUnit').textContent = t('you');
   const diff = mine - theirs;
   $('#finalLine').textContent = t('themScore', { s: theirs }) + ' — ' + (diff > 0 ? t('win') : diff < 0 ? t('lose') : t('draw'));
+  $('#recap').insertAdjacentHTML('beforeend',
+    `<li class="recap-head"><span class="r-name"></span>
+     <span class="r-ans">${t('them')}</span>
+     <span class="r-v">${t('you')}</span></li>`);
+  (duel.items || []).forEach((it, i) => {
+    const mp = duel.myPts[i] || 0, tp = duel.theirPts[i] || 0;
+    $('#recap').insertAdjacentHTML('beforeend',
+      `<li><span class="r-name">${it.n.toUpperCase()}</span>
+       <span class="r-ans">${tp ? '+' + tp : '0'}</span>
+       <span class="r-v ${mp > tp ? 'ok' : mp === tp ? '' : 'no'}">${mp ? '+' + mp : '0'}</span></li>`);
+  });
   $('#best').textContent = t('duelTail');
   $('#replay').textContent = t('rematch');
   $('#result').classList.add('show');
