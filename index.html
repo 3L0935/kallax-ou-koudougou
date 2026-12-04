@@ -761,6 +761,8 @@ const STR = {
     beatRecord: "Record {k} à battre.", bestStreakLbl: "Meilleure série : {k}",
     win: "victoire.", lose: "défaite.", draw: "égalité.", themScore: "Eux : {s}",
     forfeitWin: "Victoire par forfait — l'adversaire a quitté la partie.",
+    idleWin: "Victoire par forfait — l'adversaire n'a pas répondu à deux manches de suite.",
+    idleLose: "Défaite par forfait — tu n'as pas répondu à deux manches de suite.",
     duelLead: "Mêmes 10 noms, deux appareils. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).",
     create: "Créer une partie", creating: "Création…", join: "Rejoindre", codePh: "CODE",
     ready: "Prêt.", connecting: "Connexion à {c}…", connected: "Adversaire prêt.",
@@ -848,6 +850,8 @@ const STR = {
     beatRecord: "Record of {k} to beat.", bestStreakLbl: "Best streak: {k}",
     win: "you win.", lose: "you lose.", draw: "a draw.", themScore: "Them: {s}",
     forfeitWin: "Win by forfeit — your opponent left the game.",
+    idleWin: "Win by forfeit — your opponent skipped two rounds in a row.",
+    idleLose: "Loss by forfeit — you skipped two rounds in a row.",
     duelLead: "Same 10 names, two devices. Right answer = 100 points, plus a speed bonus (up to 200).",
     create: "Create a game", creating: "Creating…", join: "Join", codePh: "CODE",
     ready: "Ready.", connecting: "Connecting to {c}…", connected: "Opponent ready.",
@@ -1790,7 +1794,8 @@ function onMsg(m) {
   }
   else if (m.t === 'next') { advanceDuel(m.i) }
   else if (m.t === 'end') { showDuelEnd(duel.mine, duel.theirs) }
-  else if (m.t === 'forfeit') { showDuelEnd(duel.mine, duel.theirs, true) }
+  else if (m.t === 'forfeit') { showDuelEnd(duel.mine, duel.theirs, 'leave') }
+  else if (m.t === 'idle') { showDuelEnd(duel.mine, duel.theirs, 'idleLose') }
 }
 
 function paintDuelScore() {
@@ -1878,7 +1883,7 @@ function answerDuel(choice) {
 }
 
 function maybeNext(i) {
-  if (duel.advanced === i) return;
+  if (duel.ended || duel.advanced === i) return;
   if (!(duel.got[i] && duel.oppGot[i])) {
     clearTimeout(duel.to);
     duel.to = setTimeout(() => hostAdvance(i), 12000);
@@ -1889,7 +1894,7 @@ function maybeNext(i) {
 }
 
 function hostAdvance(i) {
-  if (duel.advanced === i) return;
+  if (duel.ended || duel.advanced === i) return;
   duel.advanced = i;
   if (i >= duel.items.length - 1) {
     send({ t: 'end', mine: duel.mine, theirs: duel.theirs });
@@ -1901,6 +1906,14 @@ function hostAdvance(i) {
 }
 
 function advanceDuel(i) {
+  if (duel.ended) return;                         // un 'next' tardif ne relance pas la partie
+  // deux manches de suite sans réponse adverse : l'autre gagne par forfait
+  if (!duel.ended && i >= 2 && duel.oppGot[i - 1] === undefined && duel.oppGot[i - 2] === undefined) {
+    duel.i = i - 1;
+    send({ t: 'idle' });
+    showDuelEnd(duel.mine, duel.theirs, 'idleWin');
+    return;
+  }
   const f = $('#flood');
   f.classList.remove('open');
   setTimeout(() => { f.classList.remove('closing'); showDuelRound(i) }, 420);
@@ -1915,8 +1928,11 @@ function showDuelEnd(mine, theirs, forfeit) {
   $('#finalScore').textContent = mine;
   $('#finalUnit').textContent = t('you');
   const diff = mine - theirs;
-  $('#finalLine').textContent = forfeit
-    ? t('forfeitWin')
+  const reason = forfeit === 'idleWin' ? t('idleWin')
+               : forfeit === 'idleLose' ? t('idleLose')
+               : forfeit ? t('forfeitWin') : null;
+  $('#finalLine').textContent = reason
+    ? reason
     : t('themScore', { s: theirs }) + ' — ' + (diff > 0 ? t('win') : diff < 0 ? t('lose') : t('draw'));
   $('#recap').insertAdjacentHTML('beforeend',
     `<li class="recap-head"><span class="r-name"></span>
