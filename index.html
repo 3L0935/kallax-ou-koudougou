@@ -137,7 +137,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 /* ============ JEU ============ */
 .wrap{width:100%;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);gap:14px}
-.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.top{grid-row:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .wordmark{font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.6;text-transform:uppercase}
 .wordmark .w-ikea{color:var(--ikea-lit)}
 .wordmark .w-afr{color:var(--afr-lit)}
@@ -148,11 +148,11 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .tally-item{display:flex;align-items:baseline;gap:2px;font-size:13px;font-weight:600}
 .tally-item small{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--mute);text-transform:uppercase}
 .tally-sep{width:1px;height:11px;background:var(--line)}
-.ticks{display:flex;gap:5px;height:3px}
+.ticks{grid-row:2;display:flex;gap:5px;height:3px}
 .ticks span{flex:1;height:3px;background:var(--line);border-radius:2px;transition:background .4s var(--ease)}
 .ticks span.ok{background:var(--good)}
 .ticks span.no{background:var(--bad)}
-.stage{display:grid;place-items:center;position:relative;padding:10px 0}
+.stage{grid-row:3;display:grid;place-items:center;position:relative;padding:10px 0}
 .idx{position:absolute;top:0;left:0;font-size:11px;letter-spacing:.14em;color:var(--mute);
   opacity:.8;font-variant-numeric:tabular-nums}
 .timerbar{position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--line);
@@ -166,7 +166,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .name.in{animation:nameIn .62s var(--ease) both}
 .name.out{transform:translateY(-26px) scale(.985);opacity:0;transition-duration:.3s}
 @keyframes nameIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answers{grid-row:4;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ans{appearance:none;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--bone);
   font-family:inherit;cursor:pointer;min-height:88px;padding:16px 12px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:5px;
@@ -558,8 +558,8 @@ details.atlas-group[data-depth="2"] > summary{min-height:34px;padding:7px 2px 6p
         <span class="ans-s" id="ansIkeaSub">catalogue suédois</span>
       </button>
       <button class="ans ans-afr" data-a="africa">
-        <span class="ans-k" id="ansAfr">Lieu réel</span>
-        <span class="ans-s" id="ansAfrSub">toponyme réel</span>
+        <span class="ans-k" id="ansAfr">Afrique</span>
+        <span class="ans-s" id="ansAfrSub">toponyme africain</span>
       </button>
       <p class="hint" id="hint" data-i18n="hint">Un des deux camps n'invente rien. Devine lequel.</p>
       <button class="quitbtn" id="quit" data-i18n="quit">Quitter la série</button>
@@ -608,7 +608,7 @@ details.atlas-group[data-depth="2"] > summary{min-height:34px;padding:7px 2px 6p
           <span data-i18n="atlasTabIkea">Catalogue</span><span class="tab-n">0/349</span>
         </button>
         <button class="atlas-tab" id="tabAfr" role="tab" aria-selected="false">
-          <span data-i18n="atlasTabAfr">Lieux</span><span class="tab-n">0/758</span>
+          <span data-i18n="atlasTabAfr">Afrique</span><span class="tab-n">0/773</span>
         </button>
       </div>
       <p class="atlas-legend" id="atlasLegend"></p>
@@ -677,7 +677,7 @@ window.addEventListener('error', function (e) {
 const STR = {
   fr: {
     tagline: "un nom, deux mondes", or: "ou",
-    lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un vrai patelin, quelque part sur Terre</b>. Les deux existent pour de vrai, c'est tout le problème.",
+    lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.",
     play: "Jouer", modeLabel: "Mode de jeu",
     mClassic: "Partie rapide", mClassicSub: "10 cartes calibrées",
     mRandom: "Aléatoire", mRandomSub: "10 cartes au hasard",
@@ -689,10 +689,10 @@ const STR = {
     dailySubDone: "déjà joué aujourd'hui", dailyToday: "à jouer", dailyDone: "joué",
     dailyStreak: "série {k}", dailyStreakLbl: "Série de jours : {k}", dailyLine: "Défi du {d}",
     atlas: "Atlas",
-    atlasTabIkea: "Catalogue", atlasTabAfr: "Lieux", atlasTotal: "découvertes",
+    atlasTabIkea: "Catalogue", atlasTabAfr: "Afrique", atlasTotal: "découvertes",
     atlasLegend: "Chaque nom croisé dans une partie se révèle ici, rangé par famille de produit ou par pays. Les barres noires sont des entrées pas encore rencontrées.",
     atlasEmptyIkea: "Aucune fiche du catalogue découverte. Les {n} entrées restent classifiées.",
-    atlasEmptyAfr: "Aucun lieu découvert. Les {n} entrées restent classifiées.",
+    atlasEmptyAfr: "Aucun pays découvert. Les {n} entrées restent classifiées.",
     atlasMore: "{n} autres entrées classifiées.", atlasStamp: "CLASSIFIÉ",
     atlasCaps: "capitales {c}/{n}",
     contAF: "Afrique", contEU: "Europe", contAS: "Asie", contNA: "Amérique du Nord",
@@ -710,17 +710,31 @@ const STR = {
     duel: "Duel 1v1",
     namesLabel: "noms réels", bestNone: "record —", bestRun: "record {s}/10", bestStreak: "série {k}",
     bestTimedShort: "record {s} justes", bestUltraShort: "record {s}/10 ultra",
-    ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Lieu réel", ansAfrSub: "toponyme réel",
+    ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Afrique", ansAfrSub: "toponyme africain",
     ansReal: "Ville réelle", ansRealSub: "elle existe vraiment",
     ansFake: "Inventé", ansFakeSub: "sur aucune carte",
     hint: "Un des deux camps n'invente rien. Devine lequel.",
     hintUltra: "Un seul de ces deux noms figure sur une carte. À toi de voir.", quit: "Quitter la série",
     streak: "série", record: "record", you: "toi", them: "lui", starting: "ça commence",
     right: "Juste", wrong: "Raté", gain: "Juste +{g}", ikeaName: "Ikea · nom de catalogue",
-    afrName: "Lieu réel · toponyme", catSrc: "catalogue IKEA US 2025", popUnit: "hab.",
+    afrName: "Afrique · toponyme réel", catSrc: "catalogue IKEA US 2025", popUnit: "hab.",
     fakeName: "Inventé · aucun lieu réel", fakeType: "Nom fabriqué",
     fakeFact: "Aucun village, aucune ville, aucun lieu-dit ne porte ce nom.",
     fakeNote: "Le seul camp qui n'existe pas.",
+    fakeQuotes: [
+      "Aucun panneau de village ne porte ce nom.",
+      "Inventé de toutes pièces, avec application.",
+      "Pas de maire, pas de rue, pas de monument.",
+      "Il a l'accent du pays, mais aucun pays ne le revendique.",
+      "Un toponyme de laboratoire, élevé au grain.",
+      "On croirait voir le panneau. Il n'existe pas.",
+      "Zéro habitant, zéro rue, zéro histoire.",
+      "Fabriqué pour l'occasion, vérifié contre l'atlas : rien.",
+      "Un nom qui sonne vrai. C'est tout le tour.",
+      "Écrit à la main, puis effacé de toutes les cartes.",
+      "Le genre de bled qu'on invente en croyant l'avoir traversé.",
+      "Aucune carte, aucun cadastre, aucune excuse."
+    ],
     perfectUltra: "Sans faute. Tu as l'œil.",
     next: "Manche suivante", seeScore: "Voir le score", keep: "Continuer",
     waitingOpp: "En attente de l'adversaire…", of10: "sur 10", inRow: "d'affilée",
@@ -748,7 +762,7 @@ const STR = {
   },
   en: {
     tagline: "one name, two worlds", or: "or",
-    lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>a real one-horse town somewhere on Earth</b>. Both exist for real, that's the whole problem.",
+    lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>an African town</b>. Both exist for real, that's the whole problem.",
     play: "Play", modeLabel: "Game mode",
     mClassic: "Quick round", mClassicSub: "10 tuned cards",
     mRandom: "Random", mRandomSub: "10 random cards",
@@ -760,10 +774,10 @@ const STR = {
     dailySubDone: "already played today", dailyToday: "to play", dailyDone: "played",
     dailyStreak: "streak {k}", dailyStreakLbl: "Day streak: {k}", dailyLine: "Daily challenge · {d}",
     atlas: "Atlas",
-    atlasTabIkea: "Catalogue", atlasTabAfr: "Places", atlasTotal: "discovered",
+    atlasTabIkea: "Catalogue", atlasTabAfr: "Africa", atlasTotal: "discovered",
     atlasLegend: "Every name met in a game is revealed here, sorted by product family or by country. Black bars are entries you have not met yet.",
     atlasEmptyIkea: "No catalogue item discovered yet. All {n} entries remain classified.",
-    atlasEmptyAfr: "No place discovered yet. All {n} entries remain classified.",
+    atlasEmptyAfr: "No country discovered yet. All {n} entries remain classified.",
     atlasMore: "{n} more classified entries.", atlasStamp: "CLASSIFIED",
     atlasCaps: "capitals {c}/{n}",
     contAF: "Africa", contEU: "Europe", contAS: "Asia", contNA: "North America",
@@ -781,17 +795,31 @@ const STR = {
     duel: "Duel 1v1",
     namesLabel: "real names", bestNone: "best —", bestRun: "best {s}/10", bestStreak: "streak {k}",
     bestTimedShort: "best {s} right", bestUltraShort: "best {s}/10 ultra",
-    ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Real place", ansAfrSub: "real place name",
+    ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Africa", ansAfrSub: "African place name",
     ansReal: "Real town", ansRealSub: "it really exists",
     ansFake: "Invented", ansFakeSub: "on no map",
     hint: "One side is a real name. Guess which.",
     hintUltra: "Only one of these two names is on a map.", quit: "End the streak",
     streak: "streak", record: "best", you: "you", them: "them", starting: "here we go",
     right: "Right", wrong: "Wrong", gain: "Right +{g}", ikeaName: "Ikea · catalog name",
-    afrName: "Real place · toponym", catSrc: "IKEA US catalogue 2025", popUnit: "people",
+    afrName: "Africa · real place", catSrc: "IKEA US catalogue 2025", popUnit: "people",
     fakeName: "Invented · not a real place", fakeType: "Made-up name",
     fakeFact: "No village, town or hamlet goes by this name.",
     fakeNote: "The one side that does not exist.",
+    fakeQuotes: [
+      "No village sign carries this name.",
+      "Concocted on purpose, and it shows. Or does it?",
+      "No mayor, no street, no square.",
+      "It wears the local accent, but no country claims it.",
+      "A toponym from the workshop, aged in oak.",
+      "You can almost see the sign. Almost.",
+      "Zero inhabitants, zero streets, zero history.",
+      "Made for this game, checked against the atlas: nothing.",
+      "It sounds real. That is the whole trick.",
+      "Handwritten, then erased from every map.",
+      "The kind of one-horse town you invent and then miss.",
+      "No map, no land registry, no excuse."
+    ],
     perfectUltra: "Flawless. Nothing got past you.",
     next: "Next card", seeScore: "See the score", keep: "Continue",
     waitingOpp: "Waiting for the other player…", of10: "out of 10", inRow: "in a row",
@@ -1232,27 +1260,18 @@ function renderAtlas() {
   }
 
   if (empty) $('#atlasEmpty').textContent = t('atlasEmptyAfr', { n: afr.length });
-  const byCont = {};
-  for (const it of afr) (byCont[it.cont || 'AF'] = byCont[it.cont || 'AF'] || []).push(it);
-  const contSeen = {};
-  for (const c in byCont) contSeen[c] = byCont[c].filter(it => s.seenPlaces[it.n]).length;
-  const conts = CONTINENTS.filter(c => byCont[c]);
-  conts.sort((a, b) => (contSeen[b] > 0 ? 1 : 0) - (contSeen[a] > 0 ? 1 : 0));
-  body.innerHTML = conts.map(c => {
-    const places = byCont[c];
-    const got = contSeen[c];
-    const byCountry = {};
-    for (const it of places) {
-      const cn = it['c' + L()] || it.ce;
-      (byCountry[cn] = byCountry[cn] || []).push(it);
-    }
-    const countrySeen = {};
-    for (const cn in byCountry) countrySeen[cn] = byCountry[cn].filter(it => s.seenPlaces[it.n]).length;
-    const inner = Object.keys(byCountry)
-      .sort((a, b) => (countrySeen[b] > 0 ? 1 : 0) - (countrySeen[a] > 0 ? 1 : 0) || a.localeCompare(b, LANG))
-      .map(cn => {
-        const items = byCountry[cn].sort((a, b) => a.n.localeCompare(b.n, LANG));
-        const cg = countrySeen[cn];
+  const byCountry = {};
+  for (const it of afr) {
+    const cn = it['c' + L()] || it.ce;
+    (byCountry[cn] = byCountry[cn] || []).push(it);
+  }
+  const countrySeen = {};
+  for (const cn in byCountry) countrySeen[cn] = byCountry[cn].filter(it => s.seenPlaces[it.n]).length;
+  body.innerHTML = Object.keys(byCountry)
+    .sort((a, b) => (countrySeen[b] > 0 ? 1 : 0) - (countrySeen[a] > 0 ? 1 : 0) || a.localeCompare(b, LANG))
+    .map(cn => {
+      const items = byCountry[cn].sort((a, b) => a.n.localeCompare(b.n, LANG));
+      const cg = countrySeen[cn];
       const tiles = items.map(it => {
         if (!s.seenPlaces[it.n]) return redactedTile(it.n, true);
         const n = s.seenPlaces[it.n], g = s.goodPlaces[it.n] || 0;
@@ -1260,12 +1279,9 @@ function renderAtlas() {
         return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${esc(it.n)}</span>` +
           `<span class="a-sub">${esc(sub)}</span></li>`;
       }).join('');
-      return `<details class="atlas-group" data-depth="2"${cg ? ' open' : ''}>` +
+      return `<details class="atlas-group"${cg ? ' open' : ''}>` +
         `${groupHead(cn, cg, items.length)}<ul class="atlas-grid">${tiles}</ul></details>`;
     }).join('');
-    return `<details class="atlas-group"${got ? ' open' : ''}>` +
-      `${groupHead(t('cont' + c), got, places.length)}${inner}</details>`;
-  }).join('');
 }
 
 function endlessItem() {
@@ -1295,7 +1311,15 @@ function endlessItem() {
 const L = () => LANG === 'fr' ? 'f' : 'e';
 const fmtPop = p => new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'en-US').format(p);
 const typeOf = it => it.a === 'ikea' ? it['t' + L()] : it.a === 'fake' ? t('fakeType') : it['c' + L()];
-const noteOf = it => it.a === 'ikea' ? '' : it.a === 'fake' ? t('fakeNote') : (it['n' + L()] || '');
+const noteOf = it => it.a === 'ikea' ? '' : it.a === 'fake' ? fakeQuote() : (it['n' + L()] || '');
+let lastFakeQuote = -1;
+function fakeQuote() {
+  const arr = (STR[LANG] && STR[LANG].fakeQuotes) || STR.fr.fakeQuotes;
+  let i = Math.random() * arr.length | 0;
+  if (arr.length > 1 && i === lastFakeQuote) i = (i + 1) % arr.length;
+  lastFakeQuote = i;
+  return arr[i];
+}
 function factOf(it) {
   if (it.a === 'ikea') return it.price ? `${it.price} $ · ${t('catSrc')}` : t('catSrc');
   if (it.a === 'fake') return t('fakeFact');

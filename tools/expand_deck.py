@@ -23,9 +23,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..'))
 DECK = os.path.join(ROOT, 'data', 'deck.json')
 
-MIN_POP, MAX_POP = 5000, 30000
-MIN_SCORE = 0.80
+MIN_POP, MAX_POP = 5000, 100000
+MIN_SCORE = 0.65
 MAX_NEW = 700
+AFRICA = set('''DZ AO BJ BW BF BI CM CF TD KM CV CG CD CI DJ EG GQ ER SZ ET GA GM GH
+  GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG
+  TN UG ZM ZW EH YT RE SH'''.split())
 # noms trop reconnaissables : mots courants, villes célèbres, spots touristiques
 BLOCK = set("""best monster silly heath salon sparta manage morden hove pinner
 bramhall upland parkland rockland salina alabaster marks allen lend bergen viborg
@@ -177,7 +180,7 @@ def main():
         with open(os.path.join(RAW, fn), encoding='utf-8') as f:
             for line in f:
                 c = line.rstrip('\n').split('\t')
-                if len(c) < 15:
+                if len(c) < 15 or c[8] not in AFRICA:
                     continue
                 name = c[1]
                 if not name.isascii() or ' ' in name:
@@ -188,7 +191,7 @@ def main():
                 pop = int(c[14] or 0)
                 if not (MIN_POP <= pop <= MAX_POP):
                     continue
-                if c[7] in ('PPLC', 'PPLX', 'PPLQ', 'PPLA', 'PPLA2'):
+                if c[7] in ('PPLC', 'PPLX', 'PPLQ'):
                     continue
                 if n in used or n in ikea_names or n in big or n.lower() in words or n.lower() in BLOCK:
                     continue

@@ -14,17 +14,17 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
 
 ## Product truth
 - Every name is **real**: IKEA US catalogue (July 2025, 30,511 products, 2,511
-  unique names) and GeoNames (towns worldwide, plus the African reliefs and
-  regions of the original pool). The deck holds 1,107 cards: 349 catalogue
-  products and 758 real places in 104 countries.
-- The selection is data-driven: IKEA names whose closest town has a high spelling
-  similarity, and towns close to an IKEA name. The traps (EKET / Eket in Nigeria,
-  TUNNIS / Tunis, BISSA / Bissau) are the heart of the game. The most
-  recognisable catalogue names (KALLAX, BILLY, MALM...) are kept out of the deck.
-- Towns added outside Africa follow the same rule: population 5,000 to 30,000,
-  no capital or city district, no common English word, and a name that still
-  scores high against the catalogue. They are there to slow the deck down, not
-  to make it easy.
+  unique names) and GeoNames (African towns from 5,000 inhabitants, plus the
+  reliefs and regions of the original pool). The deck holds 1,122 cards: 349
+  catalogue products and 773 African places in 56 countries and territories.
+- The selection is data-driven: IKEA names whose closest African neighbour has a
+  high spelling similarity, and African towns close to an IKEA name. The traps
+  (EKET / Eket in Nigeria, TUNNIS / Tunis, BISSA / Bissau) are the heart of the
+  game. The most recognisable catalogue names (KALLAX, BILLY, MALM...) are kept
+  out of the deck.
+- The 413 added towns come from GeoNames `cities5000`: 5,000+ inhabitants, no
+  state capital, no city district, and a name that still scores high against the
+  catalogue. They are there to slow the deck down, not to dilute the accent.
 - After each answer, the revealed card is true information, not a joke: that is
   what makes the joke land.
 - Images: IKEA product photo, else a Wikipedia photo checked by geographic
@@ -54,10 +54,9 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
   derived from the local date; one attempt, a day streak and a 14-day calendar,
   plus a Wordle-style share grid.
 - Atlas: two-tab classified dossier. The catalogue tab groups every IKEA card by
-  product family; the places tab groups every town by continent then country,
-  with a progress bar per group. Met names are revealed with their card, the
-  rest stays behind black redaction bars; a tab with no discovery is stamped
-  CLASSIFIED. All local.
+  product family; the Africa tab groups every town by country, with a progress
+  bar per group. Met names are revealed with their card, the rest stays behind
+  black redaction bars; a tab with no discovery is stamped CLASSIFIED. All local.
 - Reveal: the winning side floods the screen, the card slides up.
 - Score: score, best streak, round-by-round recap, replay, share.
 - Duel: two players, two devices, same ten names, 100 points per right answer
