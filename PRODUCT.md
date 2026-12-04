@@ -33,13 +33,24 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
 - Quick: ten rounds, the IKEA / Africa split is drawn at random between 3 and 7
   (weighted toward 4/6 and 5/5), with never more than two cards of the same side
   in a row. Two easy cards to open, then medium and traps shuffled.
+- Random: ten cards straight from the deck, no shaping, no balancing.
+- Traps: ten cards from the top difficulty tier only.
+- Time attack: sixty seconds, no reveal panel, the name flashes and the next
+  card comes at once; one best score.
 - Endless: a single mistake only resets the streak, the run never stops; the
   draw gets trap-heavy as the streak grows, best streak in localStorage.
+- Daily challenge: one seeded ten-card run per day, identical for everyone,
+  derived from the local date; one attempt, a day streak and a 14-day calendar,
+  plus a Wordle-style share grid.
+- Atlas: two-tab classified dossier (IKEA products / African countries). Met
+  names are revealed, the rest stays behind black redaction bars; a side with no
+  discovery is stamped CLASSIFIED. All local.
 - Reveal: the winning side floods the screen, the card slides up.
-- Score: score, best streak, round-by-round recap, replay.
+- Score: score, best streak, round-by-round recap, replay, share.
 - Duel: two players, two devices, same ten names, 100 points per right answer
   plus a speed bonus up to 200. WebRTC through PeerJS, no server.
 
 ## Out of scope (POC)
-No accounts, no online leaderboard, no sharing. 100% static, hosted on GitHub
-Pages.
+No accounts and no online leaderboard. 100% static, hosted on GitHub Pages; the
+only optional network dependency is PeerJS's public broker for duels. The whole
+game works offline once loaded (service worker).

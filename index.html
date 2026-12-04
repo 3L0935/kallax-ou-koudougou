@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-build="v4">
+<html lang="fr" data-build="v5">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -70,8 +70,9 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   padding:7px 14px;border-radius:99px;border:1px solid rgba(243,235,224,.18);font-weight:600}
 .home-foot{position:absolute;left:0;right:0;bottom:0;z-index:3;
   padding:86px var(--pad) calc(env(safe-area-inset-bottom) + 16px);display:grid;gap:12px;
-  background:linear-gradient(to top,rgba(13,11,10,.95) 0%,rgba(13,11,10,.82) 42%,rgba(13,11,10,0) 100%)}
-.lead{margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.82);max-width:36ch}
+  background:linear-gradient(to top,rgba(13,11,10,.97) 0%,rgba(13,11,10,.94) 52%,rgba(13,11,10,.86) 76%,rgba(13,11,10,.55) 92%,rgba(13,11,10,0) 100%)}
+.lead{margin:0;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.82);max-width:36ch;
+  text-shadow:0 1px 2px rgba(13,11,10,.85),0 2px 18px rgba(13,11,10,.9)}
 .lead b{font-weight:600;color:var(--bone)}
 .cta{min-height:58px;border:0;border-radius:14px;background:var(--bone);color:#151110;
   font-family:inherit;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
@@ -82,6 +83,56 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .foot-meta{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.06em;
   color:rgba(243,235,224,.6)}
 .foot-meta b{font-weight:600;color:rgba(243,235,224,.85);font-variant-numeric:tabular-nums}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- choix du mode ---- */
+.modepick{position:relative;display:block;min-width:0}
+.modebtn{position:relative;width:100%;min-height:54px;border:1px solid rgba(243,235,224,.3);border-radius:14px;
+  background:rgba(13,11,10,.55);color:var(--bone);font-family:inherit;text-align:left;cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;
+  padding:7px 46px 7px 14px;transition:border-color .2s var(--ease),background .2s var(--ease)}
+.modebtn:hover{border-color:rgba(243,235,224,.5)}
+.mb-kicker{font-size:11px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.mb-value{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.mb-arrow{position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:1.5px solid var(--bone);
+  border-bottom:1.5px solid var(--bone);transform:translateY(-72%) rotate(45deg);opacity:.7;
+  transition:transform .22s var(--ease)}
+.modebtn[aria-expanded="true"] .mb-arrow{transform:translateY(-28%) rotate(225deg)}
+.modemenu{position:absolute;left:0;right:0;bottom:calc(100% + 8px);z-index:8;padding:6px;
+  background:#171211;border:1px solid rgba(243,235,224,.22);border-radius:14px;
+  box-shadow:0 24px 48px -12px rgba(0,0,0,.7);display:grid;gap:2px;max-height:46vh;overflow-y:auto;
+  overscroll-behavior:contain}
+.modemenu[hidden]{display:none}
+.modeopt{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:46px;
+  padding:8px 12px 8px 26px;border:0;border-radius:9px;background:none;color:var(--bone);
+  font-family:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.modeopt::before{content:"";position:absolute;left:12px;top:50%;width:6px;height:6px;margin-top:-3px;
+  border-radius:50%;background:transparent}
+.modeopt:hover,.modeopt:focus-visible{background:rgba(243,235,224,.07);outline:none}
+.modeopt[aria-selected="true"]{background:rgba(243,235,224,.1)}
+.modeopt[aria-selected="true"]::before{background:var(--bone)}
+.mo-name{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.mo-sub{font-size:11px;letter-spacing:.02em;color:var(--mute);line-height:1.3}
+.daily{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding:0 16px}
+.daily .d-left{display:flex;flex-direction:column;gap:3px;min-width:0}
+.daily .d-name{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.daily .d-sub{font-size:11px;letter-spacing:.03em;text-transform:none;color:var(--mute);font-weight:500;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily .d-badge{font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--afr-lit);
+  font-variant-numeric:tabular-nums;white-space:nowrap;text-transform:uppercase}
+.daily.today{border-color:rgba(242,164,111,.5);background:rgba(162,72,31,.13)}
+.daily.today .d-badge{color:var(--bone)}
+.homelinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.homelinks .cta,.homelinks .atlaslink{min-height:46px}
+.atlaslink{background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--mute);
+  font-family:inherit;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;
+  transition:color .2s}
+.atlaslink:active{transform:scale(.985)}
+@media (max-height:700px){
+  .home-foot{padding-top:64px;gap:9px}
+  .lead{font-size:12.5px;line-height:1.45}
+}
 
 /* ============ JEU ============ */
 .wrap{width:100%;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
@@ -244,7 +295,70 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 
 /* écrans courts */
 .recap .recap-head{border-bottom:1px solid var(--line);padding:2px 0 6px}
-.recap .recap-head .r-ans,.recap .recap-head .r-v{font-size:10px;letter-spacing:.16em;color:var(--mute);opacity:.8}
+.recap .recap-head .r-ans,.recap .recap-head .r-v{font-size:11px;letter-spacing:.16em;color:var(--mute);opacity:.8}
+
+/* ---- contre-la-montre ---- */
+.name.flash-ok{color:var(--good)}
+.name.flash-no{color:var(--bad)}
+.timerbar.global i{transition:none}
+
+/* ---- calendrier du défi ---- */
+.dailycal{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 0}
+.dailycal[hidden]{display:none}
+.dailycal span{width:23px;height:23px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;
+  font-size:11px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
+.dailycal span.ok{background:rgba(123,228,149,.14);border-color:rgba(123,228,149,.45);color:var(--good)}
+.dailycal span.no{background:rgba(255,107,74,.12);border-color:rgba(255,107,74,.4);color:var(--bad)}
+.dailycal span.today{outline:1px solid rgba(243,235,224,.7);outline-offset:1px}
+
+/* ---- atlas : dossier classifié ---- */
+.atlas{min-height:100vh;min-height:100dvh;overflow-y:auto;
+  padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 26px)}
+.atlasbox{width:100%;max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.atlas-back{color:rgba(243,235,224,.55);align-self:flex-start;padding:6px 0;letter-spacing:.14em}
+.atlas-back:hover{color:var(--bone)}
+.atlas-sheet{position:relative;background:#EFE6D8;color:#161110;border-radius:14px;
+  padding:20px 18px 24px;overflow:hidden;
+  box-shadow:0 34px 70px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.5)}
+.atlas-sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.45;
+  background-image:repeating-linear-gradient(0deg,rgba(21,17,16,.045) 0 1px,transparent 1px 4px)}
+.atlas-top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.atlas-h{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:54px;line-height:.86;margin:0;color:#161110}
+.atlas-meter{font-size:11px;line-height:1.6;letter-spacing:.12em;text-transform:uppercase;color:#6A5D50;
+  text-align:right;font-variant-numeric:tabular-nums}
+.atlas-meter b{color:#161110;font-size:15px;font-weight:700}
+.atlas-tabs{position:relative;display:flex;gap:8px;margin-top:14px}
+.atlas-tab{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  border:1px solid rgba(21,17,16,.3);background:transparent;color:#161110;border-radius:8px;
+  padding:9px 11px;font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;transition:background .18s,color .18s}
+.atlas-tab .tab-n{font-weight:600;letter-spacing:.03em;color:#6A5D50;font-variant-numeric:tabular-nums;white-space:nowrap}
+.atlas-tab[aria-selected="true"]{background:#161110;border-color:#161110;color:#F3EBE0}
+.atlas-tab[aria-selected="true"] .tab-n{color:rgba(243,235,224,.7)}
+.atlas-legend{position:relative;margin:12px 0 0;font-size:11.5px;line-height:1.5;color:#5B4F44;max-width:64ch}
+.atlas-empty{position:relative;margin:10px 0 0;font-size:12px;line-height:1.45;color:#161110;font-weight:600;max-width:56ch}
+.atlas-empty[hidden]{display:none}
+.atlas-grid{position:relative;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px 14px;
+  grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-grid[data-side="ikea"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-grid li{min-width:0;padding:6px 0 5px;border-bottom:1px solid rgba(21,17,16,.16);
+  display:flex;flex-direction:column;gap:2px;justify-content:center}
+.atlas-grid li.revealed .a-name{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#161110;
+  line-height:1.2;overflow-wrap:anywhere}
+.atlas-grid li.revealed .a-sub{font-size:11px;line-height:1.25;color:#6A5D50;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.atlas-grid li.revealed.good .a-name{color:#1E5B33}
+.atlas-grid li.revealed.good .a-sub{color:#2F7A48}
+.atlas-grid li.redacted{padding:10px 0 9px;gap:5px}
+.redact-bar{display:block;height:10px;width:var(--w,62%);border-radius:1px;background:#161110;opacity:.9}
+.redact-bar.small{height:7px;opacity:.5}
+.atlas-stamp{position:absolute;left:50%;top:58%;z-index:2;transform:translate(-50%,-50%) rotate(-7deg);
+  border:3px solid rgba(21,17,16,.55);border-radius:3px;padding:5px 12px;color:rgba(21,17,16,.55);
+  font-size:15px;font-weight:900;letter-spacing:.26em;text-transform:uppercase;white-space:nowrap;
+  pointer-events:none;background:rgba(239,230,216,.35)}
+.atlas-stamp[hidden]{display:none}
+.atlas-more{position:relative;margin:12px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6A5D50}
+.atlas-more[hidden]{display:none}
 
 @media (max-height:720px){
   .reveal-name{font-size:clamp(28px,8vh,52px);margin:8px 0 6px}
@@ -289,6 +403,15 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   .lead{font-size:15px;max-width:none;text-wrap:pretty}
   .cta{min-height:56px;font-size:12.5px}
   .cta:hover{opacity:.92}
+  .atlaslink:hover,.daily:hover{border-color:rgba(243,235,224,.5);color:var(--bone)}
+
+  /* ---- atlas ---- */
+  .atlas-h{font-size:78px}
+  .atlas-sheet{padding:28px 30px 34px}
+  .atlas-grid[data-side="africa"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .atlas-grid[data-side="ikea"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .atlas-tab{padding:11px 14px}
+  .atlas-back{margin-left:2px}
 
   /* ---- révélation ---- */
   .reveal{max-width:1040px}
@@ -301,7 +424,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   .next{max-width:560px;align-self:center;min-height:58px}
 
   /* ---- résultat : score à gauche, récap à droite ---- */
-  .result{max-width:none;grid-template-columns:minmax(320px, 400px) 1fr;grid-template-rows:auto auto auto auto;
+  .result{max-width:none;grid-template-columns:minmax(320px, 400px) 1fr;grid-template-rows:auto auto auto auto auto;
     column-gap:56px;align-content:center;
     padding:calc(env(safe-area-inset-top) + 40px) max(32px, calc((100% - 1120px) / 2))
             calc(env(safe-area-inset-bottom) + 40px)}
@@ -309,10 +432,11 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   .result h2{grid-column:1;grid-row:1;font-size:150px}
   .result h2 small{font-size:15px}
   .result-line{grid-column:1;grid-row:2;font-size:14px;margin-top:14px}
-  .recap{grid-column:2;grid-row:1 / span 4;margin:0;border-top:0;max-height:60vh;align-self:start}
+  .dailycal{grid-column:1;grid-row:3;margin-top:16px}
+  .recap{grid-column:2;grid-row:1 / span 5;margin:0;border-top:0;max-height:60vh;align-self:start}
   .recap li{font-size:14px;padding:11px 0}
-  .result-actions{grid-column:1;grid-row:3;align-self:start;margin-top:26px;padding-right:24px}
-  .best{grid-column:1;grid-row:4;align-self:start;text-align:left;margin-top:14px}
+  .result-actions{grid-column:1;grid-row:4;align-self:start;margin-top:26px;padding-right:24px}
+  .best{grid-column:1;grid-row:5;align-self:start;text-align:left;margin-top:14px}
 
   /* ---- duel ---- */
   .duelbox{max-width:620px}
@@ -357,9 +481,26 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   <div class="seam"><span data-i18n="or">ou</span></div>
   <div class="home-foot">
     <p class="lead" data-i18n-html="lead">Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.</p>
-    <button class="cta" id="play" data-i18n="play">Partie rapide · 10 manches</button>
-    <button class="cta cta-ghost" id="endless" data-i18n="endless">Mode infini · sans filet</button>
-    <button class="cta cta-ghost" id="duelBtn" data-i18n="duel">Duel en ligne · à deux</button>
+    <div class="modepick" id="modePick">
+      <button class="modebtn" id="modeBtn" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <span class="mb-kicker" data-i18n="modeLabel">Mode de jeu</span>
+        <span class="mb-value" id="modeValue">Partie rapide</span>
+        <span class="mb-arrow" aria-hidden="true"></span>
+      </button>
+      <div class="modemenu" id="modeMenu" role="listbox" aria-label="Mode de jeu" hidden></div>
+    </div>
+    <button class="cta" id="play">Jouer</button>
+    <button class="cta cta-ghost daily" id="dailyBtn">
+      <span class="d-left">
+        <span class="d-name" data-i18n="daily">Défi du jour</span>
+        <span class="d-sub" id="dailySub" data-i18n="dailySub">même tirage pour tout le monde</span>
+      </span>
+      <span class="d-badge" id="dailyBadge"></span>
+    </button>
+    <div class="homelinks">
+      <button class="cta cta-ghost" id="duelBtn" data-i18n="duel">Duel 1v1</button>
+      <button class="atlaslink" id="atlasBtn" data-i18n="atlas">Atlas</button>
+    </div>
     <div class="foot-meta">
       <span><b id="deckCount">0</b> <span data-i18n="namesLabel">noms réels</span></span>
       <span id="homeBest">—</span>
@@ -429,6 +570,32 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   </div>
 </section>
 
+<!-- ================= ATLAS ================= -->
+<section class="screen atlas" id="atlas">
+  <div class="atlasbox">
+    <button class="linkbtn atlas-back" id="atlasBack" data-i18n="home">Retour à l'accueil</button>
+    <div class="atlas-sheet">
+      <div class="atlas-top">
+        <h2 class="atlas-h" id="atlasH">Atlas</h2>
+        <div class="atlas-meter" id="atlasMeter"></div>
+      </div>
+      <div class="atlas-tabs" role="tablist" aria-label="Atlas">
+        <button class="atlas-tab" id="tabIkea" role="tab" aria-selected="true">
+          <span data-i18n="atlasTabIkea">IKEA</span><span class="tab-n">0/360</span>
+        </button>
+        <button class="atlas-tab" id="tabAfr" role="tab" aria-selected="false">
+          <span data-i18n="atlasTabAfr">Afrique</span><span class="tab-n">0/52</span>
+        </button>
+      </div>
+      <p class="atlas-legend" id="atlasLegend"></p>
+      <p class="atlas-empty" id="atlasEmpty" hidden></p>
+      <div class="atlas-stamp" id="atlasStamp" hidden data-i18n="atlasStamp">CLASSIFIÉ</div>
+      <ul class="atlas-grid" id="atlasGrid" data-side="ikea"></ul>
+      <p class="atlas-more" id="atlasMore" hidden></p>
+    </div>
+  </div>
+</section>
+
 <!-- ================= REVELATION ================= -->
 <div class="flood" id="flood" aria-live="polite">
   <div class="reveal">
@@ -452,9 +619,11 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 <div class="result" id="result">
   <h2><span id="finalScore">0</span><small id="finalUnit">sur 10</small></h2>
   <p class="result-line" id="finalLine">—</p>
+  <p class="dailycal" id="dailyCal" hidden></p>
   <ul class="recap" id="recap"></ul>
   <div class="result-actions">
     <button class="replay" id="replay">Rejouer</button>
+    <button class="ghost" id="shareBtn" data-i18n="share">Partager</button>
     <button class="ghost" id="toHome" data-i18n="home">Retour à l'accueil</button>
     <p class="best" id="best"></p>
   </div>
@@ -486,8 +655,29 @@ const STR = {
   fr: {
     tagline: "un nom, deux mondes", or: "ou",
     lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.",
-    play: "Partie rapide · 10 manches", endless: "Mode infini · sans filet", duel: "Duel en ligne · à deux",
+    play: "Jouer", modeLabel: "Mode de jeu",
+    mClassic: "Partie rapide", mClassicSub: "10 cartes calibrées",
+    mRandom: "Aléatoire", mRandomSub: "10 cartes au hasard",
+    mTraps: "Pièges", mTrapsSub: "10 faux-amis",
+    mTimed: "Contre-la-montre", mTimedSub: "60 secondes",
+    mEndless: "Infini", mEndlessSub: "sans filet",
+    daily: "Défi du jour", dailySub: "même tirage pour tout le monde",
+    dailySubDone: "déjà joué aujourd'hui", dailyToday: "à jouer", dailyDone: "joué",
+    dailyStreak: "série {k}", dailyStreakLbl: "Série de jours : {k}", dailyLine: "Défi du {d}",
+    atlas: "Atlas",
+    atlasTabIkea: "IKEA", atlasTabAfr: "Afrique", atlasTotal: "découvertes",
+    atlasLegend: "Chaque nom croisé dans une partie se révèle ici. Les barres noires sont des entrées pas encore rencontrées.",
+    atlasEmptyIkea: "Aucun produit du catalogue découvert. Les {n} entrées restent classifiées.",
+    atlasEmptyAfr: "Aucun pays découvert. Les {n} entrées restent classifiées.",
+    atlasMore: "{n} autres entrées classifiées.", atlasStamp: "CLASSIFIÉ",
+    atlasCaps: "capitales {c}/{n}",
+    share: "Partager", shareCopied: "Copié", shareFail: "Copie impossible",
+    timedUnit: "justes", timedUnit1: "juste", timedLine: "{ok} juste{s1} · {no} raté{s2}",
+    timedBest: "Record : {s} juste{s}",
+    seconds: "sec", correct: "justes", round: "N°",
+    duel: "Duel 1v1",
     namesLabel: "noms réels", bestNone: "record —", bestRun: "record {s}/10", bestStreak: "série {k}",
+    bestTimedShort: "record {s} justes",
     ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Afrique", ansAfrSub: "toponyme africain",
     hint: "Un des deux camps n'invente rien. Devine lequel.", quit: "Quitter la série",
     streak: "série", record: "record", you: "toi", them: "lui", starting: "ça commence",
@@ -520,8 +710,29 @@ const STR = {
   en: {
     tagline: "one name, two worlds", or: "or",
     lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>an African town</b>. Both exist for real, that's the whole problem.",
-    play: "Quick round · 10 cards", endless: "Endless mode · no safety net", duel: "Online duel · 1v1",
+    play: "Play", modeLabel: "Game mode",
+    mClassic: "Quick round", mClassicSub: "10 tuned cards",
+    mRandom: "Random", mRandomSub: "10 random cards",
+    mTraps: "Traps", mTrapsSub: "10 near-identical names",
+    mTimed: "Time attack", mTimedSub: "60 seconds",
+    mEndless: "Endless", mEndlessSub: "no safety net",
+    daily: "Daily challenge", dailySub: "same draw for everyone",
+    dailySubDone: "already played today", dailyToday: "to play", dailyDone: "played",
+    dailyStreak: "streak {k}", dailyStreakLbl: "Day streak: {k}", dailyLine: "Daily challenge · {d}",
+    atlas: "Atlas",
+    atlasTabIkea: "IKEA", atlasTabAfr: "Africa", atlasTotal: "discovered",
+    atlasLegend: "Every name met in a game is revealed here. Black bars are entries you have not met yet.",
+    atlasEmptyIkea: "No catalogue product discovered yet. All {n} entries remain classified.",
+    atlasEmptyAfr: "No country discovered yet. All {n} entries remain classified.",
+    atlasMore: "{n} more classified entries.", atlasStamp: "CLASSIFIED",
+    atlasCaps: "capitals {c}/{n}",
+    share: "Share", shareCopied: "Copied", shareFail: "Copy failed",
+    timedUnit: "right", timedUnit1: "right", timedLine: "{ok} right · {no} wrong",
+    timedBest: "Best: {s} right",
+    seconds: "sec", correct: "right", round: "No.",
+    duel: "Duel 1v1",
     namesLabel: "real names", bestNone: "best —", bestRun: "best {s}/10", bestStreak: "streak {k}",
+    bestTimedShort: "best {s} right",
     ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Africa", ansAfrSub: "African place name",
     hint: "One side is a real name. Guess which.", quit: "End the streak",
     streak: "streak", record: "best", you: "you", them: "them", starting: "here we go",
@@ -553,8 +764,13 @@ const STR = {
   }
 };
 
-let LANG = 'fr';
-try { LANG = localStorage.getItem('koa.lang') === 'en' ? 'en' : 'fr' } catch (e) {}
+const PREFERRED_LANG = () => (String((navigator.languages && navigator.languages[0]) || navigator.language || 'en')
+  .toLowerCase().startsWith('fr') ? 'fr' : 'en');
+let LANG = PREFERRED_LANG();
+try {
+  const saved = localStorage.getItem('koa.lang');
+  if (saved === 'fr' || saved === 'en') LANG = saved;
+} catch (e) {}
 const t = (k, vars) => {
   let s = (STR[LANG] && STR[LANG][k]) || STR.fr[k] || k;
   if (vars) for (const v in vars) s = s.split('{' + v + '}').join(vars[v]);
@@ -567,20 +783,84 @@ const t = (k, vars) => {
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home', mode: 'classic' };
+const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home',
+  mode: 'classic', timeLeft: 60, timeEnd: 0, timer: null, nextTo: null };
+const MODES = ['classic', 'random', 'traps', 'timed', 'endless'];
+const MODE_SUFFIX = { classic: 'Classic', random: 'Random', traps: 'Traps', timed: 'Timed', endless: 'Endless' };
 const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v } catch (e) { return d } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
 };
 
+function modeName(m) { return t('m' + MODE_SUFFIX[m]) }
+function modeSub(m) { return t('m' + MODE_SUFFIX[m] + 'Sub') }
+
+let pickedMode = 'classic';
+
+function buildModeMenu() {
+  const menu = $('#modeMenu');
+  if (!menu) return;
+  const saved = store.get('koa.mode', 'classic');
+  pickedMode = MODES.includes(saved) ? saved : 'classic';
+  menu.setAttribute('aria-label', t('modeLabel'));
+  menu.innerHTML = MODES.map(m => `<button type="button" class="modeopt" role="option" data-mode="${m}" aria-selected="${m === pickedMode}">
+    <span class="mo-name">${modeName(m)}</span><span class="mo-sub">${modeSub(m)}</span>
+  </button>`).join('');
+  $$('.modeopt').forEach(b => b.addEventListener('click', () => {
+    selectMode(b.dataset.mode); closeModeMenu(); $('#modeBtn').focus();
+  }));
+  paintMode();
+}
+
+function paintMode() {
+  if ($('#modeValue')) $('#modeValue').textContent = modeName(pickedMode);
+  $$('.modeopt').forEach(b => b.setAttribute('aria-selected', String(b.dataset.mode === pickedMode)));
+  if ($('#play')) $('#play').textContent = t('play') + ' · ' + modeName(pickedMode);
+}
+
+function selectMode(m) {
+  if (!MODES.includes(m)) return;
+  pickedMode = m;
+  store.set('koa.mode', m);
+  paintMode();
+}
+
+function openModeMenu() {
+  const menu = $('#modeMenu');
+  if (!menu) return;
+  menu.hidden = false;
+  $('#modeBtn').setAttribute('aria-expanded', 'true');
+  const sel = menu.querySelector('.modeopt[aria-selected="true"]');
+  if (sel) sel.focus();
+}
+
+function closeModeMenu() {
+  const menu = $('#modeMenu');
+  if (!menu) return;
+  menu.hidden = true;
+  $('#modeBtn').setAttribute('aria-expanded', 'false');
+}
+
+function toggleModeMenu() {
+  const menu = $('#modeMenu');
+  if (menu) menu.hidden ? openModeMenu() : closeModeMenu();
+}
+
 function homeBestLabel() {
   if (!$('#homeBest')) return;
   const best = store.get('koa.best', { score: 0, streak: 0 });
   const es = store.get('koa.bestEndless', { streak: 0 }).streak;
+  const ts = store.get('koa.bestTimed', { score: 0 }).score;
   const bits = [];
   if (best.score) bits.push(t('bestRun', { s: best.score }));
   if (es) bits.push(t('bestStreak', { k: es }));
+  if (ts) bits.push(t('bestTimedShort', { s: ts }));
   $('#homeBest').textContent = bits.length ? bits.join(' · ') : t('bestNone');
+  const d = dailyState(), today = dailyToday();
+  if ($('#dailyBadge')) $('#dailyBadge').textContent = today ? t('dailyDone')
+    : (d.streak ? t('dailyStreak', { k: d.streak }) : t('dailyToday'));
+  if ($('#dailyBtn')) $('#dailyBtn').classList.toggle('today', !!today);
+  if ($('#dailySub')) $('#dailySub').textContent = today ? t('dailySubDone') : t('dailySub');
 }
 
 function applyLang() {
@@ -591,6 +871,8 @@ function applyLang() {
   $$('.langsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   if ($('#ansIkea')) $('#ansIkea').textContent = t('ansIkea');
   if ($('#ansAfr')) $('#ansAfr').textContent = t('ansAfr');
+  buildModeMenu();
+  if ($('#atlasMeter') && $('#atlasMeter').textContent.trim()) renderAtlas();
   if (app.deck.length) homeBestLabel();
 }
 
@@ -620,39 +902,203 @@ function fitHomeWords() {
 }
 
 /* ---------------- tirages ---------------- */
-function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
+function shuffle(a, rnd = Math.random) { for (let i = a.length - 1; i > 0; i--) { const j = rnd() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]] } return a }
 const normName = s => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toUpperCase();
 
-function mixedSides(n) {
+function mixedSides(n, rnd = Math.random) {
   const W = { 3: 1, 4: 3, 5: 4, 6: 3, 7: 1 };
-  let k = 5, pick = Math.random() * 12;
+  let k = 5, pick = rnd() * 12;
   for (const [v, w] of Object.entries(W)) { pick -= w; if (pick <= 0) { k = Number(v); break } }
   const out = [], left = { ikea: k, africa: n - k };
   for (let i = 0; i < n; i++) {
     const ok = s => left[s] > 0 && !(out.length >= 2 && out[i - 1] === s && out[i - 2] === s);
     let opts = ['ikea', 'africa'].filter(ok);
     if (!opts.length) opts = ['ikea', 'africa'].filter(s => left[s] > 0);
-    const s2 = opts[Math.random() * opts.length | 0];
+    const s2 = opts[rnd() * opts.length | 0];
     out.push(s2); left[s2]--;
   }
   return out;
 }
 
-function buildRun(deck) {
-  const plan = [1, 1, ...shuffle([2, 2, 2, 2, 3, 3, 3, 3])];
-  const sides = mixedSides(10);
+function buildRun(deck, mode = 'classic', rnd = Math.random) {
+  const used = new Set(), out = [];
+  const free = x => !used.has(normName(x.n));
+  const keep = x => { used.add(normName(x.n)); out.push(x) };
+
+  if (mode === 'random') {                        // tirage intégral, aucune mise en scène
+    for (const it of shuffle(deck.slice(), rnd)) { if (out.length === 10) break; if (free(it)) keep(it) }
+    return out;
+  }
+
+  if (mode === 'traps') {                         // que des faux-amis (d = 3)
+    const traps = deck.filter(x => x.d === 3);
+    mixedSides(10, rnd).forEach(side => {
+      const p = shuffle(traps.filter(x => x.a === side), rnd).find(free)
+        || shuffle(deck.filter(x => x.a === side), rnd).find(free);
+      if (p) keep(p);
+    });
+    return out;
+  }
+
+  // rapide + défi du jour : deux faciles pour ouvrir, puis moyens et pièges
+  const plan = [1, 1, ...shuffle([2, 2, 2, 2, 3, 3, 3, 3], rnd)];
+  const sides = mixedSides(10, rnd);
   const pool = { ikea: {}, africa: {} };
   for (const it of deck) { const cell = pool[it.a][it.d] || (pool[it.a][it.d] = []); cell.push(it) }
-  for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d]);
-  const used = new Set(); const out = [];
-  const free = x => !used.has(normName(x.n));
+  for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d], rnd);
   plan.forEach((d, k) => {
     const side = sides[k];
     let p = (pool[side][d] || []).find(free);
     if (!p) { for (const alt of [d + 1, d - 1, 2, 1, 3]) { p = (pool[side][alt] || []).find(free); if (p) break } }
-    if (p) { used.add(normName(p.n)); out.push(p) }
+    if (p) keep(p);
   });
   return out;
+}
+
+/* ---------------- tirage déterministe (défi du jour) ---------------- */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function hash32(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+function dayKey(d = new Date()) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0') }
+function dailyRun() { return buildRun(app.deck, 'classic', mulberry32(hash32('koa-daily-' + dayKey()))) }
+
+function dailyState() {
+  const d = store.get('koa.daily', {});
+  d.days = d.days || {};
+  return d;
+}
+function dailyToday() { return dailyState().days[dayKey()] || null }
+
+function recordDaily(score, log) {
+  const d = dailyState(), today = dayKey(), y = new Date();
+  y.setDate(y.getDate() - 1);
+  if (d.days[today]) return d;
+  d.streak = d.days[dayKey(y)] ? (d.streak || 0) + 1 : 1;
+  d.best = Math.max(d.best || 0, d.streak);
+  d.days[today] = { score, log: log.filter(Boolean).map(r => ({ n: r.n, a: r.a, ok: r.ok })) };
+  store.set('koa.daily', d);
+  return d;
+}
+
+function dailyCalendar() {
+  const d = dailyState(), now = new Date(), out = [];
+  for (let i = 13; i >= 0; i--) {
+    const day = new Date(now); day.setDate(now.getDate() - i);
+    const r = d.days[dayKey(day)];
+    const cls = r ? (r.score >= 7 ? 'ok' : r.score >= 4 ? '' : 'no') : '';
+    out.push(`<span class="${cls}${i === 0 ? ' today' : ''}" title="${dayKey(day)}">${r ? r.score : '·'}</span>`);
+  }
+  return out.join('');
+}
+
+/* ---------------- atlas des pays ---------------- */
+let atlasTab = 'ikea';
+
+function atlasState() {
+  const s = store.get('koa.atlas', {});
+  s.seen = s.seen || {}; s.good = s.good || {};
+  s.seenIkea = s.seenIkea || {}; s.goodIkea = s.goodIkea || {};
+  s.capsSeen = s.capsSeen || {}; s.capsGood = s.capsGood || {};
+  return s;
+}
+
+function atlasHit(it, ok) {
+  const s = atlasState();
+  if (it.a === 'ikea') {
+    s.seenIkea[it.n] = (s.seenIkea[it.n] || 0) + 1;
+    if (ok) s.goodIkea[it.n] = (s.goodIkea[it.n] || 0) + 1;
+  } else {
+    s.seen[it.ce] = (s.seen[it.ce] || 0) + 1;
+    if (ok) s.good[it.ce] = (s.good[it.ce] || 0) + 1;
+    if (it.cap) { s.capsSeen[it.ce] = 1; if (ok) s.capsGood[it.ce] = 1 }
+  }
+  store.set('koa.atlas', s);
+}
+
+function redactedTile(seed, small) {
+  const w = k => 42 + (hash32(seed + k) % 48);
+  return `<li class="redacted"><span class="redact-bar" style="--w:${w('a')}%"></span>` +
+    (small ? `<span class="redact-bar small" style="--w:${w('b')}%"></span>` : '') + '</li>';
+}
+
+function renderAtlas() {
+  const s = atlasState();
+  const afr = app.deck.filter(x => x.a === 'africa');
+  const ike = app.deck.filter(x => x.a === 'ikea');
+  const nameOf = {};
+  for (const x of afr) nameOf[x.ce] = LANG === 'fr' ? x.cf : x.ce;
+  const countries = [...new Set(afr.map(x => x.ce))]
+    .sort((a, b) => (nameOf[a] || a).localeCompare(nameOf[b] || b, LANG));
+  const capTotal = new Set(afr.filter(x => x.cap).map(x => x.ce)).size;
+  const ikeNames = new Set(ike.map(x => x.n));
+  const countrySet = new Set(countries);
+  const seenI = Object.keys(s.seenIkea).filter(n => ikeNames.has(n)).length;
+  const seenA = Object.keys(s.seen).filter(c => countrySet.has(c)).length;
+  const grid = $('#atlasGrid');
+
+  $('#atlasH').textContent = t('atlas');
+  $('#atlasBack').textContent = t('home');
+  $('#atlasMeter').innerHTML = `<b>${seenI + seenA}</b> / ${ike.length + countries.length} ${t('atlasTotal')}` +
+    (capTotal ? `<br>${t('atlasCaps', { c: Object.keys(s.capsGood).length, n: capTotal })}` : '');
+  $('#tabIkea').innerHTML = `<span>${t('atlasTabIkea')}</span><span class="tab-n">${seenI}/${ike.length}</span>`;
+  $('#tabAfr').innerHTML = `<span>${t('atlasTabAfr')}</span><span class="tab-n">${seenA}/${countries.length}</span>`;
+  $('#tabIkea').setAttribute('aria-selected', String(atlasTab === 'ikea'));
+  $('#tabAfr').setAttribute('aria-selected', String(atlasTab === 'africa'));
+  $('#atlasLegend').textContent = t('atlasLegend');
+  grid.dataset.side = atlasTab;
+
+  const empty = atlasTab === 'ikea' ? seenI === 0 : seenA === 0;
+  $('#atlasStamp').hidden = !empty;
+  $('#atlasEmpty').hidden = !empty;
+  $('#atlasMore').hidden = true;
+
+  if (atlasTab === 'ikea') {
+    const rows = ike.slice().sort((a, b) => a.n.localeCompare(b.n, LANG));
+    if (empty) {
+      $('#atlasEmpty').textContent = t('atlasEmptyIkea', { n: ike.length });
+      grid.innerHTML = rows.slice(0, 24).map(x => redactedTile(x.n, true)).join('');
+      if (ike.length > 24) {
+        $('#atlasMore').textContent = t('atlasMore', { n: ike.length - 24 });
+        $('#atlasMore').hidden = false;
+      }
+      return;
+    }
+    const revealed = rows.filter(it => s.seenIkea[it.n]);
+    const hidden = rows.filter(it => !s.seenIkea[it.n]);
+    grid.innerHTML = revealed.map(it => {
+      const n = s.seenIkea[it.n] || 0, g = s.goodIkea[it.n] || 0;
+      return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${it.n}</span>` +
+        `<span class="a-sub">${typeOf(it)}${n > 1 ? ' · ' + g + '/' + n : ''}</span></li>`;
+    }).join('') + hidden.slice(0, 60).map(it => redactedTile(it.n, true)).join('');
+    if (hidden.length > 60) {
+      $('#atlasMore').textContent = t('atlasMore', { n: hidden.length - 60 });
+      $('#atlasMore').hidden = false;
+    }
+    return;
+  }
+
+  if (empty) {
+    $('#atlasEmpty').textContent = t('atlasEmptyAfr', { n: countries.length });
+    grid.innerHTML = countries.slice(0, 18).map(c => redactedTile(c, false)).join('');
+    if (countries.length > 18) {
+      $('#atlasMore').textContent = t('atlasMore', { n: countries.length - 18 });
+      $('#atlasMore').hidden = false;
+    }
+    return;
+  }
+  const revealed = countries.filter(c => s.seen[c]);
+  const hidden = countries.filter(c => !s.seen[c]);
+  grid.innerHTML = revealed.map(c => {
+    const n = s.seen[c] || 0, g = s.good[c] || 0;
+    return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${nameOf[c] || c}</span>` +
+      `<span class="a-sub">${g}/${n}</span></li>`;
+  }).join('') + hidden.map(c => redactedTile(c, false)).join('');
 }
 
 function endlessItem() {
@@ -703,7 +1149,7 @@ function hideFloodNow() {
 }
 
 function renderTicks() {
-  if (app.mode === 'endless') { $('#ticks').innerHTML = ''; return }
+  if (app.mode === 'endless' || app.mode === 'timed') { $('#ticks').innerHTML = ''; return }
   $('#ticks').innerHTML = app.run.map((_, k) => {
     const r = app.log[k];
     return `<span class="${r ? (r.ok ? 'ok' : 'no') : ''}"></span>`;
@@ -716,10 +1162,16 @@ function preload(k) {
 }
 
 function paintTally() {
-  $('#score').textContent = app.mode === 'endless' ? app.streak : app.score;
-  $('#streak').textContent = app.mode === 'endless'
-    ? store.get('koa.bestEndless', { streak: 0 }).streak
-    : app.streak;
+  if (app.mode === 'endless') {
+    $('#score').textContent = app.streak;
+    $('#streak').textContent = store.get('koa.bestEndless', { streak: 0 }).streak;
+  } else if (app.mode === 'timed') {
+    $('#score').textContent = app.score;
+    $('#streak').textContent = Math.ceil(app.timeLeft);
+  } else {
+    $('#score').textContent = app.score;
+    $('#streak').textContent = app.streak;
+  }
 }
 
 function showRound() {
@@ -729,9 +1181,11 @@ function showRound() {
   app.state = 'play';
   $('#idx').textContent = app.mode === 'endless'
     ? t('streak') + ' ' + app.streak
+    : app.mode === 'timed' ? t('round') + ' ' + (app.i + 1)
     : String(app.i + 1).padStart(2, '0') + ' / ' + app.run.length;
   const n = $('#name');
-  n.classList.remove('out');
+  n.classList.remove('out', 'flash-ok', 'flash-no');
+  if (app.mode === 'timed') $('#hint').style.display = 'none';
   fitName(n, it.n);
   n.classList.remove('in'); void n.offsetWidth; n.classList.add('in');
   paintTally();
@@ -751,8 +1205,9 @@ function revealShot(it) {
 
 function answer(choice) {
   if (app.state !== 'play') return;
-  app.state = 'reveal';
   const it = app.run[app.i];
+  if (!it) return;
+  app.state = 'reveal';
   const ok = choice === it.a;
   if (ok) {
     app.score++; app.streak++; app.bestStreak = Math.max(app.bestStreak, app.streak);
@@ -762,11 +1217,14 @@ function answer(choice) {
     }
   } else app.streak = 0;
   app.log[app.i] = { n: it.n, a: it.a, ok };
+  atlasHit(it, ok);
   if (navigator.vibrate) navigator.vibrate(ok ? 14 : [10, 45, 10]);
   paintTally();
-  $('#name').classList.add('out');
   $$('.ans').forEach(b => b.disabled = true);
 
+  if (app.mode === 'timed') return timedAnswer(it, ok); // pas de panneau : on enchaîne
+
+  $('#name').classList.add('out');
   const f = $('#flood');
   f.dataset.world = it.a;
   f.classList.remove('closing');
@@ -777,6 +1235,7 @@ function answer(choice) {
   $('#rtype').textContent = typeOf(it);
   $('#rfact').textContent = factOf(it);
   $('#rnote').textContent = noteOf(it);
+  $('#fidx').textContent = app.mode === 'endless' ? '' : (app.i + 1) + ' / ' + app.run.length;
   revealShot(it);
   $('#next').textContent = app.mode === 'endless'
     ? t('keep')
@@ -787,8 +1246,20 @@ function answer(choice) {
   renderTicks();
 }
 
+function timedAnswer(it, ok) {
+  const n = $('#name');
+  n.classList.add(ok ? 'flash-ok' : 'flash-no');
+  $('#hint').textContent = typeOf(it);
+  $('#hint').style.display = 'block';
+  app.nextTo = setTimeout(() => {
+    n.classList.remove('flash-ok', 'flash-no');
+    if (app.state === 'result') return;
+    app.i++; app.state = 'play'; showRound();
+  }, 620);
+}
+
 function nextRound() {
-  if (app.state !== 'reveal') return;
+  if (app.state !== 'reveal' || app.mode === 'timed') return;
   app.state = 'closing';
   const f = $('#flood');
   f.classList.remove('open');
@@ -796,10 +1267,48 @@ function nextRound() {
   setTimeout(() => { f.classList.remove('closing'); app.i++; showRound() }, 420);
 }
 
+function recapRows() {
+  const upto = Math.min(app.run.length, app.i + 1);
+  for (let k = 0; k < upto; k++) {
+    const it = app.run[k], r = app.log[k];
+    if (!it || !r) continue;
+    $('#recap').insertAdjacentHTML('beforeend',
+      `<li><span class="r-name">${it.n.toUpperCase()}</span>
+       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
+       <span class="r-v ${r.ok ? 'ok' : 'no'}">${r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
+  }
+}
+
 function finish() {
+  clearInterval(app.timer); clearTimeout(app.nextTo);
+  app.timer = null; app.nextTo = null;
   app.state = 'result';
   $('#recap').innerHTML = '';
-  if (app.mode === 'endless') {
+  $('#name').classList.remove('flash-ok', 'flash-no');
+  $('#timerbar').classList.remove('on', 'global');
+  $('#dailyCal').hidden = true;
+  $('#replay').style.display = '';
+  $('#shareBtn').style.display = '';
+  const mode = app.mode;
+
+  if (mode === 'timed') {
+    const best = store.get('koa.bestTimed', { score: 0 });
+    const record = Math.max(best.score, app.score);
+    store.set('koa.bestTimed', { score: record });
+    $('#finalScore').textContent = app.score;
+    $('#finalUnit').textContent = app.score === 1 ? t('timedUnit1') : t('timedUnit');
+    const wrong = app.log.filter(r => r && !r.ok).length;
+    $('#finalLine').textContent = t('timedLine', {
+      ok: app.score, no: wrong, s1: app.score > 1 ? 's' : '', s2: wrong > 1 ? 's' : '',
+    });
+    $('#best').textContent = t('timedBest', { s: record, s: record > 1 ? 's' : '' });
+    $('#replay').textContent = t('replay');
+    recapRows();
+    $('#result').classList.add('show');
+    return;
+  }
+
+  if (mode === 'endless') {
     const got = Math.max(app.bestStreak, app.streak);
     const best = store.get('koa.bestEndless', { streak: 0 });
     const record = Math.max(best.streak, got);
@@ -808,25 +1317,12 @@ function finish() {
     $('#finalUnit').textContent = t('inRow');
     $('#finalLine').textContent = got === 0 ? t('noStreak') : (record === got ? t('newRecord') : t('beatRecord', { k: record }));
     $('#best').textContent = t('bestStreakLbl', { k: record });
-    app.run.forEach((it, k) => {
-      if (!it) return;
-      const r = app.log[k];
-      $('#recap').insertAdjacentHTML('beforeend',
-        `<li><span class="r-name">${it.n.toUpperCase()}</span>
-         <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
-         <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
-    });
     $('#replay').textContent = t('newStreak');
+    recapRows();
     $('#result').classList.add('show');
     return;
   }
-  app.run.forEach((it, k) => {
-    const r = app.log[k];
-    $('#recap').insertAdjacentHTML('beforeend',
-      `<li><span class="r-name">${it.n.toUpperCase()}</span>
-       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
-       <span class="r-v ${r && r.ok ? 'ok' : 'no'}">${r && r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
-  });
+
   $('#finalScore').textContent = app.score;
   $('#finalUnit').textContent = t('of10');
   const missed = app.run.filter((_, k) => app.log[k] && !app.log[k].ok);
@@ -838,28 +1334,137 @@ function finish() {
     const n = missed.length - 2;
     $('#finalLine').textContent = t('trappedMore', { a: missed[0].n, b: missed[1].n, n, s: n > 1 ? 's' : '' });
   }
-  const best = store.get('koa.best', { score: 0, streak: 0 });
-  if (app.score > best.score) { best.score = app.score; store.set('koa.best', best) }
-  $('#best').textContent = t('recordLine', { s: best.score, k: store.get('koa.bestEndless', { streak: 0 }).streak });
+  recapRows();
+
+  if (mode === 'daily') {
+    const d = recordDaily(app.score, app.log);
+    $('#dailyCal').innerHTML = dailyCalendar();
+    $('#dailyCal').hidden = false;
+    $('#best').textContent = t('dailyStreakLbl', { k: d.streak });
+    $('#replay').style.display = 'none';
+  } else {
+    const key = mode === 'random' ? 'koa.bestRandom' : mode === 'traps' ? 'koa.bestTraps' : 'koa.best';
+    const best = store.get(key, { score: 0 });
+    if (app.score > best.score) { best.score = app.score; store.set(key, best) }
+    $('#best').textContent = t('recordLine', {
+      s: Math.max(best.score, app.score),
+      k: store.get('koa.bestEndless', { streak: 0 }).streak,
+    });
+  }
   $('#replay').textContent = t('replay');
   $('#result').classList.add('show');
 }
 
-function resetRun(mode) {
-  app.mode = mode;
+function missedLine(missed) {
+  if (!missed.length) return '—';
+  if (missed.length === 1) return t('trapped1', { a: missed[0].n });
+  if (missed.length === 2) return t('trapped', { a: missed[0].n, b: missed[1].n });
+  const n = missed.length - 2;
+  return t('trappedMore', { a: missed[0].n, b: missed[1].n, n, s: n > 1 ? 's' : '' });
+}
+
+function showDailyResult(entry) {
+  clearInterval(app.timer); clearTimeout(app.nextTo);
+  app.timer = null; app.nextTo = null;
+  app.mode = 'daily'; app.state = 'result';
+  hideFloodNow();
   $('#result').classList.remove('show');
   $('#recap').innerHTML = '';
+  $('#dailyCal').hidden = true;
+  app.score = entry.score;
+  app.log = (entry.log || []).map(r => ({ n: r.n, a: r.a, ok: r.ok }));
+  app.run = app.log.map(r => ({ n: r.n, a: r.a }));
+  app.i = app.run.length - 1;
+  $('#finalScore').textContent = entry.score;
+  $('#finalUnit').textContent = t('of10');
+  $('#finalLine').textContent = entry.score === 10 ? t('perfect')
+    : missedLine(app.log.filter(r => !r.ok));
+  recapRows();
+  const d = dailyState();
+  $('#dailyCal').innerHTML = dailyCalendar();
+  $('#dailyCal').hidden = false;
+  $('#best').textContent = t('dailyStreakLbl', { k: d.streak });
+  $('#replay').style.display = 'none';
+  $('#shareBtn').style.display = '';
+  $('#result').classList.add('show');
+}
+
+function shareResult() {
+  const d = new Date();
+  const date = d.toLocaleDateString(LANG === 'fr' ? 'fr-FR' : 'en-US', { day: 'numeric', month: 'short' });
+  let grid = '', line = '', head = '';
+  if (app.mode === 'duel') {
+    head = t('duel');
+    line = (duel.mine || 0) + ' – ' + (duel.theirs || 0);
+  } else if (app.mode === 'endless') {
+    head = t('mEndless');
+    line = Math.max(app.bestStreak, app.streak) + ' ' + t('inRow');
+  } else if (app.mode === 'timed') {
+    head = t('mTimed') + ' · ' + date;
+    grid = '🟩'.repeat(Math.min(app.score, 60));
+    line = app.score + ' ' + t('timedUnit');
+  } else {
+    const rows = app.log.filter(Boolean);
+    grid = rows.map(r => r.ok ? '🟩' : '🟥').join('');
+    line = app.score + '/10';
+    head = app.mode === 'daily' ? t('dailyLine', { d: date }) : modeName(app.mode) + ' · ' + date;
+  }
+  const url = 'https://3l0935.github.io/kallax-ou-koudougou/';
+  const text = `KALLAX ou KOUDOUGOU\n${head}\n${grid}${grid ? '\n' : ''}${line}\n${url}`;
+  const btn = $('#shareBtn');
+  const flash = txt => { const old = t('share'); btn.textContent = txt; setTimeout(() => { btn.textContent = old }, 1600) };
+  if (navigator.share) {
+    navigator.share({ title: 'KALLAX ou KOUDOUGOU', text, url }).catch(() => {});
+    return;
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => flash(t('shareCopied')))
+      .catch(() => flash(t('shareFail')));
+  } else flash(t('shareFail'));
+}
+
+function startTimed() {
+  app.timeLeft = 60; app.timeEnd = Date.now() + 60000;
+  const fill = $('#timerfill');
+  fill.style.transition = 'none'; fill.style.transform = 'scaleX(1)';
+  clearInterval(app.timer);
+  app.timer = setInterval(() => {
+    app.timeLeft = Math.max(0, (app.timeEnd - Date.now()) / 1000);
+    fill.style.transform = 'scaleX(' + (app.timeLeft / 60) + ')';
+    paintTally();
+    if (app.timeLeft <= 0) finish();
+  }, 100);
+}
+
+function resetRun(mode) {
+  clearInterval(app.timer); clearTimeout(app.nextTo);
+  app.timer = null; app.nextTo = null;
+  app.mode = mode;
+  app.state = 'play';
+  $('#result').classList.remove('show');
+  $('#recap').innerHTML = '';
+  $('#dailyCal').hidden = true;
+  $('#replay').style.display = '';
+  $('#shareBtn').style.display = '';
   $('#replay').textContent = mode === 'endless' ? t('newStreak') : t('replay');
   $('#finalUnit').textContent = mode === 'endless' ? t('inRow') : t('of10');
-  $('#scoreLabel').textContent = mode === 'endless' ? t('streak') : '/10';
-  $('#streakLabel').textContent = mode === 'endless' ? t('record') : t('streak');
-  $('#ticks').style.display = 'flex';
+  const ten = mode === 'classic' || mode === 'random' || mode === 'traps' || mode === 'daily';
+  $('#ticks').style.display = ten ? 'flex' : 'none';
   $('#quit').classList.toggle('on', mode === 'endless');
-  $('#hint').style.display = mode === 'endless' ? 'none' : 'block';
+  $('#hint').style.display = (mode === 'endless' || mode === 'timed') ? 'none' : 'block';
+  $('#hint').textContent = t('hint');
+  $('#scoreLabel').textContent = mode === 'endless' ? t('streak') : mode === 'timed' ? t('correct') : '/10';
+  $('#streakLabel').textContent = mode === 'endless' ? t('record') : mode === 'timed' ? t('seconds') : t('streak');
+  $('#timerbar').classList.toggle('on', mode === 'timed');
+  $('#timerbar').classList.toggle('global', mode === 'timed');
   hideFloodNow();
   show('game');
-  app.run = mode === 'endless' ? [] : buildRun(app.deck);
+  app.run = mode === 'endless' ? []
+    : mode === 'daily' ? dailyRun()
+    : mode === 'timed' ? shuffle(app.deck.slice())
+    : buildRun(app.deck, mode);
   app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
+  if (mode === 'timed') startTimed();
   paintTally();
   showRound();
 }
@@ -981,7 +1586,8 @@ function beginDuel(at) {
   paintDuelScore();
   const n = $('#name');
   n.classList.remove('out'); n.textContent = t('starting'); n.style.fontSize = '44px';
-  $('#timerbar').classList.remove('on');
+  $('#timerbar').classList.remove('on', 'global');
+  $('#dailyCal').hidden = true;
   setTimeout(() => showDuelRound(0), Math.max(0, at - Date.now()));
 }
 
@@ -1014,6 +1620,7 @@ function answerDuel(choice) {
   duel.mine += gain;
   duel.myPts[duel.i] = gain;
   duel.got[duel.i] = true;
+  atlasHit(it, ok);
   send({ t: 'ans', i: duel.i, ok, ms });
   paintDuelScore();
   $('#timerbar').classList.remove('on');
@@ -1092,6 +1699,8 @@ function showDuelEnd(mine, theirs) {
   });
   $('#best').textContent = t('duelTail');
   $('#replay').textContent = t('rematch');
+  $('#shareBtn').style.display = '';
+  $('#dailyCal').hidden = true;
   $('#result').classList.add('show');
 }
 
@@ -1112,10 +1721,36 @@ $$('.ans').forEach(b => b.addEventListener('click', () => app.mode === 'duel' ? 
 $('#next').addEventListener('click', () => { if (app.mode !== 'duel') nextRound() });
 $('#replay').addEventListener('click', () => {
   if (duel.ended) { duel.ended = false; duelAgain(); return }
+  if (app.mode === 'daily') return;
   resetRun(app.mode);
 });
-$('#play').addEventListener('click', () => resetRun('classic'));
-$('#endless').addEventListener('click', () => resetRun('endless'));
+$('#play').addEventListener('click', () => resetRun(MODES.includes(pickedMode) ? pickedMode : 'classic'));
+$('#modeBtn').addEventListener('click', toggleModeMenu);
+$('#modeBtn').addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModeMenu() }
+});
+$('#modeMenu').addEventListener('keydown', e => {
+  const opts = $$('.modeopt');
+  const i = opts.indexOf(document.activeElement);
+  if (e.key === 'ArrowDown') { e.preventDefault(); (opts[i + 1] || opts[0]).focus() }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); (opts[i - 1] || opts[opts.length - 1]).focus() }
+  else if (e.key === 'Escape') { e.preventDefault(); closeModeMenu(); $('#modeBtn').focus() }
+});
+document.addEventListener('click', e => {
+  if (!(e.target instanceof Element) || !e.target.closest('#modePick')) closeModeMenu();
+});
+$('#modePick').addEventListener('focusout', e => {
+  if (!(e.relatedTarget instanceof Node) || !$('#modePick').contains(e.relatedTarget)) closeModeMenu();
+});
+$('#dailyBtn').addEventListener('click', () => {
+  const today = dailyToday();
+  if (today) showDailyResult(today); else resetRun('daily');
+});
+$('#shareBtn').addEventListener('click', shareResult);
+$('#atlasBtn').addEventListener('click', () => { renderAtlas(); show('atlas') });
+$('#tabIkea').addEventListener('click', () => { atlasTab = 'ikea'; renderAtlas() });
+$('#tabAfr').addEventListener('click', () => { atlasTab = 'africa'; renderAtlas() });
+$('#atlasBack').addEventListener('click', () => { show('home'); homeBestLabel(); fitHomeWords() });
 $('#quit').addEventListener('click', () => {
   if (app.mode !== 'endless') return;
   $('#flood').classList.remove('open');
@@ -1188,6 +1823,12 @@ fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => 
   fitHomeWords();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHomeWords(); applyLang() });
 }).catch(err => { $('#name').textContent = 'deck introuvable'; console.error(err) });
+
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
 </script>
 </body>
 </html>

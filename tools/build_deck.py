@@ -27,8 +27,8 @@ with open(os.path.join(RAW, 'admin1.txt'), encoding='utf-8') as f:
 CC_FR = {
  'DZ': 'Algérie', 'AO': 'Angola', 'BJ': 'Bénin', 'BW': 'Botswana', 'BF': 'Burkina Faso',
  'BI': 'Burundi', 'CM': 'Cameroun', 'CF': 'République centrafricaine', 'TD': 'Tchad',
- 'KM': 'Comores', 'CG': 'Congo', 'CD': 'RD Congo', 'CI': "Côte d'Ivoire", 'DJ': 'Djibouti',
- 'EG': 'Égypte', 'GQ': 'Guinée équatoriale', 'ER': 'Érythrée', 'SZ': 'Eswatini',
+ 'KM': 'Comores', 'CV': 'Cap-Vert', 'CG': 'Congo', 'CD': 'RD Congo', 'CI': "Côte d'Ivoire",
+ 'DJ': 'Djibouti', 'EG': 'Égypte', 'GQ': 'Guinée équatoriale', 'ER': 'Érythrée', 'SZ': 'Eswatini',
  'ET': 'Éthiopie', 'GA': 'Gabon', 'GM': 'Gambie', 'GH': 'Ghana', 'GN': 'Guinée',
  'GW': 'Guinée-Bissau', 'KE': 'Kenya', 'LS': 'Lesotho', 'LR': 'Liberia', 'LY': 'Libye',
  'MG': 'Madagascar', 'MW': 'Malawi', 'ML': 'Mali', 'MR': 'Mauritanie', 'MU': 'Maurice',
@@ -42,7 +42,7 @@ CC_FR = {
 CC_EN = {
  'DZ': 'Algeria', 'AO': 'Angola', 'BJ': 'Benin', 'BW': 'Botswana', 'BF': 'Burkina Faso',
  'BI': 'Burundi', 'CM': 'Cameroon', 'CF': 'Central African Republic', 'TD': 'Chad',
- 'KM': 'Comoros', 'CG': 'Congo', 'CD': 'DR Congo', 'CI': 'Ivory Coast', 'DJ': 'Djibouti',
+ 'KM': 'Comoros', 'CV': 'Cape Verde', 'CG': 'Congo', 'CD': 'DR Congo', 'CI': 'Ivory Coast', 'DJ': 'Djibouti',
  'EG': 'Egypt', 'GQ': 'Equatorial Guinea', 'ER': 'Eritrea', 'SZ': 'Eswatini',
  'ET': 'Ethiopia', 'GA': 'Gabon', 'GM': 'Gambia', 'GH': 'Ghana', 'GN': 'Guinea',
  'GW': 'Guinea-Bissau', 'KE': 'Kenya', 'LS': 'Lesotho', 'LR': 'Liberia', 'LY': 'Libya',
@@ -195,6 +195,16 @@ TYPE_FR = {
  'storage stool': "Tabouret de rangement", 'utensil holder': "Pot à ustensiles",
  'waist apron': "Tablier de taille", 'whiteboard/noticeboard': "Tableau blanc et d'affichage",
  'wine glass': "Verre à vin",
+ '3-piece knife set': "Set de 3 couteaux", 'chandelier': "Lustre", 'coaster': "Dessous de verre",
+ 'drawer front': "Façade de tiroir", 'eurotop hybrid mattress': "Matelas hybride eurotop",
+ 'finger puppet': "Marionnette à doigt", 'foam mattress for junior bed': "Matelas mousse pour lit enfant",
+ 'handle': "Poignée", 'lighting kit': "Kit d'éclairage", 'night light': "Veilleuse",
+ 'plug with remote control': "Prise avec télécommande", 'refrigerator': "Réfrigérateur",
+ 'replacement brush': "Brosse de rechange", 'saucepan with lid': "Casserole avec couvercle",
+ 'storage with compartments': "Rangement avec compartiments", 'table runner': "Chemin de table",
+ 'tablecloth': "Nappe", 'toekick': "Plinthe de meuble", 'wall mounted range hood': "Hotte aspirante murale",
+ 'wall top cabinet frame': "Caisson mural haut", 'watering can': "Arrosoir",
+ 'work lamp': "Lampe de travail", 'wreath': "Couronne",
 }
 
 FAMOUS_IKEA = set("""BILLY KALLAX PAX MALM POÄNG HEMNES LACK MAMMUT RÅSKOG FJÄLLBO

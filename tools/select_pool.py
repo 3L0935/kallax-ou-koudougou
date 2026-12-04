@@ -143,22 +143,38 @@ def pick_africa():
 I, A = pick_ikea(), pick_africa()
 json.dump(dict(ikea=I, africa=A), open(os.path.join(RAW, 'pool_full.json'), 'w'), ensure_ascii=False)
 
-SEL_I = [r for r in I if r['s'] >= 0.75][:320]
-sel_names = {r['norm'] for r in SEL_I}
-# les noms célèbres (BILLY, KALLAX, PAX…) sont trop reconnaissables : on ne les
-# injecte plus d'office, seuls les candidats data-driven (score >= 0.75) restent.
+TARGET = 360          # même nombre de cartes par camp
 
-SEL_A = [r for r in A if r['s'] >= 0.70][:150]
-sel_a = {r['norm'] for r in SEL_A}
+SEL_I = [r for r in I if r['s'] >= 0.72][:TARGET]
+# les noms célèbres (BILLY, KALLAX, PAX…) sont trop reconnaissables : on ne les
+# injecte plus d'office, seuls les candidats data-driven (score >= 0.72) restent.
+
+# Afrique : capitales et villes connues d'abord, puis les meilleurs pièges,
+# jusqu'au même total que l'IKEA.
+SEL_A, sel_a = [], set()
+
+
+def add_a(r):
+    if r['norm'] not in sel_a:
+        SEL_A.append(r)
+        sel_a.add(r['norm'])
+
+
 for name in FAMOUS_AFRICA:
     n = norm(name)
-    if n in CITY and n not in sel_a:
-        r = next(x for x in A if x['norm'] == n)
-        SEL_A.append(r); sel_a.add(n)
+    if n in CITY:
+        add_a(next(x for x in A if x['norm'] == n))
 # capitales et grosses villes
 for r in A:
-    if r['fcode'] == 'PPLC' and r['pop'] >= 250000 and r['norm'] not in sel_a:
-        SEL_A.append(r); sel_a.add(r['norm'])
+    if r['fcode'] == 'PPLC' and r['pop'] >= 250000:
+        add_a(r)
+# complète par similarité décroissante
+for r in A:
+    if len(SEL_A) >= TARGET:
+        break
+    if r['s'] >= 0.65:
+        add_a(r)
+SEL_A = SEL_A[:TARGET]
 
 print("IKEA sélectionnés:", len(SEL_I), "| Afrique sélectionnés:", len(SEL_A))
 print("\n-- types IKEA distincts:", len({r['type'] for r in SEL_I}))
