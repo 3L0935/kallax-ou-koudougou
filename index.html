@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-build="v3">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -453,6 +453,23 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   </div>
 </div>
 
+<script>
+/* Filet de securite, en ES5 et dans son propre <script> : si le script principal
+   ne peut pas s'analyser (navigateur trop vieux) ou plante au demarrage, la page
+   le dit au lieu de rester muette. */
+window.addEventListener('error', function (e) {
+  if (!e || !e.message || window.__koaBooted) return;
+  var old = document.getElementById('koaboot');
+  if (old) return;
+  var b = document.createElement('div');
+  b.id = 'koaboot';
+  b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;background:#FF6B4A;' +
+    'color:#151110;font:600 12px/1.45 Archivo,system-ui,sans-serif;padding:10px 14px;text-align:center';
+  b.textContent = 'Ce navigateur ne peut pas lancer le jeu (' + e.message + ') · build ' +
+    (document.documentElement.getAttribute('data-build') || '?') + '. Essaie un navigateur a jour.';
+  document.body.appendChild(b);
+});
+</script>
 <script src="assets/vendor/peerjs.min.js"></script>
 <script>
 /* ============================================================
@@ -545,7 +562,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 
 const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home', mode: 'classic' };
 const store = {
-  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } },
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v } catch (e) { return d } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
 };
 
@@ -618,7 +635,7 @@ function buildRun(deck) {
   const plan = [1, 1, ...shuffle([2, 2, 2, 2, 3, 3, 3, 3])];
   const sides = mixedSides(10);
   const pool = { ikea: {}, africa: {} };
-  for (const it of deck) (pool[it.a][it.d] ||= []).push(it);
+  for (const it of deck) { const cell = pool[it.a][it.d] || (pool[it.a][it.d] = []); cell.push(it) }
   for (const a in pool) for (const d in pool[a]) shuffle(pool[a][d]);
   const used = new Set(); const out = [];
   const free = x => !used.has(normName(x.n));
@@ -1155,6 +1172,7 @@ addEventListener('resize', () => {
 /* ---------------- boot ---------------- */
 applyLang();
 fitHomeWords();
+window.__koaBooted = true;
 fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => {
   if (!Array.isArray(deck) || !deck.length) throw new Error('deck vide');
   app.deck = deck;
