@@ -760,6 +760,7 @@ const STR = {
     noStreak: "Aucune série tenue.", newRecord: "Nouveau record de série.",
     beatRecord: "Record {k} à battre.", bestStreakLbl: "Meilleure série : {k}",
     win: "victoire.", lose: "défaite.", draw: "égalité.", themScore: "Eux : {s}",
+    forfeitWin: "Victoire par forfait — l'adversaire a quitté la partie.",
     duelLead: "Mêmes 10 noms, deux appareils. Bonne réponse = 100 points, plus un bonus de rapidité (jusqu'à 200).",
     create: "Créer une partie", creating: "Création…", join: "Rejoindre", codePh: "CODE",
     ready: "Prêt.", connecting: "Connexion à {c}…", connected: "Adversaire prêt.",
@@ -846,6 +847,7 @@ const STR = {
     noStreak: "No streak kept.", newRecord: "New streak record.",
     beatRecord: "Record of {k} to beat.", bestStreakLbl: "Best streak: {k}",
     win: "you win.", lose: "you lose.", draw: "a draw.", themScore: "Them: {s}",
+    forfeitWin: "Win by forfeit — your opponent left the game.",
     duelLead: "Same 10 names, two devices. Right answer = 100 points, plus a speed bonus (up to 200).",
     create: "Create a game", creating: "Creating…", join: "Join", codePh: "CODE",
     ready: "Ready.", connecting: "Connecting to {c}…", connected: "Opponent ready.",
@@ -1656,6 +1658,7 @@ function resetRun(mode) {
   $('#dailyCal').hidden = true;
   $('#replay').style.display = '';
   $('#shareBtn').style.display = '';
+  if ($('#toHome')) $('#toHome').style.display = '';
   $('#replay').textContent = mode === 'endless' ? t('newStreak') : t('replay');
   $('#finalUnit').textContent = mode === 'endless' ? t('inRow') : t('of10');
   const ten = mode === 'classic' || mode === 'random' || mode === 'traps' || mode === 'daily' || mode === 'ultra';
@@ -1684,7 +1687,7 @@ function resetRun(mode) {
 /* ---------------- duel (PeerJS) ---------------- */
 const duel = { peer: null, conn: null, code: '', host: false, items: [], i: 0, mine: 0, theirs: 0,
                roundStart: 0, got: {}, oppGot: {}, advanced: -1, to: null, ended: false,
-               myPts: {}, theirPts: {} };
+               myPts: {}, theirPts: {}, forfeit: false };
 
 function dStatus(m) { const el = $('#duelStatus'); if (el) el.textContent = m }
 
@@ -1787,6 +1790,7 @@ function onMsg(m) {
   }
   else if (m.t === 'next') { advanceDuel(m.i) }
   else if (m.t === 'end') { showDuelEnd(duel.mine, duel.theirs) }
+  else if (m.t === 'forfeit') { showDuelEnd(duel.mine, duel.theirs, true) }
 }
 
 function paintDuelScore() {
@@ -1799,7 +1803,7 @@ function beginDuel(at) {
   paintAnswerButtons('classic');
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
   duel.myPts = {}; duel.theirPts = {};
-  duel.advanced = -1; duel.ended = false;
+  duel.advanced = -1; duel.ended = false; duel.forfeit = false;
   hideFloodNow();
   show('game');
   $('#scoreLabel').textContent = t('you');
@@ -1902,20 +1906,24 @@ function advanceDuel(i) {
   setTimeout(() => { f.classList.remove('closing'); showDuelRound(i) }, 420);
 }
 
-function showDuelEnd(mine, theirs) {
+function showDuelEnd(mine, theirs, forfeit) {
   app.state = 'result';
   duel.ended = true;
+  duel.forfeit = !!forfeit;
   $('#flood').classList.remove('open');
   $('#recap').innerHTML = '';
   $('#finalScore').textContent = mine;
   $('#finalUnit').textContent = t('you');
   const diff = mine - theirs;
-  $('#finalLine').textContent = t('themScore', { s: theirs }) + ' — ' + (diff > 0 ? t('win') : diff < 0 ? t('lose') : t('draw'));
+  $('#finalLine').textContent = forfeit
+    ? t('forfeitWin')
+    : t('themScore', { s: theirs }) + ' — ' + (diff > 0 ? t('win') : diff < 0 ? t('lose') : t('draw'));
   $('#recap').insertAdjacentHTML('beforeend',
     `<li class="recap-head"><span class="r-name"></span>
      <span class="r-ans">${t('them')}</span>
      <span class="r-v">${t('you')}</span></li>`);
-  (duel.items || []).forEach((it, i) => {
+  const rows = forfeit ? (duel.items || []).slice(0, Math.max(1, duel.i + 1)) : (duel.items || []);
+  rows.forEach((it, i) => {
     const mp = duel.myPts[i] || 0, tp = duel.theirPts[i] || 0;
     $('#recap').insertAdjacentHTML('beforeend',
       `<li><span class="r-name">${it.n.toUpperCase()}</span>
@@ -1923,7 +1931,8 @@ function showDuelEnd(mine, theirs) {
        <span class="r-v ${mp > tp ? 'ok' : mp === tp ? '' : 'no'}">${mp ? '+' + mp : '0'}</span></li>`);
   });
   $('#best').textContent = t('duelTail');
-  $('#replay').textContent = t('rematch');
+  $('#replay').textContent = forfeit ? t('home') : t('rematch');
+  if ($('#toHome')) $('#toHome').style.display = forfeit ? 'none' : '';
   $('#shareBtn').style.display = '';
   $('#dailyCal').hidden = true;
   $('#result').classList.add('show');
@@ -1945,6 +1954,7 @@ function duelAgain() {
 $$('.ans').forEach(b => b.addEventListener('click', () => app.mode === 'duel' ? answerDuel(b.dataset.a) : answer(b.dataset.a)));
 $('#next').addEventListener('click', () => { if (app.mode !== 'duel') nextRound() });
 $('#replay').addEventListener('click', () => {
+  if (duel.ended && duel.forfeit) { duel.ended = false; duel.forfeit = false; leaveGame(); return }
   if (duel.ended) { duel.ended = false; duelAgain(); return }
   if (app.mode === 'daily') return;
   resetRun(app.mode);
@@ -1992,6 +2002,7 @@ function leaveGame() {
   const b = $('#leave'); if (b) b.classList.remove('arm')
   leaveUntil = 0;
   if (duel.peer || duel.conn) {
+    try { if (duel.conn && duel.conn.open) duel.conn.send({ t: 'forfeit' }) } catch (e) {}
     try { if (duel.peer) duel.peer.destroy() } catch (e) {}
     duel.peer = null; duel.conn = null; duel.code = ''; lobbyState('idle');
   }
