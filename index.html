@@ -37,7 +37,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .screen.on{display:flex}
 
 /* ============ ACCUEIL ============ */
-.home{position:relative;height:100dvh;overflow:hidden;background:var(--ink)}
+.home{position:relative;height:100vh;height:100dvh;overflow:hidden;background:var(--ink)}
 .home-bg{position:absolute;inset:0;display:grid;grid-template-rows:1fr 1fr}
 .home-half{position:relative;display:flex;overflow:hidden}
 .home-half.hw-blue{background:radial-gradient(120% 100% at 50% 100%,#3B57CB 0%,#23357F 55%,#161F4E 100%);
@@ -84,7 +84,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .foot-meta b{font-weight:600;color:rgba(243,235,224,.85);font-variant-numeric:tabular-nums}
 
 /* ============ JEU ============ */
-.wrap{width:100%;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
+.wrap{width:100%;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);gap:14px}
 .top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .wordmark{font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.6;text-transform:uppercase}
@@ -137,7 +137,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .quitbtn.on{display:block}
 
 /* ============ DUEL ============ */
-.duelscr{min-height:100dvh;align-items:center;justify-content:center;padding:24px var(--pad)}
+.duelscr{min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:24px var(--pad)}
 .duelbox{width:100%;max-width:420px;min-width:0;display:grid;gap:12px}
 .duel-h{font-family:"Instrument Serif",Georgia,serif;font-size:56px;line-height:.9;margin:0}
 .duel-p{margin:0 0 6px;font-size:13.5px;line-height:1.5;color:rgba(243,235,224,.8)}
@@ -163,9 +163,11 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   letter-spacing:.14em;text-transform:uppercase;padding:10px;cursor:pointer}
 
 /* ============ REVELATION ============ */
-.flood{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:20;display:flex;flex-direction:column;
+.flood{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:20;display:flex;flex-direction:column;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
-  transform:translateY(100%);transition:transform .62s var(--ease);will-change:transform;
+  transform:translateY(100%);visibility:hidden;pointer-events:none;
+  transition:transform .62s var(--ease),visibility 0s linear .62s;
+  will-change:transform;
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .flood[data-world="ikea"]{background:radial-gradient(135% 95% at 50% -10%,#3B57CB 0%,#23357F 52%,#161F4E 100%)}
 .flood[data-world="africa"]{background:radial-gradient(135% 95% at 50% -10%,#B74D1E 0%,#7C2F12 52%,#511F0C 100%)}
@@ -174,8 +176,10 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
                    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 52px)}
 .flood[data-world="africa"]::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:repeating-radial-gradient(circle at 82% 12%,rgba(255,255,255,.06) 0 1px,transparent 1px 26px)}
-.flood.open{transform:translateY(0)}
-.flood.closing{transform:translateY(-100%);transition-duration:.44s}
+.flood.open{transform:translateY(0);visibility:visible;pointer-events:auto;
+  transition:transform .62s var(--ease),visibility 0s}
+.flood.closing{transform:translateY(-100%);
+  transition:transform .44s var(--ease),visibility 0s linear .44s}
 .reveal{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:space-between;
   max-width:620px;margin:0 auto;width:100%;opacity:0;transform:translateY(14px)}
 .flood.open .reveal{opacity:1;transform:none;transition:opacity .5s var(--ease) .16s,transform .6s var(--ease) .16s}
@@ -212,7 +216,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .next:disabled{opacity:.75}
 
 /* ============ RESULTAT ============ */
-.result{position:fixed;left:0;right:0;top:0;height:100dvh;z-index:30;display:none;flex-direction:column;
+.result{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:30;display:none;flex-direction:column;
   background:var(--ink);overflow-y:auto;
   padding:calc(env(safe-area-inset-top) + 22px) var(--pad) calc(env(safe-area-inset-bottom) + 16px);
   max-width:620px;margin:0 auto}
