@@ -16,7 +16,7 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
 - Every name is **real**: IKEA US catalogue (July 2025, 30,511 products, 2,511
   unique names) and GeoNames (African towns from 5,000 inhabitants, plus the
   reliefs and regions of the original pool). The deck holds 1,122 cards: 349
-  catalogue products and 773 African places in 56 countries and territories.
+  catalogue products and 773 African places in 54 countries and territories.
 - The selection is data-driven: IKEA names whose closest African neighbour has a
   high spelling similarity, and African towns close to an IKEA name. The traps
   (EKET / Eket in Nigeria, TUNNIS / Tunis, BISSA / Bissau) are the heart of the

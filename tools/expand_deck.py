@@ -29,6 +29,9 @@ MAX_NEW = 700
 AFRICA = set('''DZ AO BJ BW BF BI CM CF TD KM CV CG CD CI DJ EG GQ ER SZ ET GA GM GH
   GN GW KE LS LR LY MG MW ML MR MU MA MZ NA NE NG RW ST SN SC SL SO ZA SS SD TZ TG
   TN UG ZM ZW EH YT RE SH'''.split())
+# noms anglais alignés sur le deck d'origine (countryInfo utilise les noms officiels)
+CE_FIX = {'CD': 'DR Congo', 'CG': 'Congo', 'CI': 'Ivory Coast', 'CV': 'Cape Verde',
+          'KM': 'Comoros', 'ST': 'Sao Tome and Principe', 'SH': 'Saint Helena', 'RE': 'Reunion'}
 # noms trop reconnaissables : mots courants, villes célèbres, spots touristiques
 BLOCK = set("""best monster silly heath salon sparta manage morden hove pinner
 bramhall upland parkland rockland salina alabaster marks allen lend bergen viborg
@@ -77,7 +80,7 @@ CC_FR = {
  'HR': 'Croatie', 'HT': 'Haïti', 'HU': 'Hongrie', 'ID': 'Indonésie', 'IE': 'Irlande',
  'IL': 'Israël', 'IN': 'Inde', 'IQ': 'Irak', 'IR': 'Iran', 'IS': 'Islande', 'IT': 'Italie',
  'JM': 'Jamaïque', 'JO': 'Jordanie', 'JP': 'Japon', 'KE': 'Kenya', 'KG': 'Kirghizistan',
- 'KH': 'Cambodge', 'KP': 'Corée du Nord', 'KR': 'Corée du Sud', 'KW': 'Koweït',
+ 'KH': 'Cambodge', 'KM': 'Comores', 'KP': 'Corée du Nord', 'KR': 'Corée du Sud', 'KW': 'Koweït',
  'KZ': 'Kazakhstan', 'LA': 'Laos', 'LB': 'Liban', 'LK': 'Sri Lanka', 'LR': 'Liberia',
  'LS': 'Lesotho', 'LT': 'Lituanie', 'LU': 'Luxembourg', 'LV': 'Lettonie', 'LY': 'Libye',
  'MA': 'Maroc', 'MD': 'Moldavie', 'ME': 'Monténégro', 'MG': 'Madagascar', 'MK': 'Macédoine du Nord',
@@ -228,7 +231,10 @@ def main():
 
     # complète les champs géographiques des anciennes entrées africaines
     for d in real:
-        if not d.get('cc'):
+        if d.get('cc'):
+            d['cf'] = CC_FR.get(d['cc'], countries.get(d['cc'], d.get('cf', '')))
+            d['ce'] = CE_FIX.get(d['cc'], d.get('ce', ''))
+        else:
             d['cc'] = by_name.get(d.get('ce', ''), '')
         if not d.get('cont'):
             d['cont'] = continents.get(d['cc'], 'AF')

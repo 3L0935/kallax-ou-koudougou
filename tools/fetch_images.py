@@ -141,7 +141,7 @@ def make_map(lat, lon, dest, pop=0):
         subprocess.run(['magick', '-size', '768x768', 'xc:#e9e5df', mosaic], check=True)
         for dx in range(3):
             for dy in range(3):
-                raw = get(TILE.format(z=z, x=x0 + dx, y=y0 + dy))
+                raw = get(TILE.format(z=z, x=x0 + dx, y=y0 + dy), tries=3)
                 f = os.path.join(tmpdir, 't.png')
                 with open(f, 'wb') as fh:
                     fh.write(raw)
@@ -216,16 +216,6 @@ def main():
                 try:
                     to_webp(get(src), dest, photo=True)
                     return ('photo_wiki', item['n'], None)
-                except Exception:
-                    pass
-            try:
-                c = commons_near(item['lat'], item['lon'])
-            except Exception:
-                c = None
-            if c:
-                try:
-                    to_webp(get(c), dest, photo=True)
-                    return ('commons', item['n'], None)
                 except Exception:
                     pass
             make_map(item['lat'], item['lon'], dest, item.get('pop', 0))
