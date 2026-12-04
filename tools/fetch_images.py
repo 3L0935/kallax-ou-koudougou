@@ -6,7 +6,7 @@
              avec pastille sur les coordonnées GeoNames.
 Reprenable : toute image déjà présente est sautée.
 """
-import json, math, os, re, subprocess, time, urllib.parse, urllib.request
+import concurrent.futures, json, math, os, re, shutil, subprocess, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 IMG = os.path.join(ROOT, 'assets', 'img')
@@ -24,11 +24,21 @@ def bump(k):
     stats[k] = stats.get(k, 0) + 1
 
 
-def get(url, timeout=30, tries=4):
+def get(url, timeout=30, tries=5):
     last = None
     for i in range(tries):
         try:
             return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=timeout).read()
+        except urllib.error.HTTPError as e:
+            last = e
+            wait = 8 * (i + 1)
+            if e.code == 429:
+                try:
+                    wait = max(wait, int(e.headers.get('Retry-After') or 0))
+                except (TypeError, ValueError):
+                    pass
+                wait = min(wait, 90)
+            time.sleep(wait)
         except Exception as e:
             last = e
             time.sleep(1.5 * (i + 1))
@@ -69,8 +79,8 @@ def batch_pages(lang, items):
     out = {}
     by_name = {d['n']: d for d in items}
     titles = list(by_name)
-    for i in range(0, len(titles), 40):
-        chunk = titles[i:i + 40]
+    for i in range(0, len(titles), 20):
+        chunk = titles[i:i + 20]
         q = ('https://%s.wikipedia.org/w/api.php?action=query&format=json&redirects=1'
              '&prop=pageimages|coordinates&piprop=thumbnail&pithumbsize=800&pilimit=50'
              '&coprop=primary&colimit=50&titles=%s'
@@ -99,7 +109,7 @@ def batch_pages(lang, items):
             if km(ref['lat'], ref['lon'], lat, lon) > 25:
                 continue
             out[t] = src
-        time.sleep(0.5)
+        time.sleep(3)
     return out
 
 
@@ -107,7 +117,7 @@ def commons_near(lat, lon, radius=12000):
     q = ('https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=geosearch'
          '&ggscoord=%s|%s&ggsradius=%d&ggslimit=20&ggsnamespace=6'
          '&prop=imageinfo&iiprop=url|mime&iiurlwidth=800' % (lat, lon, radius))
-    d = json.loads(get(q))
+    d = json.loads(get(q, tries=2))
     for p in ((d.get('query') or {}).get('pages') or {}).values():
         ii = (p.get('imageinfo') or [{}])[0]
         t = p['title']
@@ -125,23 +135,27 @@ def make_map(lat, lon, dest, pop=0):
     xf = (lon + 180) / 360 * n
     yf = (1 - math.log(math.tan(r) + 1 / math.cos(r)) / math.pi) / 2 * n
     x0, y0 = int(xf) - 1, int(yf) - 1
-    mosaic = '/tmp/koa_mosaic.png'
-    subprocess.run(['magick', '-size', '768x768', 'xc:#e9e5df', mosaic], check=True)
-    for dx in range(3):
-        for dy in range(3):
-            raw = get(TILE.format(z=z, x=x0 + dx, y=y0 + dy))
-            f = '/tmp/koa_t.png'
-            with open(f, 'wb') as fh:
-                fh.write(raw)
-            subprocess.run(['magick', mosaic, f, '-geometry', '+%d+%d' % (dx * 256, dy * 256),
-                            '-composite', mosaic], check=True)
-    px, py = (xf - x0) * 256, (yf - y0) * 256
-    cx = int(min(max(px, 256), 511))
-    cy = int(min(max(py, 170), 597))
-    subprocess.run(['magick', mosaic, '-crop', '512x340+%d+%d' % (cx - 256, cy - 170),
-                    '+repage', '-resize', '640x420', mosaic], check=True)
-    subprocess.run(['magick', mosaic, '-fill', 'none', '-stroke', '#FF3B1F', '-strokewidth', '6',
-                    '-draw', 'circle 320,211 335,211', dest], check=True)
+    tmpdir = tempfile.mkdtemp(prefix='koa_map_')
+    mosaic = os.path.join(tmpdir, 'mosaic.png')
+    try:
+        subprocess.run(['magick', '-size', '768x768', 'xc:#e9e5df', mosaic], check=True)
+        for dx in range(3):
+            for dy in range(3):
+                raw = get(TILE.format(z=z, x=x0 + dx, y=y0 + dy))
+                f = os.path.join(tmpdir, 't.png')
+                with open(f, 'wb') as fh:
+                    fh.write(raw)
+                subprocess.run(['magick', mosaic, f, '-geometry', '+%d+%d' % (dx * 256, dy * 256),
+                                '-composite', mosaic], check=True)
+        px, py = (xf - x0) * 256, (yf - y0) * 256
+        cx = int(min(max(px, 256), 511))
+        cy = int(min(max(py, 170), 597))
+        subprocess.run(['magick', mosaic, '-crop', '512x340+%d+%d' % (cx - 256, cy - 170),
+                        '+repage', '-resize', '640x420', mosaic], check=True)
+        subprocess.run(['magick', mosaic, '-fill', 'none', '-stroke', '#FF3B1F', '-strokewidth', '6',
+                        '-draw', 'circle 320,211 335,211', dest], check=True)
+    finally:
+        shutil.rmtree(tmpdir, ignore_errors=True)
 
 
 def missing():
@@ -165,6 +179,7 @@ def main():
     geo = [d for d in todo if d['a'] == 'africa']
     titles = [d['n'] for d in geo]
     found = {}
+    time.sleep(4)
     for lang in ('fr', 'en'):
         rest = [d for d in geo if d['n'] not in found]
         if not rest:
@@ -175,43 +190,59 @@ def main():
             print('  lot %s: %d articles géolocalisés' % (lang, len(got)), flush=True)
         except Exception as e:
             print('  ! lot %s: %s' % (lang, e), flush=True)
+    if not found:
+        print('  pause avant nouvelle tentative Wikipédia', flush=True)
+        time.sleep(60)
+        for lang in ('fr', 'en'):
+            try:
+                got = batch_pages(lang, geo)
+                found.update(got)
+                print('  reprise %s: %d articles géolocalisés' % (lang, len(got)), flush=True)
+            except Exception as e:
+                print('  ! reprise %s: %s' % (lang, e), flush=True)
+            if found:
+                break
     print('vignettes wiki trouvées: %d / %d' % (len(found), len(titles)), flush=True)
 
-    for k, item in enumerate(geo, 1):
+    results = {}
+
+    def worker(item):
         dest = os.path.join(ROOT, item['img'])
+        if os.path.exists(dest):
+            return ('deja', item['n'], None)
         try:
-            done = False
             src = found.get(item['n'])
             if src:
                 try:
                     to_webp(get(src), dest, photo=True)
-                    bump('photo_wiki')
-                    done = True
+                    return ('photo_wiki', item['n'], None)
                 except Exception:
                     pass
-            if not done:
+            try:
+                c = commons_near(item['lat'], item['lon'])
+            except Exception:
                 c = None
+            if c:
                 try:
-                    c = commons_near(item['lat'], item['lon'])
+                    to_webp(get(c), dest, photo=True)
+                    return ('commons', item['n'], None)
                 except Exception:
-                    c = None
-                if c:
-                    try:
-                        to_webp(get(c), dest, photo=True)
-                        bump('commons')
-                        done = True
-                    except Exception:
-                        pass
-            if not done:
-                make_map(item['lat'], item['lon'], dest, item.get('pop', 0))
-                bump('carte')
+                    pass
+            make_map(item['lat'], item['lon'], dest, item.get('pop', 0))
+            return ('carte', item['n'], None)
         except Exception as e:
-            bump('fail_geo')
-            print('  ! %s: %s' % (item['n'], e), flush=True)
-        if k % 25 == 0:
-            print('  %d/%d %s' % (k, len(geo), stats), flush=True)
-        time.sleep(0.15)
-    print(stats, flush=True)
+            return ('fail_geo', item['n'], str(e))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+        futures = {ex.submit(worker, item): item for item in geo}
+        for k, fut in enumerate(concurrent.futures.as_completed(futures), 1):
+            kind, name, err = fut.result()
+            results[kind] = results.get(kind, 0) + 1
+            if err:
+                print('  ! %s: %s' % (name, err), flush=True)
+            if k % 25 == 0:
+                print('  %d/%d %s' % (k, len(geo), results), flush=True)
+    print(results, flush=True)
 
 
 if __name__ == '__main__':

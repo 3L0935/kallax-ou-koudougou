@@ -1,9 +1,9 @@
 /* KALLAX ou KOUDOUGOU — offline shell.
    Navigation et deck passent en réseau d'abord (un déploiement arrive donc
    normalement) ; polices, icônes et vignettes restent en cache. */
-const VERSION = 'koa-v5';
+const VERSION = 'koa-v6';
 const SHELL = [
-  './', './index.html', './manifest.json', './data/deck.json',
+  './', './index.html', './manifest.json', './data/deck.json', './data/fakes.json',
   './assets/fonts/archivo-latin.woff2', './assets/fonts/archivo-latin-ext.woff2',
   './assets/fonts/instrument-serif-400-latin.woff2', './assets/fonts/instrument-serif-400-latin-ext.woff2',
   './assets/icon-192.png', './assets/icon-512.png', './assets/vendor/peerjs.min.js'
@@ -32,7 +32,7 @@ self.addEventListener('fetch', event => {
   if (url.origin !== location.origin) return;
 
   const isDoc = req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/');
-  const isDeck = url.pathname.endsWith('/data/deck.json');
+  const isDeck = url.pathname.endsWith('/data/deck.json') || url.pathname.endsWith('/data/fakes.json');
 
   if (isDoc || isDeck) {
     event.respondWith(

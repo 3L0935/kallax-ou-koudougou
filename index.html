@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-build="v5">
+<html lang="fr" data-build="v6">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -177,9 +177,12 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .ans-ikea .ans-k{color:var(--ikea-lit)}
 .ans-afr{background:linear-gradient(180deg,rgba(162,72,31,.20),rgba(162,72,31,.07));border-color:rgba(242,164,111,.22)}
 .ans-afr .ans-k{color:var(--afr-lit)}
+.ans-fake{background:linear-gradient(180deg,rgba(243,235,224,.10),rgba(243,235,224,.035));border-color:rgba(243,235,224,.28)}
+.ans-fake .ans-k{color:var(--bone)}
 .ans:active{transform:scale(.985)}
 .ans-ikea:active{background:var(--ikea);border-color:var(--ikea)}
 .ans-afr:active{background:var(--afr);border-color:var(--afr)}
+.ans-fake:active{background:#6D6257;border-color:#6D6257}
 .ans:active .ans-k{color:var(--bone)}
 .ans[disabled]{opacity:.35}
 .hint{grid-column:1/-1;margin:2px 0 -2px;text-align:center;font-size:11px;letter-spacing:.04em;color:#B9AC9D}
@@ -222,6 +225,7 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .flood[data-world="ikea"]{background:radial-gradient(135% 95% at 50% -10%,#3B57CB 0%,#23357F 52%,#161F4E 100%)}
 .flood[data-world="africa"]{background:radial-gradient(135% 95% at 50% -10%,#B74D1E 0%,#7C2F12 52%,#511F0C 100%)}
+.flood[data-world="fake"]{background:radial-gradient(135% 95% at 50% -10%,#6A5F54 0%,#3B332C 52%,#211C18 100%)}
 .flood[data-world="ikea"]::before{content:"";position:absolute;inset:0;pointer-events:none;
   background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 52px),
                    repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 52px)}
@@ -340,6 +344,24 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .atlas-empty[hidden]{display:none}
 .atlas-grid{position:relative;list-style:none;margin:14px 0 0;padding:0;display:grid;gap:4px 14px;
   grid-template-columns:repeat(2,minmax(0,1fr))}
+.atlas-body{position:relative;display:grid;gap:2px;margin-top:12px}
+.atlas-group{border-top:1px solid rgba(21,17,16,.22)}
+.atlas-group[data-depth="2"]{border-top:1px dashed rgba(21,17,16,.16);margin-left:0}
+details.atlas-group > summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;
+  padding:10px 2px;min-height:40px;font-size:12px;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:#161110}
+details.atlas-group > summary::-webkit-details-marker{display:none}
+details.atlas-group > summary::before{content:"+";flex:none;width:13px;font-size:16px;line-height:1;
+  font-weight:600;color:#6A5D50}
+details.atlas-group[open] > summary::before{content:"−"}
+details.atlas-group[data-depth="2"] > summary{min-height:34px;padding:7px 2px 6px 12px;
+  font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:none;color:#3B332C}
+.as-n{margin-left:auto;font-size:11px;font-weight:600;letter-spacing:.02em;color:#6A5D50;
+  font-variant-numeric:tabular-nums;text-transform:none;white-space:nowrap}
+.as-bar{flex:none;width:62px;height:3px;border-radius:2px;background:rgba(21,17,16,.14);overflow:hidden}
+.as-bar i{display:block;height:100%;background:#1E5B33;border-radius:2px}
+.atlas-body .atlas-grid{margin:0 0 12px;padding:0 2px}
+.atlas-body .atlas-grid li:last-child{border-bottom:0}
 .atlas-grid[data-side="ikea"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .atlas-grid li{min-width:0;padding:6px 0 5px;border-bottom:1px solid rgba(21,17,16,.16);
   display:flex;flex-direction:column;gap:2px;justify-content:center}
@@ -410,6 +432,8 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
   .atlas-sheet{padding:28px 30px 34px}
   .atlas-grid[data-side="africa"]{grid-template-columns:repeat(4,minmax(0,1fr))}
   .atlas-grid[data-side="ikea"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .atlas-body .atlas-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  details.atlas-group > summary:hover{color:#000}
   .atlas-tab{padding:11px 14px}
   .atlas-back{margin-left:2px}
 
@@ -531,11 +555,11 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
     <nav class="answers">
       <button class="ans ans-ikea" data-a="ikea">
         <span class="ans-k" id="ansIkea">Ikea</span>
-        <span class="ans-s" data-i18n="ansIkeaSub">catalogue suédois</span>
+        <span class="ans-s" id="ansIkeaSub">catalogue suédois</span>
       </button>
       <button class="ans ans-afr" data-a="africa">
-        <span class="ans-k" id="ansAfr">Afrique</span>
-        <span class="ans-s" data-i18n="ansAfrSub">toponyme africain</span>
+        <span class="ans-k" id="ansAfr">Lieu réel</span>
+        <span class="ans-s" id="ansAfrSub">toponyme réel</span>
       </button>
       <p class="hint" id="hint" data-i18n="hint">Un des deux camps n'invente rien. Devine lequel.</p>
       <button class="quitbtn" id="quit" data-i18n="quit">Quitter la série</button>
@@ -581,17 +605,16 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
       </div>
       <div class="atlas-tabs" role="tablist" aria-label="Atlas">
         <button class="atlas-tab" id="tabIkea" role="tab" aria-selected="true">
-          <span data-i18n="atlasTabIkea">IKEA</span><span class="tab-n">0/360</span>
+          <span data-i18n="atlasTabIkea">Catalogue</span><span class="tab-n">0/349</span>
         </button>
         <button class="atlas-tab" id="tabAfr" role="tab" aria-selected="false">
-          <span data-i18n="atlasTabAfr">Afrique</span><span class="tab-n">0/52</span>
+          <span data-i18n="atlasTabAfr">Lieux</span><span class="tab-n">0/758</span>
         </button>
       </div>
       <p class="atlas-legend" id="atlasLegend"></p>
       <p class="atlas-empty" id="atlasEmpty" hidden></p>
       <div class="atlas-stamp" id="atlasStamp" hidden data-i18n="atlasStamp">CLASSIFIÉ</div>
-      <ul class="atlas-grid" id="atlasGrid" data-side="ikea"></ul>
-      <p class="atlas-more" id="atlasMore" hidden></p>
+      <div class="atlas-body" id="atlasBody"></div>
     </div>
   </div>
 </section>
@@ -654,35 +677,51 @@ window.addEventListener('error', function (e) {
 const STR = {
   fr: {
     tagline: "un nom, deux mondes", or: "ou",
-    lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un bled africain</b>. Les deux existent pour de vrai, c'est tout le problème.",
+    lead: "Un nom s'affiche. C'est <b>un meuble du catalogue suédois</b> ou <b>un vrai patelin, quelque part sur Terre</b>. Les deux existent pour de vrai, c'est tout le problème.",
     play: "Jouer", modeLabel: "Mode de jeu",
     mClassic: "Partie rapide", mClassicSub: "10 cartes calibrées",
     mRandom: "Aléatoire", mRandomSub: "10 cartes au hasard",
     mTraps: "Pièges", mTrapsSub: "10 faux-amis",
     mTimed: "Contre-la-montre", mTimedSub: "60 secondes",
     mEndless: "Infini", mEndlessSub: "sans filet",
+    mUltra: "Ultra", mUltraSub: "vraie ville ou nom inventé",
     daily: "Défi du jour", dailySub: "même tirage pour tout le monde",
     dailySubDone: "déjà joué aujourd'hui", dailyToday: "à jouer", dailyDone: "joué",
     dailyStreak: "série {k}", dailyStreakLbl: "Série de jours : {k}", dailyLine: "Défi du {d}",
     atlas: "Atlas",
-    atlasTabIkea: "IKEA", atlasTabAfr: "Afrique", atlasTotal: "découvertes",
-    atlasLegend: "Chaque nom croisé dans une partie se révèle ici. Les barres noires sont des entrées pas encore rencontrées.",
-    atlasEmptyIkea: "Aucun produit du catalogue découvert. Les {n} entrées restent classifiées.",
-    atlasEmptyAfr: "Aucun pays découvert. Les {n} entrées restent classifiées.",
+    atlasTabIkea: "Catalogue", atlasTabAfr: "Lieux", atlasTotal: "découvertes",
+    atlasLegend: "Chaque nom croisé dans une partie se révèle ici, rangé par famille de produit ou par pays. Les barres noires sont des entrées pas encore rencontrées.",
+    atlasEmptyIkea: "Aucune fiche du catalogue découverte. Les {n} entrées restent classifiées.",
+    atlasEmptyAfr: "Aucun lieu découvert. Les {n} entrées restent classifiées.",
     atlasMore: "{n} autres entrées classifiées.", atlasStamp: "CLASSIFIÉ",
     atlasCaps: "capitales {c}/{n}",
+    contAF: "Afrique", contEU: "Europe", contAS: "Asie", contNA: "Amérique du Nord",
+    contSA: "Amérique du Sud", contOC: "Océanie", contAN: "Antarctique",
+    famStorage: "Rangement", famSeating: "Assises", famTables: "Tables et bureaux",
+    famBeds: "Lits et literie", famKitchen: "Cuisine et table", famFood: "Épicerie",
+    famLight: "Éclairage", famTextile: "Textiles et tapis", famKids: "Enfants",
+    famOutdoor: "Extérieur et plantes", famDecor: "Déco", famOther: "Divers",
+    famElec: "Électronique", famBath: "Salle de bain", famHardware: "Quincaillerie",
+    famDoors: "Portes et fenêtres",
     share: "Partager", shareCopied: "Copié", shareFail: "Copie impossible",
     timedUnit: "justes", timedUnit1: "juste", timedLine: "{ok} juste{s1} · {no} raté{s2}",
     timedBest: "Record : {s} juste{s}",
     seconds: "sec", correct: "justes", round: "N°",
     duel: "Duel 1v1",
     namesLabel: "noms réels", bestNone: "record —", bestRun: "record {s}/10", bestStreak: "série {k}",
-    bestTimedShort: "record {s} justes",
-    ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Afrique", ansAfrSub: "toponyme africain",
-    hint: "Un des deux camps n'invente rien. Devine lequel.", quit: "Quitter la série",
+    bestTimedShort: "record {s} justes", bestUltraShort: "record {s}/10 ultra",
+    ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Lieu réel", ansAfrSub: "toponyme réel",
+    ansReal: "Ville réelle", ansRealSub: "elle existe vraiment",
+    ansFake: "Inventé", ansFakeSub: "sur aucune carte",
+    hint: "Un des deux camps n'invente rien. Devine lequel.",
+    hintUltra: "Un seul de ces deux noms figure sur une carte. À toi de voir.", quit: "Quitter la série",
     streak: "série", record: "record", you: "toi", them: "lui", starting: "ça commence",
     right: "Juste", wrong: "Raté", gain: "Juste +{g}", ikeaName: "Ikea · nom de catalogue",
-    afrName: "Afrique · toponyme réel", catSrc: "catalogue IKEA US 2025", popUnit: "hab.",
+    afrName: "Lieu réel · toponyme", catSrc: "catalogue IKEA US 2025", popUnit: "hab.",
+    fakeName: "Inventé · aucun lieu réel", fakeType: "Nom fabriqué",
+    fakeFact: "Aucun village, aucune ville, aucun lieu-dit ne porte ce nom.",
+    fakeNote: "Le seul camp qui n'existe pas.",
+    perfectUltra: "Sans faute. Tu as l'œil.",
     next: "Manche suivante", seeScore: "Voir le score", keep: "Continuer",
     waitingOpp: "En attente de l'adversaire…", of10: "sur 10", inRow: "d'affilée",
     perfect: "Sans faute. Tu connais le catalogue et l'atlas.",
@@ -709,35 +748,51 @@ const STR = {
   },
   en: {
     tagline: "one name, two worlds", or: "or",
-    lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>an African town</b>. Both exist for real, that's the whole problem.",
+    lead: "A name appears. It's <b>a piece from the Swedish catalogue</b> or <b>a real one-horse town somewhere on Earth</b>. Both exist for real, that's the whole problem.",
     play: "Play", modeLabel: "Game mode",
     mClassic: "Quick round", mClassicSub: "10 tuned cards",
     mRandom: "Random", mRandomSub: "10 random cards",
     mTraps: "Traps", mTrapsSub: "10 near-identical names",
     mTimed: "Time attack", mTimedSub: "60 seconds",
     mEndless: "Endless", mEndlessSub: "no safety net",
+    mUltra: "Ultra", mUltraSub: "real town or made-up name",
     daily: "Daily challenge", dailySub: "same draw for everyone",
     dailySubDone: "already played today", dailyToday: "to play", dailyDone: "played",
     dailyStreak: "streak {k}", dailyStreakLbl: "Day streak: {k}", dailyLine: "Daily challenge · {d}",
     atlas: "Atlas",
-    atlasTabIkea: "IKEA", atlasTabAfr: "Africa", atlasTotal: "discovered",
-    atlasLegend: "Every name met in a game is revealed here. Black bars are entries you have not met yet.",
-    atlasEmptyIkea: "No catalogue product discovered yet. All {n} entries remain classified.",
-    atlasEmptyAfr: "No country discovered yet. All {n} entries remain classified.",
+    atlasTabIkea: "Catalogue", atlasTabAfr: "Places", atlasTotal: "discovered",
+    atlasLegend: "Every name met in a game is revealed here, sorted by product family or by country. Black bars are entries you have not met yet.",
+    atlasEmptyIkea: "No catalogue item discovered yet. All {n} entries remain classified.",
+    atlasEmptyAfr: "No place discovered yet. All {n} entries remain classified.",
     atlasMore: "{n} more classified entries.", atlasStamp: "CLASSIFIED",
     atlasCaps: "capitals {c}/{n}",
+    contAF: "Africa", contEU: "Europe", contAS: "Asia", contNA: "North America",
+    contSA: "South America", contOC: "Oceania", contAN: "Antarctica",
+    famStorage: "Storage", famSeating: "Seating", famTables: "Tables and desks",
+    famBeds: "Beds and bedding", famKitchen: "Kitchen and table", famFood: "Food",
+    famLight: "Lighting", famTextile: "Textiles and rugs", famKids: "Kids",
+    famOutdoor: "Outdoor and plants", famDecor: "Decor", famOther: "Other",
+    famElec: "Electronics", famBath: "Bathroom", famHardware: "Hardware",
+    famDoors: "Doors and windows",
     share: "Share", shareCopied: "Copied", shareFail: "Copy failed",
     timedUnit: "right", timedUnit1: "right", timedLine: "{ok} right · {no} wrong",
     timedBest: "Best: {s} right",
     seconds: "sec", correct: "right", round: "No.",
     duel: "Duel 1v1",
     namesLabel: "real names", bestNone: "best —", bestRun: "best {s}/10", bestStreak: "streak {k}",
-    bestTimedShort: "best {s} right",
-    ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Africa", ansAfrSub: "African place name",
-    hint: "One side is a real name. Guess which.", quit: "End the streak",
+    bestTimedShort: "best {s} right", bestUltraShort: "best {s}/10 ultra",
+    ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Real place", ansAfrSub: "real place name",
+    ansReal: "Real town", ansRealSub: "it really exists",
+    ansFake: "Invented", ansFakeSub: "on no map",
+    hint: "One side is a real name. Guess which.",
+    hintUltra: "Only one of these two names is on a map.", quit: "End the streak",
     streak: "streak", record: "best", you: "you", them: "them", starting: "here we go",
     right: "Right", wrong: "Wrong", gain: "Right +{g}", ikeaName: "Ikea · catalog name",
-    afrName: "Africa · real place", catSrc: "IKEA US catalogue 2025", popUnit: "people",
+    afrName: "Real place · toponym", catSrc: "IKEA US catalogue 2025", popUnit: "people",
+    fakeName: "Invented · not a real place", fakeType: "Made-up name",
+    fakeFact: "No village, town or hamlet goes by this name.",
+    fakeNote: "The one side that does not exist.",
+    perfectUltra: "Flawless. Nothing got past you.",
     next: "Next card", seeScore: "See the score", keep: "Continue",
     waitingOpp: "Waiting for the other player…", of10: "out of 10", inRow: "in a row",
     perfect: "Flawless. You know the catalogue and the atlas.",
@@ -783,10 +838,10 @@ const t = (k, vars) => {
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
-const app = { deck: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home',
+const app = { deck: [], fakes: [], run: [], i: 0, score: 0, streak: 0, bestStreak: 0, log: [], state: 'home',
   mode: 'classic', timeLeft: 60, timeEnd: 0, timer: null, nextTo: null };
-const MODES = ['classic', 'random', 'traps', 'timed', 'endless'];
-const MODE_SUFFIX = { classic: 'Classic', random: 'Random', traps: 'Traps', timed: 'Timed', endless: 'Endless' };
+const MODES = ['classic', 'random', 'traps', 'timed', 'endless', 'ultra'];
+const MODE_SUFFIX = { classic: 'Classic', random: 'Random', traps: 'Traps', timed: 'Timed', endless: 'Endless', ultra: 'Ultra' };
 const store = {
   get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v } catch (e) { return d } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} },
@@ -794,6 +849,31 @@ const store = {
 
 function modeName(m) { return t('m' + MODE_SUFFIX[m]) }
 function modeSub(m) { return t('m' + MODE_SUFFIX[m] + 'Sub') }
+
+/* Les deux camps changent en Ultra : ville réelle contre nom inventé. */
+function answerSides(mode) {
+  return (mode || app.mode) === 'ultra' ? ['africa', 'fake'] : ['ikea', 'africa'];
+}
+
+function paintAnswerButtons(mode) {
+  const sides = answerSides(mode);
+  const meta = {
+    ikea: { cls: 'ans-ikea', k: t('ansIkea'), s: t('ansIkeaSub') },
+    africa: { cls: 'ans-afr', k: t('ansAfr'), s: t('ansAfrSub') },
+    fake: { cls: 'ans-fake', k: t('ansFake'), s: t('ansFakeSub') },
+  };
+  $$('.ans').forEach((b, i) => {
+    const side = sides[i];
+    if (!side) return;
+    const mm = meta[side];
+    b.dataset.a = side;
+    b.classList.remove('ans-ikea', 'ans-afr', 'ans-fake');
+    b.classList.add(mm.cls);
+    const k = b.querySelector('.ans-k'), s = b.querySelector('.ans-s');
+    if (k) k.textContent = mm.k;
+    if (s) s.textContent = mm.s;
+  });
+}
 
 let pickedMode = 'classic';
 
@@ -851,10 +931,12 @@ function homeBestLabel() {
   const best = store.get('koa.best', { score: 0, streak: 0 });
   const es = store.get('koa.bestEndless', { streak: 0 }).streak;
   const ts = store.get('koa.bestTimed', { score: 0 }).score;
+  const us = store.get('koa.bestUltra', { score: 0 }).score;
   const bits = [];
   if (best.score) bits.push(t('bestRun', { s: best.score }));
   if (es) bits.push(t('bestStreak', { k: es }));
   if (ts) bits.push(t('bestTimedShort', { s: ts }));
+  if (us) bits.push(t('bestUltraShort', { s: us }));
   $('#homeBest').textContent = bits.length ? bits.join(' · ') : t('bestNone');
   const d = dailyState(), today = dailyToday();
   if ($('#dailyBadge')) $('#dailyBadge').textContent = today ? t('dailyDone')
@@ -871,6 +953,8 @@ function applyLang() {
   $$('.langsw button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === LANG)));
   if ($('#ansIkea')) $('#ansIkea').textContent = t('ansIkea');
   if ($('#ansAfr')) $('#ansAfr').textContent = t('ansAfr');
+  paintAnswerButtons();
+  if ($('#hint')) $('#hint').textContent = app.mode === 'ultra' ? t('hintUltra') : t('hint');
   buildModeMenu();
   if ($('#atlasMeter') && $('#atlasMeter').textContent.trim()) renderAtlas();
   if (app.deck.length) homeBestLabel();
@@ -955,6 +1039,39 @@ function buildRun(deck, mode = 'classic', rnd = Math.random) {
   return out;
 }
 
+/* ---------------- mode ultra : ville réelle ou nom inventé ---------------- */
+function ultraSides(n, rnd = Math.random) {
+  const out = [], left = { africa: n / 2, fake: n / 2 };
+  for (let i = 0; i < n; i++) {
+    const ok = s => left[s] > 0 && !(out.length >= 2 && out[i - 1] === s && out[i - 2] === s);
+    let opts = ['africa', 'fake'].filter(ok);
+    if (!opts.length) opts = ['africa', 'fake'].filter(s => left[s] > 0);
+    const side = opts[rnd() * opts.length | 0];
+    out.push(side); left[side]--;
+  }
+  return out;
+}
+
+function buildUltraRun(rnd = Math.random) {
+  if (!app.fakes.length) return buildRun(app.deck, 'classic', rnd);
+  const used = new Set();
+  const take = list => {
+    while (list.length) {
+      const x = list.shift();
+      if (!used.has(normName(x.n))) { used.add(normName(x.n)); return x }
+    }
+    return null;
+  };
+  const reals = shuffle(app.deck.filter(x => x.a === 'africa' && x.d === 3), rnd);
+  const fakes = shuffle(app.fakes.map(n => ({ n, a: 'fake', d: 3 })), rnd);
+  const out = [];
+  for (const side of ultraSides(10, rnd)) {
+    const it = take(side === 'africa' ? reals : fakes);
+    if (it) out.push(it);
+  }
+  return out;
+}
+
 /* ---------------- tirage déterministe (défi du jour) ---------------- */
 function mulberry32(a) {
   return function () {
@@ -997,23 +1114,63 @@ function dailyCalendar() {
   return out.join('');
 }
 
-/* ---------------- atlas des pays ---------------- */
+/* ---------------- atlas : dossier classifié ---------------- */
 let atlasTab = 'ikea';
+
+const FAMILIES = [
+  ['light', /\b(lamp|light|bulb|chandelier|spotlight|led)\b/],
+  ['kids', /\b(children|child|kid|junior|baby|toy|play|potty|puppet|moose|gym|changing|sticker|bib|guard rail)\b/],
+  ['tables', /\b(tables?|desk|countertop|tabletop|nesting)\b/],
+  ['seating', /\b(chair|armchair|stool|bench|sofa|loveseat|ottoman|pouf|recliner|seat|footrest|armrests?)\b/],
+  ['beds', /\b(bed|mattress|crib|headboard|canopy|bunk|loft|comforter|duvet|pillow|sheet|bedspread)\b/],
+  ['outdoor', /\b(plant|potted|pot|planter|parasol|umbrella|outdoor|garden|watering|wreath|artificial|growing|shovel|dried)\b/],
+  ['food', /\b(chocolate|cheese|herring|mustard|cake|cookie|smoothie|milk|oat|jam)\b/],
+  ['bath', /\b(bathroom|bath|soap|toilet|toothbrush|faucet|shower|towel|washcloth|dispenser)\b/],
+  ['textile', /\b(rug|curtain|sheer|blind|cushion|throw|mat|textile|fabric|quilt|blanket|tablecloth|runner|napkin|place mat|coaster|apron)\b/],
+  ['kitchen', /\b(knife|flatware|dinnerware|utensil|cookware|pan|bowl|plate|mug|glass|jar|bottle|cutting|colander|sieve|whisk|grater|peeler|opener|tray|serving|carafe|pitcher|spice|oven|cooktop|dish|kettle|thermometer|clip|tumbler|teaspoon|shaker|sifter|funnel|chopsticks|zester|salad|flask|picnic)\b/],
+  ['elec', /\b(charger|battery|speaker|sensor|remote control|cord|cable|power supply|plug|mobile|tablet|laptop)\b/],
+  ['storage', /\b(wardrobe|chest|dresser|shelf|shelving|storage|drawer|cabinet|bookcase|basket|box|bag|organizer|shoe|coat|clothes rack|hanger|hook|rack|bin|trash|magazine|file|net)\b/],
+  ['doors', /\b(door|window|sliding)\b/],
+  ['hardware', /\b(knob|leg|bracket|cross-brace|edging|floor protector|toekick|handle|hinge|casters?|castors?|grill)\b/],
+  ['decor', /\b(mirror|picture|frame|vase|candle|tealight|decoration|clock|art|figure|board)\b/],
+];
+const FAM_KEY = { light: 'famLight', tables: 'famTables', seating: 'famSeating', beds: 'famBeds',
+  kids: 'famKids', outdoor: 'famOutdoor', food: 'famFood', textile: 'famTextile', kitchen: 'famKitchen',
+  storage: 'famStorage', decor: 'famDecor', elec: 'famElec', bath: 'famBath',
+  hardware: 'famHardware', doors: 'famDoors', other: 'famOther' };
+const CONTINENTS = ['AF', 'EU', 'AS', 'NA', 'SA', 'OC', 'AN'];
+
+function familyOf(it) {
+  const s = (it.te || '').toLowerCase();
+  for (const [k, re] of FAMILIES) if (re.test(s)) return k;
+  return 'other';
+}
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])) }
+function groupHead(name, seen, total) {
+  const pct = total ? Math.round(seen / total * 100) : 0;
+  return `<summary><span>${esc(name)}</span>` +
+    `<span class="as-bar"><i style="width:${pct}%"></i></span>` +
+    `<span class="as-n">${seen}/${total}</span></summary>`;
+}
 
 function atlasState() {
   const s = store.get('koa.atlas', {});
   s.seen = s.seen || {}; s.good = s.good || {};
   s.seenIkea = s.seenIkea || {}; s.goodIkea = s.goodIkea || {};
+  s.seenPlaces = s.seenPlaces || {}; s.goodPlaces = s.goodPlaces || {};
   s.capsSeen = s.capsSeen || {}; s.capsGood = s.capsGood || {};
   return s;
 }
 
 function atlasHit(it, ok) {
+  if (it.a === 'fake') return;                     // rien à classer : le nom n'existe pas
   const s = atlasState();
   if (it.a === 'ikea') {
     s.seenIkea[it.n] = (s.seenIkea[it.n] || 0) + 1;
     if (ok) s.goodIkea[it.n] = (s.goodIkea[it.n] || 0) + 1;
   } else {
+    s.seenPlaces[it.n] = (s.seenPlaces[it.n] || 0) + 1;
+    if (ok) s.goodPlaces[it.n] = (s.goodPlaces[it.n] || 0) + 1;
     s.seen[it.ce] = (s.seen[it.ce] || 0) + 1;
     if (ok) s.good[it.ce] = (s.good[it.ce] || 0) + 1;
     if (it.cap) { s.capsSeen[it.ce] = 1; if (ok) s.capsGood[it.ce] = 1 }
@@ -1031,74 +1188,84 @@ function renderAtlas() {
   const s = atlasState();
   const afr = app.deck.filter(x => x.a === 'africa');
   const ike = app.deck.filter(x => x.a === 'ikea');
-  const nameOf = {};
-  for (const x of afr) nameOf[x.ce] = LANG === 'fr' ? x.cf : x.ce;
-  const countries = [...new Set(afr.map(x => x.ce))]
-    .sort((a, b) => (nameOf[a] || a).localeCompare(nameOf[b] || b, LANG));
+  const seenI = ike.filter(it => s.seenIkea[it.n]).length;
+  const seenA = afr.filter(it => s.seenPlaces[it.n]).length;
   const capTotal = new Set(afr.filter(x => x.cap).map(x => x.ce)).size;
-  const ikeNames = new Set(ike.map(x => x.n));
-  const countrySet = new Set(countries);
-  const seenI = Object.keys(s.seenIkea).filter(n => ikeNames.has(n)).length;
-  const seenA = Object.keys(s.seen).filter(c => countrySet.has(c)).length;
-  const grid = $('#atlasGrid');
+  const body = $('#atlasBody');
 
   $('#atlasH').textContent = t('atlas');
   $('#atlasBack').textContent = t('home');
-  $('#atlasMeter').innerHTML = `<b>${seenI + seenA}</b> / ${ike.length + countries.length} ${t('atlasTotal')}` +
+  $('#atlasMeter').innerHTML = `<b>${seenI + seenA}</b> / ${ike.length + afr.length} ${t('atlasTotal')}` +
     (capTotal ? `<br>${t('atlasCaps', { c: Object.keys(s.capsGood).length, n: capTotal })}` : '');
   $('#tabIkea').innerHTML = `<span>${t('atlasTabIkea')}</span><span class="tab-n">${seenI}/${ike.length}</span>`;
-  $('#tabAfr').innerHTML = `<span>${t('atlasTabAfr')}</span><span class="tab-n">${seenA}/${countries.length}</span>`;
+  $('#tabAfr').innerHTML = `<span>${t('atlasTabAfr')}</span><span class="tab-n">${seenA}/${afr.length}</span>`;
   $('#tabIkea').setAttribute('aria-selected', String(atlasTab === 'ikea'));
   $('#tabAfr').setAttribute('aria-selected', String(atlasTab === 'africa'));
   $('#atlasLegend').textContent = t('atlasLegend');
-  grid.dataset.side = atlasTab;
 
   const empty = atlasTab === 'ikea' ? seenI === 0 : seenA === 0;
   $('#atlasStamp').hidden = !empty;
   $('#atlasEmpty').hidden = !empty;
-  $('#atlasMore').hidden = true;
 
   if (atlasTab === 'ikea') {
-    const rows = ike.slice().sort((a, b) => a.n.localeCompare(b.n, LANG));
-    if (empty) {
-      $('#atlasEmpty').textContent = t('atlasEmptyIkea', { n: ike.length });
-      grid.innerHTML = rows.slice(0, 24).map(x => redactedTile(x.n, true)).join('');
-      if (ike.length > 24) {
-        $('#atlasMore').textContent = t('atlasMore', { n: ike.length - 24 });
-        $('#atlasMore').hidden = false;
-      }
-      return;
-    }
-    const revealed = rows.filter(it => s.seenIkea[it.n]);
-    const hidden = rows.filter(it => !s.seenIkea[it.n]);
-    grid.innerHTML = revealed.map(it => {
-      const n = s.seenIkea[it.n] || 0, g = s.goodIkea[it.n] || 0;
-      return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${it.n}</span>` +
-        `<span class="a-sub">${typeOf(it)}${n > 1 ? ' · ' + g + '/' + n : ''}</span></li>`;
-    }).join('') + hidden.slice(0, 60).map(it => redactedTile(it.n, true)).join('');
-    if (hidden.length > 60) {
-      $('#atlasMore').textContent = t('atlasMore', { n: hidden.length - 60 });
-      $('#atlasMore').hidden = false;
-    }
+    if (empty) $('#atlasEmpty').textContent = t('atlasEmptyIkea', { n: ike.length });
+    const groups = {};
+    for (const it of ike) (groups[familyOf(it)] = groups[familyOf(it)] || []).push(it);
+    const counts = {};
+    for (const k in groups) counts[k] = groups[k].filter(it => s.seenIkea[it.n]).length;
+    const order = FAMILIES.map(f => f[0]).concat('other').filter(k => groups[k]);
+    order.sort((a, b) => (counts[b] > 0 ? 1 : 0) - (counts[a] > 0 ? 1 : 0));
+    body.innerHTML = order.map(k => {
+      const items = groups[k].sort((a, b) => a.n.localeCompare(b.n, LANG));
+      const got = counts[k];
+      const tiles = items.map(it => {
+        if (!s.seenIkea[it.n]) return redactedTile(it.n, true);
+        const n = s.seenIkea[it.n], g = s.goodIkea[it.n] || 0;
+        const sub = typeOf(it) + (it.price ? ' · ' + it.price + ' $' : '') + (n > 1 ? ' · ' + g + '/' + n : '');
+        return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${esc(it.n)}</span>` +
+          `<span class="a-sub">${esc(sub)}</span></li>`;
+      }).join('');
+      return `<details class="atlas-group"${got ? ' open' : ''}>${groupHead(t(FAM_KEY[k]), got, items.length)}` +
+        `<ul class="atlas-grid">${tiles}</ul></details>`;
+    }).join('');
     return;
   }
 
-  if (empty) {
-    $('#atlasEmpty').textContent = t('atlasEmptyAfr', { n: countries.length });
-    grid.innerHTML = countries.slice(0, 18).map(c => redactedTile(c, false)).join('');
-    if (countries.length > 18) {
-      $('#atlasMore').textContent = t('atlasMore', { n: countries.length - 18 });
-      $('#atlasMore').hidden = false;
+  if (empty) $('#atlasEmpty').textContent = t('atlasEmptyAfr', { n: afr.length });
+  const byCont = {};
+  for (const it of afr) (byCont[it.cont || 'AF'] = byCont[it.cont || 'AF'] || []).push(it);
+  const contSeen = {};
+  for (const c in byCont) contSeen[c] = byCont[c].filter(it => s.seenPlaces[it.n]).length;
+  const conts = CONTINENTS.filter(c => byCont[c]);
+  conts.sort((a, b) => (contSeen[b] > 0 ? 1 : 0) - (contSeen[a] > 0 ? 1 : 0));
+  body.innerHTML = conts.map(c => {
+    const places = byCont[c];
+    const got = contSeen[c];
+    const byCountry = {};
+    for (const it of places) {
+      const cn = it['c' + L()] || it.ce;
+      (byCountry[cn] = byCountry[cn] || []).push(it);
     }
-    return;
-  }
-  const revealed = countries.filter(c => s.seen[c]);
-  const hidden = countries.filter(c => !s.seen[c]);
-  grid.innerHTML = revealed.map(c => {
-    const n = s.seen[c] || 0, g = s.good[c] || 0;
-    return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${nameOf[c] || c}</span>` +
-      `<span class="a-sub">${g}/${n}</span></li>`;
-  }).join('') + hidden.map(c => redactedTile(c, false)).join('');
+    const countrySeen = {};
+    for (const cn in byCountry) countrySeen[cn] = byCountry[cn].filter(it => s.seenPlaces[it.n]).length;
+    const inner = Object.keys(byCountry)
+      .sort((a, b) => (countrySeen[b] > 0 ? 1 : 0) - (countrySeen[a] > 0 ? 1 : 0) || a.localeCompare(b, LANG))
+      .map(cn => {
+        const items = byCountry[cn].sort((a, b) => a.n.localeCompare(b.n, LANG));
+        const cg = countrySeen[cn];
+      const tiles = items.map(it => {
+        if (!s.seenPlaces[it.n]) return redactedTile(it.n, true);
+        const n = s.seenPlaces[it.n], g = s.goodPlaces[it.n] || 0;
+        const sub = factOf(it) + (n > 1 ? ' · ' + g + '/' + n : '');
+        return `<li class="revealed ${g ? 'good' : ''}"><span class="a-name">${esc(it.n)}</span>` +
+          `<span class="a-sub">${esc(sub)}</span></li>`;
+      }).join('');
+      return `<details class="atlas-group" data-depth="2"${cg ? ' open' : ''}>` +
+        `${groupHead(cn, cg, items.length)}<ul class="atlas-grid">${tiles}</ul></details>`;
+    }).join('');
+    return `<details class="atlas-group"${got ? ' open' : ''}>` +
+      `${groupHead(t('cont' + c), got, places.length)}${inner}</details>`;
+  }).join('');
 }
 
 function endlessItem() {
@@ -1127,10 +1294,11 @@ function endlessItem() {
 /* ---------------- fiches ---------------- */
 const L = () => LANG === 'fr' ? 'f' : 'e';
 const fmtPop = p => new Intl.NumberFormat(LANG === 'fr' ? 'fr-FR' : 'en-US').format(p);
-const typeOf = it => it.a === 'ikea' ? it['t' + L()] : it['c' + L()];
-const noteOf = it => it.a === 'ikea' ? '' : (it['n' + L()] || '');
+const typeOf = it => it.a === 'ikea' ? it['t' + L()] : it.a === 'fake' ? t('fakeType') : it['c' + L()];
+const noteOf = it => it.a === 'ikea' ? '' : it.a === 'fake' ? t('fakeNote') : (it['n' + L()] || '');
 function factOf(it) {
   if (it.a === 'ikea') return it.price ? `${it.price} $ · ${t('catSrc')}` : t('catSrc');
+  if (it.a === 'fake') return t('fakeFact');
   return `${fmtPop(it.pop)} ${t('popUnit')}` + (it.reg ? ' · ' + it.reg : '');
 }
 
@@ -1196,6 +1364,7 @@ function showRound() {
 
 function revealShot(it) {
   const shot = $('#rshot');
+  if (!it.img) { shot.classList.add('none'); shot.innerHTML = ''; return }
   shot.classList.remove('none');
   shot.innerHTML = '<img alt="">';
   const img = shot.firstChild;
@@ -1231,7 +1400,7 @@ function answer(choice) {
   $('#verdict').textContent = ok ? t('right') : t('wrong');
   $('#verdict').classList.toggle('wrong', !ok);
   fitName($('#rname'), it.n, 92, $('.reveal-main').getBoundingClientRect().width);
-  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : t('afrName')}`;
+  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : it.a === 'fake' ? t('fakeName') : t('afrName')}`;
   $('#rtype').textContent = typeOf(it);
   $('#rfact').textContent = factOf(it);
   $('#rnote').textContent = noteOf(it);
@@ -1274,7 +1443,7 @@ function recapRows() {
     if (!it || !r) continue;
     $('#recap').insertAdjacentHTML('beforeend',
       `<li><span class="r-name">${it.n.toUpperCase()}</span>
-       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : t('ansAfr')}</span>
+       <span class="r-ans">${it.a === 'ikea' ? 'Ikea' : it.a === 'fake' ? t('ansFake') : t('ansAfr')}</span>
        <span class="r-v ${r.ok ? 'ok' : 'no'}">${r.ok ? t('rightLbl') : t('wrongLbl')}</span></li>`);
   }
 }
@@ -1326,7 +1495,7 @@ function finish() {
   $('#finalScore').textContent = app.score;
   $('#finalUnit').textContent = t('of10');
   const missed = app.run.filter((_, k) => app.log[k] && !app.log[k].ok);
-  if (app.score === 10) $('#finalLine').textContent = t('perfect');
+  if (app.score === 10) $('#finalLine').textContent = mode === 'ultra' ? t('perfectUltra') : t('perfect');
   else if (!missed.length) $('#finalLine').textContent = '—';
   else if (missed.length === 1) $('#finalLine').textContent = t('trapped1', { a: missed[0].n });
   else if (missed.length === 2) $('#finalLine').textContent = t('trapped', { a: missed[0].n, b: missed[1].n });
@@ -1343,7 +1512,9 @@ function finish() {
     $('#best').textContent = t('dailyStreakLbl', { k: d.streak });
     $('#replay').style.display = 'none';
   } else {
-    const key = mode === 'random' ? 'koa.bestRandom' : mode === 'traps' ? 'koa.bestTraps' : 'koa.best';
+    const key = mode === 'random' ? 'koa.bestRandom'
+              : mode === 'traps' ? 'koa.bestTraps'
+              : mode === 'ultra' ? 'koa.bestUltra' : 'koa.best';
     const best = store.get(key, { score: 0 });
     if (app.score > best.score) { best.score = app.score; store.set(key, best) }
     $('#best').textContent = t('recordLine', {
@@ -1439,6 +1610,7 @@ function startTimed() {
 function resetRun(mode) {
   clearInterval(app.timer); clearTimeout(app.nextTo);
   app.timer = null; app.nextTo = null;
+  if (mode === 'ultra' && !app.fakes.length) mode = 'classic';   // fakes.json pas encore chargé
   app.mode = mode;
   app.state = 'play';
   $('#result').classList.remove('show');
@@ -1448,11 +1620,12 @@ function resetRun(mode) {
   $('#shareBtn').style.display = '';
   $('#replay').textContent = mode === 'endless' ? t('newStreak') : t('replay');
   $('#finalUnit').textContent = mode === 'endless' ? t('inRow') : t('of10');
-  const ten = mode === 'classic' || mode === 'random' || mode === 'traps' || mode === 'daily';
+  const ten = mode === 'classic' || mode === 'random' || mode === 'traps' || mode === 'daily' || mode === 'ultra';
   $('#ticks').style.display = ten ? 'flex' : 'none';
   $('#quit').classList.toggle('on', mode === 'endless');
   $('#hint').style.display = (mode === 'endless' || mode === 'timed') ? 'none' : 'block';
-  $('#hint').textContent = t('hint');
+  $('#hint').textContent = mode === 'ultra' ? t('hintUltra') : t('hint');
+  paintAnswerButtons(mode);
   $('#scoreLabel').textContent = mode === 'endless' ? t('streak') : mode === 'timed' ? t('correct') : '/10';
   $('#streakLabel').textContent = mode === 'endless' ? t('record') : mode === 'timed' ? t('seconds') : t('streak');
   $('#timerbar').classList.toggle('on', mode === 'timed');
@@ -1462,6 +1635,7 @@ function resetRun(mode) {
   app.run = mode === 'endless' ? []
     : mode === 'daily' ? dailyRun()
     : mode === 'timed' ? shuffle(app.deck.slice())
+    : mode === 'ultra' ? buildUltraRun()
     : buildRun(app.deck, mode);
   app.i = 0; app.score = 0; app.streak = 0; app.bestStreak = 0; app.log = [];
   if (mode === 'timed') startTimed();
@@ -1572,6 +1746,7 @@ function paintDuelScore() {
 
 function beginDuel(at) {
   app.mode = 'duel';
+  paintAnswerButtons('classic');
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
   duel.myPts = {}; duel.theirPts = {};
   duel.advanced = -1; duel.ended = false;
@@ -1634,7 +1809,7 @@ function answerDuel(choice) {
   $('#verdict').textContent = ok ? t('gain', { g: gain }) : t('wrong');
   $('#verdict').classList.toggle('wrong', !ok);
   fitName($('#rname'), it.n, 92, $('.reveal-main').getBoundingClientRect().width);
-  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : t('afrName')} · ${(ms / 1000).toFixed(1)} s`;
+  $('#rans').innerHTML = `<span class="dot"></span>${it.a === 'ikea' ? t('ikeaName') : it.a === 'fake' ? t('fakeName') : t('afrName')} · ${(ms / 1000).toFixed(1)} s`;
   $('#rtype').textContent = typeOf(it);
   $('#rfact').textContent = factOf(it);
   $('#rnote').textContent = noteOf(it);
@@ -1761,6 +1936,10 @@ $('#toHome').addEventListener('click', () => {
   show('home');
   homeBestLabel();
 });
+document.addEventListener('visibilitychange', () => {
+  // le défi du jour bascule à minuit local : on rafraîchit le badge au retour
+  if (document.visibilityState === 'visible' && $('#home').classList.contains('on')) homeBestLabel();
+});
 $('#duelBtn').addEventListener('click', () => { lobbyState('idle'); dStatus(t('ready')); show('duel') });
 $('#duelCreate').addEventListener('click', duelCreate);
 $('#duelJoin').addEventListener('click', duelJoin);
@@ -1790,9 +1969,10 @@ $$('.langsw button').forEach(b => b.addEventListener('click', () => {
 }));
 
 addEventListener('keydown', e => {
+  const [k1, k2] = answerSides();
   if (app.state === 'play') {
-    if (e.key === '1' || e.key === 'ArrowLeft') { app.mode === 'duel' ? answerDuel('ikea') : answer('ikea') }
-    if (e.key === '2' || e.key === 'ArrowRight') { app.mode === 'duel' ? answerDuel('africa') : answer('africa') }
+    if (e.key === '1' || e.key === 'ArrowLeft') { app.mode === 'duel' ? answerDuel(k1) : answer(k1) }
+    if (e.key === '2' || e.key === 'ArrowRight') { app.mode === 'duel' ? answerDuel(k2) : answer(k2) }
   } else if (app.state === 'reveal' && (e.key === ' ' || e.key === 'Enter')) {
     e.preventDefault();
     if (app.mode !== 'duel') nextRound();
@@ -1823,6 +2003,10 @@ fetch('data/deck.json', { cache: 'no-cache' }).then(r => r.json()).then(deck => 
   fitHomeWords();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitHomeWords(); applyLang() });
 }).catch(err => { $('#name').textContent = 'deck introuvable'; console.error(err) });
+
+fetch('data/fakes.json', { cache: 'no-cache' }).then(r => r.json()).then(fakes => {
+  if (Array.isArray(fakes)) app.fakes = fakes;
+}).catch(err => { console.error('fakes introuvables', err) });
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
   addEventListener('load', () => {

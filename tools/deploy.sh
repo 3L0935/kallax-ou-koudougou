@@ -14,6 +14,8 @@ msg="${1:-update}"
 if [ "${REBUILD:-0}" = "1" ]; then
   python3 tools/select_pool.py
   python3 tools/build_deck.py
+  python3 tools/expand_deck.py
+  python3 tools/build_fakes.py
   python3 tools/fetch_images.py
 fi
 

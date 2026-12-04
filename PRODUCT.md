@@ -14,12 +14,17 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
 
 ## Product truth
 - Every name is **real**: IKEA US catalogue (July 2025, 30,511 products, 2,511
-  unique names) and GeoNames (African towns >= 15,000 inhabitants plus reliefs
-  and regions).
-- The selection is data-driven: IKEA names whose closest African neighbour has a
-  high spelling similarity, and African towns close to an IKEA name. The traps
-  (EKET / Eket in Nigeria, TUNNIS / Tunis, BISSA / Bissau) are the heart of the
-  game.
+  unique names) and GeoNames (towns worldwide, plus the African reliefs and
+  regions of the original pool). The deck holds 1,107 cards: 349 catalogue
+  products and 758 real places in 104 countries.
+- The selection is data-driven: IKEA names whose closest town has a high spelling
+  similarity, and towns close to an IKEA name. The traps (EKET / Eket in Nigeria,
+  TUNNIS / Tunis, BISSA / Bissau) are the heart of the game. The most
+  recognisable catalogue names (KALLAX, BILLY, MALM...) are kept out of the deck.
+- Towns added outside Africa follow the same rule: population 5,000 to 30,000,
+  no capital or city district, no common English word, and a name that still
+  scores high against the catalogue. They are there to slow the deck down, not
+  to make it easy.
 - After each answer, the revealed card is true information, not a joke: that is
   what makes the joke land.
 - Images: IKEA product photo, else a Wikipedia photo checked by geographic
@@ -39,12 +44,20 @@ stretched phone: wide two-column score screen, keyboard shortcuts, hover states.
   card comes at once; one best score.
 - Endless: a single mistake only resets the streak, the run never stops; the
   draw gets trap-heavy as the streak grows, best streak in localStorage.
+- Ultra: ten cards, no IKEA. Each name is either a real but obscure African
+  town (hardest tier of the deck) or a toponym invented from African
+  morphology, with a made-up card on reveal. Five of each, never three in a
+  row. The invented pool is generated offline and checked against every
+  GeoNames feature worldwide, including alternate names, so none of them
+  exists anywhere; best score in localStorage.
 - Daily challenge: one seeded ten-card run per day, identical for everyone,
   derived from the local date; one attempt, a day streak and a 14-day calendar,
   plus a Wordle-style share grid.
-- Atlas: two-tab classified dossier (IKEA products / African countries). Met
-  names are revealed, the rest stays behind black redaction bars; a side with no
-  discovery is stamped CLASSIFIED. All local.
+- Atlas: two-tab classified dossier. The catalogue tab groups every IKEA card by
+  product family; the places tab groups every town by continent then country,
+  with a progress bar per group. Met names are revealed with their card, the
+  rest stays behind black redaction bars; a tab with no discovery is stamped
+  CLASSIFIED. All local.
 - Reveal: the winning side floods the screen, the card slides up.
 - Score: score, best streak, round-by-round recap, replay, share.
 - Duel: two players, two devices, same ten names, 100 points per right answer
