@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-04T10:03:22.707Z",
+        "reason": "elo: choix editorial du projet (serif de catalogue, fallback Georgia) ; Instrument Serif ne fait pas partie des fontes convergentes listees par la regle"
+      }
+    ]
+  }
+}
