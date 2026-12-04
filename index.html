@@ -138,6 +138,17 @@ body{margin:0;background:var(--ink);color:var(--bone);font-family:"Archivo",syst
 .wrap{width:100%;min-height:100vh;min-height:100dvh;max-width:620px;margin:0 auto;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;
   padding:calc(env(safe-area-inset-top) + 14px) var(--pad) calc(env(safe-area-inset-bottom) + 14px);gap:14px}
 .top{grid-row:1;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.leave{display:inline-grid;place-items:center;min-width:32px;height:32px;padding:0 8px;margin-left:10px;
+  border:1px solid rgba(243,235,224,.16);border-radius:9px;background:transparent;color:rgba(243,235,224,.6);
+  font-family:inherit;font-size:13px;line-height:1;letter-spacing:.08em;cursor:pointer;
+  transition:color .15s,border-color .15s,background .15s}
+.leave:hover,.leave:focus-visible{color:var(--bone);border-color:rgba(243,235,224,.42)}
+.leave{position:relative}
+.leave.arm{background:var(--afr);border-color:var(--afr);color:#1b0f08}
+.leave.arm::after{content:attr(data-arm);position:absolute;top:38px;right:0;white-space:nowrap;
+  background:var(--afr);color:#1b0f08;font-size:10px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:6px 9px;border-radius:8px;pointer-events:none;
+  box-shadow:0 6px 18px rgba(0,0,0,.45)}
 .wordmark{font-size:11px;font-weight:600;letter-spacing:.18em;line-height:1.6;text-transform:uppercase}
 .wordmark .w-ikea{color:var(--ikea-lit)}
 .wordmark .w-afr{color:var(--afr-lit)}
@@ -544,6 +555,7 @@ details.atlas-group[data-depth="2"] > summary{min-height:34px;padding:7px 2px 6p
         <span class="tally-item"><span id="score">0</span><small id="scoreLabel">/10</small></span>
         <span class="tally-sep"></span>
         <span class="tally-item"><small id="streakLabel">série</small><span id="streak">0</span></span>
+        <button class="leave" id="leave" aria-label="Quitter la partie" data-i18n-aria="leave">✕</button>
       </div>
     </header>
     <div class="ticks" id="ticks"></div>
@@ -713,6 +725,7 @@ const STR = {
     ansIkea: "Ikea", ansIkeaSub: "catalogue suédois", ansAfr: "Afrique", ansAfrSub: "toponyme africain",
     ansReal: "Ville réelle", ansRealSub: "elle existe vraiment",
     ansFake: "Inventé", ansFakeSub: "sur aucune carte",
+    leave: "Quitter la partie", leaveArm: "Quitter ?",
     hint: "Un des deux camps n'invente rien. Devine lequel.",
     hintUltra: "Un seul de ces deux noms figure sur une carte. À toi de voir.", quit: "Quitter la série",
     streak: "série", record: "record", you: "toi", them: "lui", starting: "ça commence",
@@ -798,6 +811,7 @@ const STR = {
     ansIkea: "Ikea", ansIkeaSub: "Swedish catalogue", ansAfr: "Africa", ansAfrSub: "African place name",
     ansReal: "Real town", ansRealSub: "it really exists",
     ansFake: "Invented", ansFakeSub: "on no map",
+    leave: "Leave the game", leaveArm: "Leave?",
     hint: "One side is a real name. Guess which.",
     hintUltra: "Only one of these two names is on a map.", quit: "End the streak",
     streak: "streak", record: "best", you: "you", them: "them", starting: "here we go",
@@ -880,7 +894,7 @@ function modeSub(m) { return t('m' + MODE_SUFFIX[m] + 'Sub') }
 
 /* Les deux camps changent en Ultra : ville réelle contre nom inventé. */
 function answerSides(mode) {
-  return (mode || app.mode) === 'ultra' ? ['africa', 'fake'] : ['ikea', 'africa'];
+  return (mode || app.mode) === 'ultra' ? ['fake', 'africa'] : ['ikea', 'africa'];
 }
 
 function paintAnswerButtons(mode) {
@@ -1674,6 +1688,18 @@ const duel = { peer: null, conn: null, code: '', host: false, items: [], i: 0, m
 
 function dStatus(m) { const el = $('#duelStatus'); if (el) el.textContent = m }
 
+/* l'adversaire s'est déconnecté : on ne laisse pas le joueur seul devant un plateau mort */
+function onConnClose() {
+  if (leavingNow) return;
+  dStatus(t('oppLeft'));
+  if (app.mode === 'duel' && !duel.ended && (app.state === 'play' || app.state === 'reveal')) {
+    const h = $('#hint');
+    if (h) h.textContent = t('oppLeft');
+    duel.ended = true;
+    setTimeout(() => { if (app.mode === 'duel' && app.state !== 'result') leaveGame() }, 2600);
+  }
+}
+
 function lobbyState(state) {
   $('#lobbyActions').hidden = state !== 'idle';
   $('#lobbyWaiting').hidden = state !== 'waiting';
@@ -1710,7 +1736,7 @@ function duelCreate() {
     duel.conn = c;
     c.on('open', onConnOpen);
     c.on('data', onMsg);
-    c.on('close', () => dStatus(t('oppLeft')));
+    c.on('close', onConnClose);
   });
 }
 
@@ -1728,7 +1754,7 @@ function duelJoin() {
     duel.conn = c;
     c.on('open', onConnOpen);
     c.on('data', onMsg);
-    c.on('close', () => dStatus(t('oppLeft')));
+    c.on('close', onConnClose);
     setTimeout(() => { if (!c.open) dStatus(t('errNoAnswer')) }, 9000);
   });
 }
@@ -1955,6 +1981,36 @@ $('#quit').addEventListener('click', () => {
   $('#flood').classList.remove('open');
   setTimeout(() => { app.state = 'result'; finish() }, 380);
 });
+let leaveUntil = 0, leavingNow = false;
+function leaveGame() {
+  leavingNow = true; setTimeout(() => { leavingNow = false }, 600);
+  clearInterval(app.timer); clearTimeout(app.nextTo);
+  app.timer = null; app.nextTo = null;
+  hideFloodNow();
+  $('#result').classList.remove('show');
+  $('#recap').innerHTML = '';
+  const b = $('#leave'); if (b) b.classList.remove('arm')
+  leaveUntil = 0;
+  if (duel.peer || duel.conn) {
+    try { if (duel.peer) duel.peer.destroy() } catch (e) {}
+    duel.peer = null; duel.conn = null; duel.code = ''; lobbyState('idle');
+  }
+  app.state = 'home';
+  show('home'); homeBestLabel(); fitHomeWords();
+}
+$('#leave').addEventListener('click', () => {
+  const b = $('#leave');
+  if (Date.now() > leaveUntil) {                    // premier appui : on arme
+    leaveUntil = Date.now() + 3000;
+    b.dataset.arm = t('leaveArm'); b.classList.add('arm');
+    setTimeout(() => {
+      if (Date.now() > leaveUntil) b.classList.remove('arm')
+    }, 3100);
+    return;
+  }
+  leaveGame();                                      // deuxième appui : on sort
+});
+
 $('#toHome').addEventListener('click', () => {
   $('#result').classList.remove('show');
   show('home');
