@@ -750,7 +750,7 @@ const STR = {
     ],
     perfectUltra: "Sans faute. Tu as l'œil.",
     next: "Manche suivante", seeScore: "Voir le score", keep: "Continuer",
-    waitingOpp: "En attente de l'adversaire…", of10: "sur 10", inRow: "d'affilée",
+    waitingOpp: "En attente de l'adversaire…", waitingOppN: "Attente adversaire · {s} s", of10: "sur 10", inRow: "d'affilée",
     perfect: "Sans faute. Tu connais le catalogue et l'atlas.",
     trapped: "Piégé par {a} et {b}.", trapped1: "Piégé par {a}.",
     trappedMore: "Piégé par {a}, {b} et {n} autre{s}.",
@@ -839,7 +839,7 @@ const STR = {
     ],
     perfectUltra: "Flawless. Nothing got past you.",
     next: "Next card", seeScore: "See the score", keep: "Continue",
-    waitingOpp: "Waiting for the other player…", of10: "out of 10", inRow: "in a row",
+    waitingOpp: "Waiting for the other player…", waitingOppN: "Waiting · {s}s", of10: "out of 10", inRow: "in a row",
     perfect: "Flawless. You know the catalogue and the atlas.",
     trapped: "Caught out by {a} and {b}.", trapped1: "Caught out by {a}.",
     trappedMore: "Caught out by {a}, {b} and {n} more.",
@@ -1700,10 +1700,8 @@ function onConnClose() {
   if (leavingNow) return;
   dStatus(t('oppLeft'));
   if (app.mode === 'duel' && !duel.ended && (app.state === 'play' || app.state === 'reveal')) {
-    const h = $('#hint');
-    if (h) h.textContent = t('oppLeft');
-    duel.ended = true;
-    setTimeout(() => { if (app.mode === 'duel' && app.state !== 'result') leaveGame() }, 2600);
+    // connexion coupée en pleine partie (adversaire parti, portable fermé, réseau) : forfait
+    showDuelEnd(duel.mine, duel.theirs, 'leave');
   }
 }
 
@@ -1809,6 +1807,7 @@ function beginDuel(at) {
   duel.i = 0; duel.mine = 0; duel.theirs = 0; duel.got = {}; duel.oppGot = {};
   duel.myPts = {}; duel.theirPts = {};
   duel.advanced = -1; duel.ended = false; duel.forfeit = false;
+  clearTimeout(duel.to); clearInterval(duel.tick);
   hideFloodNow();
   show('game');
   $('#scoreLabel').textContent = t('you');
@@ -1882,15 +1881,24 @@ function answerDuel(choice) {
   if (duel.host) maybeNext(duel.i);
 }
 
+const OPP_WAIT = 6000;                              // patience accordée à l'adversaire sur une manche
+
 function maybeNext(i) {
   if (duel.ended || duel.advanced === i) return;
+  clearTimeout(duel.to); clearInterval(duel.tick);
   if (!(duel.got[i] && duel.oppGot[i])) {
-    clearTimeout(duel.to);
-    duel.to = setTimeout(() => hostAdvance(i), 12000);
+    const btn = $('#next');
+    let left = Math.round(OPP_WAIT / 1000);
+    btn.textContent = t('waitingOppN', { s: left });
+    duel.tick = setInterval(() => {
+      left--;
+      if (left > 0) btn.textContent = t('waitingOppN', { s: left });
+      else clearInterval(duel.tick);
+    }, 1000);
+    duel.to = setTimeout(() => { clearInterval(duel.tick); hostAdvance(i) }, OPP_WAIT);
     return;
   }
-  clearTimeout(duel.to);
-  setTimeout(() => hostAdvance(i), 1400);
+  duel.to = setTimeout(() => hostAdvance(i), 1400);
 }
 
 function hostAdvance(i) {
@@ -2011,6 +2019,7 @@ let leaveUntil = 0, leavingNow = false;
 function leaveGame() {
   leavingNow = true; setTimeout(() => { leavingNow = false }, 600);
   clearInterval(app.timer); clearTimeout(app.nextTo);
+  clearTimeout(duel.to); clearInterval(duel.tick);
   app.timer = null; app.nextTo = null;
   hideFloodNow();
   $('#result').classList.remove('show');
